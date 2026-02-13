@@ -1,0 +1,312 @@
+<!doctype HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="EN">
+<!-- ABAPSELECT_CREATING -->
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="author" content="SAP">
+<meta name="description" content="SELECT, CREATING">
+<title>
+SELECT, CREATING - ABAP Keyword Documentation
+</title>
+<link rel="icon" href="ABAPIcon.ico" type="image/ico">
+<link rel="shortcut icon" href="ABAPIcon.ico">
+<LINK rel="stylesheet" href="abap_docu.css" type="text/css">
+<script language="javascript" type="text/javascript" src="functions.js"></script>
+<script type="text/JavaScript">
+function urlToClipboard(id){
+ try{ var loc = top.location.href;}
+ catch(e){ alert( "URL cannnot be determined" ); return; }
+ var field = document.getElementById(id);
+ field.focus();
+ if ( loc.search( ".htm" ) == -1 && loc.search( ".HTM" ) == -1  ){ loc = loc + "index.htm"; }
+ if (   loc.search( "index.htm" ) != -1
+     || loc.search( "INDEX.HTM" ) != -1 ){
+   var off = loc.search( "file=" );
+   if ( off == -1  ){
+     field.value = loc + "?file=abapselect_creating.htm"; }
+   else {
+     field.value = loc.substring( 0, off ) + "file=abapselect_creating.htm";
+   }
+ }
+ else {
+    field.value = loc; }
+ field.setSelectionRange(0, field.value.length);
+ var r = confirm( "Copy URL to clipboard?\n\n" + field.value + "\n\nCopy to clipboard does not work in all browsers." );
+ if (r == true) {
+   try{
+     document.execCommand("copy");
+   }
+     catch(e){ alert( "URL could not be copied to clipboard" ); }
+ }
+ window.scrollTo(0,0);
+}
+</script>
+
+<script>
+window.adobeDataLayer = window.adobeDataLayer || [];
+window.adobeDataLayer.push({
+'event': 'globalDL',
+'site': { 
+'name': 'help',
+'country': 'glo'
+},
+'user': {
+'loginStatus': 'no'
+}
+});
+window.adobeDataLayer.push({ 
+'event': 'pageView', 
+'page': { 
+'name':  "", 
+'section': location.pathname.slice(1, location.pathname.indexOf("/", 1)), 
+'language': "en", 
+'country': "US", 
+'referrer': "https://help.sap.com/doc/abapdocu_755_index_htm/7.55/en-US/abap_docu_tree.htm", 
+'url': location.href, 
+'details': { 
+'productID':  "ABAP", 
+'deliverableID': "abapdocu_755_index_htm", 
+'topicID': "n/a", 
+'version': "7.55", 
+'machineTranslated': "no", 
+}, 
+}, 
+'user': { 
+'loginStatus': "no", 
+},
+}); 
+window.adobeDataLayer.push({
+'event': "stBeaconReady"
+}); 
+</script>
+</head>
+<body>
+<div class="all">
+<div style="float:right;">
+<input type="button" value="URL"
+style="font-size:10px; width:30px; height:18px; padding:0; "
+onclick="urlToClipboard('url')" title="Copy URL to Clipboard" ></div>
+<p>
+<input name="query" id="query" value="" type="text" title="Suchbegriff" size="30" maxlength="30" onkeyup="getInput()">&nbsp;
+<input type="button" value="Search"
+style="font-size:12px; width:50px; height:18px; padding:0"
+onclick="call_search('search.htm')" title="Search in ABAP Keyword Documentation" >
+<hr style="width:100%;height:1px"></p>
+<p class="copyright">AS ABAP Release 755, &copy;Copyright 2020 SAP SE. All rights reserved.</p>
+<span class="path">
+<a href="javascript:call_link('abenabap.htm')" class="blue">ABAP - Keyword Documentation</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_reference.htm')" class="blue">ABAP - Programming Language</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_language_external_data.htm')" class="blue">Processing External Data</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_sql.htm')" class="blue">ABAP Database Access</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenopensql.htm')" class="blue">ABAP SQL</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenopen_sql_reading.htm')" class="blue">ABAP SQL - Read Access</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenselect_clauses.htm')" class="blue">SELECT, clauses</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abapinto_clause.htm')" class="blue">SELECT, INTO, APPENDING</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenselect_into_lob_handles.htm')" class="blue">SELECT, LOB Handles</a>&nbsp;&rarr;&nbsp;
+</span>
+<A NAME="@@CREATING@@SELECT INTO@@"></A>
+<A NAME="@@FOR COLUMNS@@SELECT INTO@@"></A>
+<A NAME="@@LOCATOR FOR@@SELECT INTO@@"></A>
+<A NAME="@@READER FOR@@SELECT INTO@@"></A>
+<A NAME="@@ALL OTHER COLUMNS@@SELECT INTO@@"></A>
+<A NAME="@@ALL BLOB COLUMNS@@SELECT INTO@@"></A>
+<A NAME="@@ALL CLOB COLUMNS@@SELECT INTO@@"></A>
+<p><span class="h1">
+SELECT, CREATING <br><br>
+</span></p>
+<!-- @@DISCLAIMER@@ -->
+<p>
+<a href="javascript:call_link('abapselect_shortref.htm')" class="blue">Short Reference</a> <br><br>
+</p>
+<p><span class="h2">
+Syntax
+</span></p>
+<p>
+<span class="qtext">... CREATING <i class=bn>{</i>&nbsp;&nbsp;READER<i class=bn>|</i>LOCATOR FOR <i class=bn>{</i> COLUMNS blob1 blob2 ... clob1 clob2 ... <i class=bn>}</i> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <i class=bn>|</i> <i
+class=bn>{</i> ALL <i class=bn>[</i>OTHER<i class=bn>]</i> <i class=bn>[</i>BLOB<i class=bn>|</i>CLOB<i class=bn>]</i> COLUMNS <i class=bn>}</i> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <i class=bn>[</i>READER<i class=bn>|</i>LOCATOR FOR ...<i class=bn>]</i> <i class=bn>}</i></span> <br>
+<span class="qtext">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <i class=bn>|</i> <i class=bn>{</i>&nbsp;&nbsp;(crea_syntax) <i class=bn>}</i>&nbsp;&nbsp;...</span> <br><br>
+</p>
+<p><span class="h3">
+Additions:
+</span></p>
+<P>
+   <A HREF="#!ABAP_ADDITION_1@1@" class="blue"> 1. <span class="qtext">... READER<i class=bn>|</i>LOCATOR</span> </A> <br>
+<br><A HREF="#!ABAP_ADDITION_2@2@" class="blue"> 2. <span class="qtext">... <i class=bn>[</i>ALL <i
+class=bn>[</i>OTHER<i class=bn>]</i> <i class=bn>[</i>BLOB<i class=bn>|</i>CLOB<i class=bn>]</i><i class=bn>]</i> COLUMNS <i
+class=bn>[</i>blob1 blob2 ... clob1 clob2 ...<i class=bn>]</i></span> </A> <br><br><A HREF="#!ABAP_ADDITION_3@3@" class="blue"> 3. <span class="qtext">... (crea_syntax)</span> </A> <br><br>
+</P>
+<p><span class="h4">
+Effect
+</span></p>
+<p>
+The addition <span class="qtext">CREATING</span> must be specified after <a href="javascript:call_link('abapinto_clause.htm')" class="blue">
+<span class="qtext">INTO</span></a> or <a href="javascript:call_link('abapinto_clause.htm')" class="blue"><span class="qtext">APPENDING</span></a> when a reference variable for a
+<a href="javascript:call_link('abenlob_handle_glosry.htm')" class="grey" title="Glossary Entry">LOB handle</a> is assigned to a
+<a href="javascript:call_link('abenlob_glosry.htm')" class="grey" title="Glossary Entry">LOB</a> of the result set as a target field and the
+<a href="javascript:call_link('abenstatic_type_glosry.htm')" class="grey" title="Glossary Entry">static type</a> of this reference variable is one of the following three
+<a href="javascript:call_link('abenlob_interfaces.htm')" class="blue">LOB interfaces</a>:
+</p>
+<ul class="disc">
+<li><span class="lnkgrey"><span class="qtext400">IF_ABAP_DB_LOB_HANDLE</span></span></li>
+</ul>
+<ul class="disc">
+<li><span class="lnkgrey"><span class="qtext400">IF_ABAP_DB_CLOB_HANDLE</span></span></li>
+</ul>
+<ul class="disc">
+<li><span class="lnkgrey"><span class="qtext400">IF_ABAP_DB_BLOB_HANDLE</span></span></li>
+</ul>
+<p>
+The information specified after <span class="qtext">CREATING</span> determines the class from which
+the associated LOB handles are created. For all other possible static types, the class can be determined from the static type and the LOB type. <span class="qtext">CREATING</span> cannot be specified in this case.
+</p>
+<p>
+The <span class="qtext">CREATING</span> addition can be specified either statically or dynamically.
+In the static variant, class and columns are determined using additions; in the dynamic variant, the syntax of the static variants is specified in <span class="qtext">crea_syntax</span>.
+</p>
+<p>
+The syntax and the rules for the additions after <span class="qtext">CREATING</span> correspond to the
+type and columns specified for the derivation of LOB handle structures with <a href="javascript:call_link('abaptypes_lob_handle.htm')" class="blue">
+<span class="qtext">TYPES</span></a>. Unlike the statement <a href="javascript:call_link('abaptypes_lob_handle.htm')" class="blue"><span class="qtext">TYPES</span></a>, the
+<a href="javascript:call_link('abaptypes_lob_handle_type.htm')" class="blue">type specified</a> is limited here to <span class="qtext">READER</span>
+and <span class="qtext">LOCATOR</span>, and only components that are typed with a LOB interface are respected. The types specified for the first two entries after <span class="qtext">CREATING</span> cannot be the same.
+</p>
+<p><span class="h4">
+Hint
+</span></p>
+<p>
+The addition <span class="qtext">CREATING</span> cannot be used in combination with SQL expressions that return
+<a href="javascript:call_link('abenlob_glosry.htm')" class="grey" title="Glossary Entry">LOBs</a>. It can only be used with LOB fields directly. <br><br>
+</p>
+<p><span class="h3">
+<A NAME="!ABAP_ADDITION_1@1@"></A> <span class="bold">Addition 1</span>
+</span></p>
+<P>
+<span class="qtext">... READER<i class=bn>|</i>LOCATOR</span>   <br><!-- /A -->
+</P>
+<p><span class="h4">
+Effect
+</span></p>
+<p>
+These additions determine the LOB handle class for each of the columns specified.
+</p>
+<ul class="disc">
+<li><span class="qtext">READER</span> creates <a href="javascript:call_link('abenreader_stream_glosry.htm')" class="grey" title="Glossary Entry">reader streams</a> for all of the columns specified.</li>
+</ul>
+<ul class="disc">
+<li><span class="qtext">LOCATOR</span> creates <a href="javascript:call_link('abenlocator_glosry.htm')" class="grey" title="Glossary Entry">locators</a> for all of the columns specified after these.</li>
+</ul>
+<p>
+The assignment to the classes is the same as the <a href="javascript:call_link('abaptypes_lob_handle_type.htm')" class="blue">type
+specified</a> in the derivation of a LOB handle structure using <a href="javascript:call_link('abaptypes_lob_handle.htm')" class="blue"><span class="qtext">TYPES</span></a>, except that here it is the
+<a href="javascript:call_link('abendynamic_type_glosry.htm')" class="grey" title="Glossary Entry">dynamic type</a> that is determined and not the static type. <br><br>
+</p>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+After a row is read, the dynamic type of <span class="qtext">reader</span> is <span class="qtext400">CL_ABAP_DB_X_READER</span>.
+</p>
+<p class="qtextml1">
+<span class="qtext">
+DATA reader TYPE REF TO if_abap_db_lob_handle. <br> <br>SELECT SINGLE picture <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FROM demo_blob_table <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; WHERE name = '...' <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; INTO @reader CREATING READER FOR COLUMNS picture. <br><br>
+</span>
+</p>
+<p><span class="h3">
+<A NAME="!ABAP_ADDITION_2@2@"></A> <span class="bold">Addition 2</span>
+</span></p>
+<P>
+<span class="qtext">... <i class=bn>[</i>ALL <i class=bn>[</i>OTHER<i class=bn>]</i> <i class=bn>[</i>BLOB<i
+class=bn>|</i>CLOB<i class=bn>]</i><i class=bn>]</i> COLUMNS <i class=bn>[</i>blob1 blob2 ... clob1 clob2 ...<i class=bn>]</i></span>   <br><!-- /A -->
+</P>
+<p><span class="h4">
+Effect
+</span></p>
+<p>
+These additions assign the previous type specifications to the columns of the result set. The meaning of the additions is the same as the
+<a href="javascript:call_link('abaptypes_lob_handle_columns.htm')" class="blue">columns specified</a> in the derivation of an
+LOB handle structure using <a href="javascript:call_link('abaptypes_lob_handle.htm')" class="blue"><span class="qtext">TYPES</span></a>.
+The difference is that the set of columns used is made up exactly of those columns from the result set that were assigned to a reference variable whose static type is an
+<a href="javascript:call_link('abenlob_interfaces.htm')" class="blue">LOB interface</a>:
+</p>
+<ul class="disc">
+<li>Individual columns for which this is not the case should not be specified.</li>
+</ul>
+<ul class="disc">
+<li>The specification of <span class="qtext">ALL ... COLUMNS</span> only takes such columns into account.</li>
+</ul>
+<p>
+The combination options for columns specified with one another and with types specified are the same
+as for <a href="javascript:call_link('abaptypes_lob_handle.htm')" class="blue"><span class="qtext">TYPES</span></a>. Specifically, the column specified as <span class="qtext">ALL OTHER ...</span> must be the last column specified.
+</p>
+<p><span class="h4">
+Hints
+</span></p>
+<ul class="disc">
+<li>The specification of <span class="qtext">ALL ... COLUMNS</span> also respects columns which are added by later enhancements to the data sources.</li>
+</ul>
+<ul class="disc">
+<li>The actual names must be used for the columns specified as <span class="qtext">blob1</span>, <span class="qtext">
+blob2</span>, <span class="qtext">clob1</span>, <span class="qtext">clob2</span>, and so on. The alias names defined using <a href="javascript:call_link('abapselect_list.htm')" class="blue"><span class="qtext">AS</span></a> are ignored.</li>
+</ul>
+<ul class="disc">
+<li>The columns cannot be specified using <a href="javascript:call_link('abenopen_sql_path.htm')" class="blue">path expressions</a>.</li>
+</ul>
+<ul class="disc">
+<li>Columns of the type <a href="javascript:call_link('abenddic_builtin_types.htm')" class="blue"><span class="qtext400">GEOM_EWKB</span></a> are not supported as
+<a href="javascript:call_link('abenblob_glosry.htm')" class="grey" title="Glossary Entry">BLOBs</a>.</li>
+</ul>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+Like the previous example, but the column <span class="qtext400">PICTURE</span> is selected automatically here.
+</p>
+<p class="qtextml1">
+<span class="qtext">
+DATA reader TYPE REF TO if_abap_db_blob_handle. <br> <br>SELECT SINGLE picture <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FROM demo_blob_table <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; WHERE name = '...' <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; INTO @reader CREATING READER FOR ALL BLOB COLUMNS. <br><br>
+</span>
+</p>
+<p><span class="h3">
+<A NAME="!ABAP_ADDITION_3@3@"></A> <span class="bold">Addition 3</span>
+</span></p>
+<P>
+<span class="qtext">... (crea_syntax)</span>   <br><!-- /A -->
+</P>
+<p><span class="h4">
+Effect
+</span></p>
+<p>
+As an alternative to static variants, a data object <span class="qtext">crea_syntax</span> can be specified
+in parentheses which contains the syntax of the static additions or is initial when executing the statement.
+ For <span class="qtext">crea_syntax</span>, the same applies as for <span class="qtext">column_syntax</span>
+when specifying columns dynamically in the <a href="javascript:call_link('abapselect_list.htm')" class="blue"><span class="qtext">SELECT</span>
+list</a>. If the content of <span class="qtext">crea_syntax</span> is initial, the addition <span class="qtext">CREATING</span> is ignored.
+</p>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+Like the previous example, but the items that follow <span class="qtext">CREATING</span> are specified dynamically here.
+</p>
+<p class="qtextml1">
+<span class="qtext">
+DATA reader TYPE REF TO if_abap_db_blob_handle. <br> <br>DATA(crea_syntax) = `READER FOR ALL BLOB COLUMNS`. <br>
+ <br>SELECT SINGLE picture <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FROM demo_blob_table <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; WHERE name = '...' <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; INTO @reader CREATING (crea_syntax).
+</span>
+</p>
+<br>
+<br>
+<br>
+<br>
+</DIV>
+<fieldset style="opacity:0">
+<input id="url" type="text" />
+</fieldset>
+</BODY>
+</html>

@@ -1,0 +1,192 @@
+<!doctype HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="EN">
+<!-- ABENCDS_PROJ_VIEW_VIRTEL_ABEXA -->
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="author" content="SAP">
+<meta name="description" content="CDS DDL - projection_view, calculating a virtual element">
+<title>
+CDS DDL - projection_view, calculating a virtual element - ABAP Keyword Documentation
+</title>
+<link rel="icon" href="ABAPIcon.ico" type="image/ico">
+<link rel="shortcut icon" href="ABAPIcon.ico">
+<LINK rel="stylesheet" href="abap_docu.css" type="text/css">
+<script language="javascript" type="text/javascript" src="functions.js"></script>
+<script type="text/JavaScript">
+function urlToClipboard(id){
+ try{ var loc = top.location.href;}
+ catch(e){ alert( "URL cannnot be determined" ); return; }
+ var field = document.getElementById(id);
+ field.focus();
+ if ( loc.search( ".htm" ) == -1 && loc.search( ".HTM" ) == -1  ){ loc = loc + "index.htm"; }
+ if (   loc.search( "index.htm" ) != -1
+     || loc.search( "INDEX.HTM" ) != -1 ){
+   var off = loc.search( "file=" );
+   if ( off == -1  ){
+     field.value = loc + "?file=abencds_proj_view_virtel_abexa.htm"; }
+   else {
+     field.value = loc.substring( 0, off ) + "file=abencds_proj_view_virtel_abexa.htm";
+   }
+ }
+ else {
+    field.value = loc; }
+ field.setSelectionRange(0, field.value.length);
+ var r = confirm( "Copy URL to clipboard?\n\n" + field.value + "\n\nCopy to clipboard does not work in all browsers." );
+ if (r == true) {
+   try{
+     document.execCommand("copy");
+   }
+     catch(e){ alert( "URL could not be copied to clipboard" ); }
+ }
+ window.scrollTo(0,0);
+}
+</script>
+
+<script>
+window.adobeDataLayer = window.adobeDataLayer || [];
+window.adobeDataLayer.push({
+'event': 'globalDL',
+'site': { 
+'name': 'help',
+'country': 'glo'
+},
+'user': {
+'loginStatus': 'no'
+}
+});
+window.adobeDataLayer.push({ 
+'event': 'pageView', 
+'page': { 
+'name':  "", 
+'section': location.pathname.slice(1, location.pathname.indexOf("/", 1)), 
+'language': "en", 
+'country': "US", 
+'referrer': "https://help.sap.com/doc/abapdocu_755_index_htm/7.55/en-US/abap_docu_tree.htm", 
+'url': location.href, 
+'details': { 
+'productID':  "ABAP", 
+'deliverableID': "abapdocu_755_index_htm", 
+'topicID': "n/a", 
+'version': "7.55", 
+'machineTranslated': "no", 
+}, 
+}, 
+'user': { 
+'loginStatus': "no", 
+},
+}); 
+window.adobeDataLayer.push({
+'event': "stBeaconReady"
+}); 
+</script>
+</head>
+<body>
+<div class="all">
+<div style="float:right;">
+<input type="button" value="URL"
+style="font-size:10px; width:30px; height:18px; padding:0; "
+onclick="urlToClipboard('url')" title="Copy URL to Clipboard" ></div>
+<p>
+<input name="query" id="query" value="" type="text" title="Suchbegriff" size="30" maxlength="30" onkeyup="getInput()">&nbsp;
+<input type="button" value="Search"
+style="font-size:12px; width:50px; height:18px; padding:0"
+onclick="call_search('search.htm')" title="Search in ABAP Keyword Documentation" >
+<hr style="width:100%;height:1px"></p>
+<p class="copyright">AS ABAP Release 755, &copy;Copyright 2020 SAP SE. All rights reserved.</p>
+<span class="path">
+<a href="javascript:call_link('abenabap.htm')" class="blue">ABAP - Keyword Documentation</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds.htm')" class="blue">ABAP - Core Data Services (ABAP CDS)</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds_entities.htm')" class="blue">ABAP CDS - Data Definitions</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds_f1_ddl_syntax.htm')" class="blue">ABAP CDS - DDL for Data Definitions</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds_view_entity.htm')" class="blue">ABAP CDS - CDS Entities</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds_proj_views.htm')" class="blue">ABAP CDS - Projection Views</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds_define_view_as_projection.htm')" class="blue">CDS DDL - DEFINE VIEW ENTITY AS PROJECTION</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds_proj_view_element_list.htm')" class="blue">CDS DDL - projection_view, element_list</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds_proj_view_virtual_element.htm')" class="blue">CDS DDL - projection_view, VIRTUAL</a>&nbsp;&rarr;&nbsp;
+</span>
+<p><span class="h1">
+CDS DDL - projection_view, calculating a virtual element
+</span></p>
+<!-- @@DISCLAIMER@@ -->
+<p>
+This example demonstrates how a <a href="javascript:call_link('abencds_virtual_element_glosry.htm')" class="grey" title="Glossary Entry">virtual element</a> is calculated at runtime.
+</p>
+<A name="@@ITOC@@ABENCDS_PROJ_VIEW_VIRTEL_ABEXA_1"></A>
+<p><span class="h2">
+Source Code
+</span></p>
+<!-- Begin code -->
+<p class="qtextml1"><span class="qtextgrey">
+REPORT demo_consume_bs_proj_view_virt.<br>
+<br>
+CLASS demo DEFINITION.<br>
+&nbsp;&nbsp;PUBLIC SECTION.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;CLASS-METHODS main.<br>
+ENDCLASS.<br>
+<br>
+CLASS demo IMPLEMENTATION.<br>
+&nbsp;&nbsp;METHOD main.<br>
+</span><span class="qtext">
+&nbsp;&nbsp;&nbsp;&nbsp;DATA(service_binding) = `DEMO_SB_SALES_PV_SO_EXP`.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;DATA(entity)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= `DEMO_SALES_PV_SO_EXP`.<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;SELECT *<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FROM demo_sales_pv_so_exp<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; INTO TABLE @DATA(from_select).&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot;#EC CI_NOWHERE<br>
+&nbsp;&nbsp;&nbsp;&nbsp;cl_demo_output=&gt;write( from_select ).<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;DATA from_bs TYPE STANDARD TABLE OF demo_sales_pv_so_exp<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; WITH EMPTY KEY.<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;TRY.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/iwbep/cl_cp_client_proxy_fact=&gt;create_v2_local_proxy(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VALUE #( service_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= service_binding<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; service_version = '0001' )<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )-&gt;create_resource_for_entity_set( CONV #( entity )<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )-&gt;create_request_for_read(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )-&gt;execute(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )-&gt;get_business_data(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IMPORTING et_business_data = from_bs ).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cl_demo_output=&gt;display( from_bs ).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CATCH /iwbep/cx_gateway INTO DATA(exc2).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cl_demo_output=&gt;display( exc2-&gt;get_text( ) ).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ENDTRY.<br>
+</span><span class="qtextgrey">
+&nbsp;&nbsp;ENDMETHOD.<br>
+ENDCLASS.<br>
+<br>
+START-OF-SELECTION.<br>
+&nbsp;&nbsp;demo=&gt;main( ).<br>
+</span></p>
+<!-- End code -->
+<A name="@@ITOC@@ABENCDS_PROJ_VIEW_VIRTEL_ABEXA_2"></A>
+<p><span class="h2">
+Description
+</span></p>
+<p>
+The example accesses the CDS projection view <span class="lnkgrey"><span class="qtext400">DEMO_SALES_PV_SO_EXP</span></span>
+in which a virtual element <span class="qtext400">expiry_date</span> is bound to an ABAP class <span class="lnkgrey"><span class="qtext400">CL_DEMO_SALES_VIRT_ELEM_EXIT</span></span>:
+</p>
+<ul class="disc">
+<li>First, it reads data from the view using an ABAP SQL <span class="qtext400">SELECT</span> statement.</li>
+</ul>
+<ul class="disc">
+<li>Second, it reads data from the view using the
+<a href="javascript:call_link('abenservice_binding_glosry.htm')" class="grey" title="Glossary Entry">service binding</a> <span class="qtext400">
+DEMO_SB_SALES_PV_SO_EXP</span>. For that, an <span class="lnkgrey">OData Client Proxy</span> is used, that accesses the OData service of the service binding.</li>
+</ul>
+<p>
+When using ABAP SQL, the class <span class="qtext400">CL_DEMO_SALES_VIRT_ELEM_EXIT</span> is not accessed
+and the virtual element is not calculated. When using the service binding, the class <span class="qtext400">CL_DEMO_SALES_VIRT_ELEM_EXIT</span> is accessed. When using the OData service, the results of the query are provided by the
+<a href="javascript:call_link('abensadl_glosry.htm')" class="grey" title="Glossary Entry">SADL</a> framework. The SADL framework uses ABAP SQL and also calls the method for calculating the virtual element.
+</p>
+<br>
+<br>
+<br>
+<br>
+</DIV>
+<fieldset style="opacity:0">
+<input id="url" type="text" />
+</fieldset>
+</BODY>
+</html>

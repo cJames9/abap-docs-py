@@ -1,0 +1,755 @@
+<!doctype HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="EN">
+<!-- ABENCDS_UNION_V1 -->
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="author" content="SAP">
+<meta name="description" content="CDS DDL - DDIC-based View, SELECT, UNION">
+<title>
+CDS DDL - DDIC-based View, SELECT, UNION - ABAP Keyword Documentation
+</title>
+<link rel="icon" href="ABAPIcon.ico" type="image/ico">
+<link rel="shortcut icon" href="ABAPIcon.ico">
+<LINK rel="stylesheet" href="abap_docu.css" type="text/css">
+<script language="javascript" type="text/javascript" src="functions.js"></script>
+<script type="text/JavaScript">
+function urlToClipboard(id){
+ try{ var loc = top.location.href;}
+ catch(e){ alert( "URL cannnot be determined" ); return; }
+ var field = document.getElementById(id);
+ field.focus();
+ if ( loc.search( ".htm" ) == -1 && loc.search( ".HTM" ) == -1  ){ loc = loc + "index.htm"; }
+ if (   loc.search( "index.htm" ) != -1
+     || loc.search( "INDEX.HTM" ) != -1 ){
+   var off = loc.search( "file=" );
+   if ( off == -1  ){
+     field.value = loc + "?file=abencds_union_v1.htm"; }
+   else {
+     field.value = loc.substring( 0, off ) + "file=abencds_union_v1.htm";
+   }
+ }
+ else {
+    field.value = loc; }
+ field.setSelectionRange(0, field.value.length);
+ var r = confirm( "Copy URL to clipboard?\n\n" + field.value + "\n\nCopy to clipboard does not work in all browsers." );
+ if (r == true) {
+   try{
+     document.execCommand("copy");
+   }
+     catch(e){ alert( "URL could not be copied to clipboard" ); }
+ }
+ window.scrollTo(0,0);
+}
+</script>
+
+<script>
+window.adobeDataLayer = window.adobeDataLayer || [];
+window.adobeDataLayer.push({
+'event': 'globalDL',
+'site': { 
+'name': 'help',
+'country': 'glo'
+},
+'user': {
+'loginStatus': 'no'
+}
+});
+window.adobeDataLayer.push({ 
+'event': 'pageView', 
+'page': { 
+'name':  "", 
+'section': location.pathname.slice(1, location.pathname.indexOf("/", 1)), 
+'language': "en", 
+'country': "US", 
+'referrer': "https://help.sap.com/doc/abapdocu_755_index_htm/7.55/en-US/abap_docu_tree.htm", 
+'url': location.href, 
+'details': { 
+'productID':  "ABAP", 
+'deliverableID': "abapdocu_755_index_htm", 
+'topicID': "n/a", 
+'version': "7.55", 
+'machineTranslated': "no", 
+}, 
+}, 
+'user': { 
+'loginStatus': "no", 
+},
+}); 
+window.adobeDataLayer.push({
+'event': "stBeaconReady"
+}); 
+</script>
+</head>
+<body>
+<div class="all">
+<div style="float:right;">
+<input type="button" value="URL"
+style="font-size:10px; width:30px; height:18px; padding:0; "
+onclick="urlToClipboard('url')" title="Copy URL to Clipboard" ></div>
+<p>
+<input name="query" id="query" value="" type="text" title="Suchbegriff" size="30" maxlength="30" onkeyup="getInput()">&nbsp;
+<input type="button" value="Search"
+style="font-size:12px; width:50px; height:18px; padding:0"
+onclick="call_search('search.htm')" title="Search in ABAP Keyword Documentation" >
+<hr style="width:100%;height:1px"></p>
+<p class="copyright">AS ABAP Release 755, &copy;Copyright 2020 SAP SE. All rights reserved.</p>
+<span class="path">
+<a href="javascript:call_link('abenabap.htm')" class="blue">ABAP - Keyword Documentation</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds.htm')" class="blue">ABAP - Core Data Services (ABAP CDS)</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds_entities.htm')" class="blue">ABAP CDS - Data Definitions</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds_f1_ddl_syntax.htm')" class="blue">ABAP CDS - DDL for Data Definitions</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds_view_entity.htm')" class="blue">ABAP CDS - CDS Entities</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds_ddic_entity.htm')" class="blue">ABAP CDS - DDIC-Based Entities</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds_v1_views.htm')" class="blue">ABAP CDS - DDIC-Based Views</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds_define_view_v1.htm')" class="blue">CDS DDL - DEFINE VIEW ddic_based</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds_select_statement_v1.htm')" class="blue">CDS DDL - DDIC-based View, SELECT</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds_select_clauses_v1.htm')" class="blue">CDS DDL - DDIC-based View, SELECT, clauses</a>&nbsp;&rarr;&nbsp;
+</span>
+<A NAME="@@UNION@@!ABAP_CDS_SELECT_V1!@@"></A>
+<A NAME="@@ALL@@!ABAP_CDS_SELECT_V1!@@"></A>
+<p><span class="h1">
+CDS DDL - DDIC-based View, SELECT, UNION
+</span></p>
+<!-- @@DISCLAIMER@@ -->
+<p><span class="h2">
+Syntax
+</span></p>
+<p>
+<span class="qtext400">... UNION <i class=bn>[</i>ALL<i class=bn>]</i> <a href="javascript:call_link('abencds_select_statement_v1.htm')" class="blue">select_statement</a> ...</span> <br><br>
+</p>
+<p><span class="h4">
+Effect
+</span></p>
+<p>
+Creates the union of rows in the result sets of two <a href="javascript:call_link('abencds_select_statement_v1.htm')" class="blue"><span class="qtext400">SELECT</span> statements</a> of a
+<a href="javascript:call_link('abencds_v1_view_glosry.htm')" class="grey" title="Glossary Entry">CDS DDIC-based view</a>. This
+can only happen if the result sets have the same number of elements and have a compatible data type
+in each position (pair by pair). The data types <span class="qtext400">DF16_...</span>, <span class="qtext400">DF34_...</span>,
+<span class="qtext400">LCHR</span>,<span class="qtext400">LRAW</span>,<span class="qtext400">STRING</span>,
+<span class="qtext400">RAWSTRING</span>, and <span class="qtext400">GEOM_EWKB</span> are not supported.
+A union result set can itself be the left side of a further union. If the addition <span class="qtext400">ALL</span>
+is not specified, all duplicate entries are removed from the result set. They are not removed if <span class="qtext400">
+ALL</span> is specified. The properties of the elements of the merged result set are determined as follows:
+</p>
+<ul class="disc">
+<li>Element names</li>
+</ul>
+<ul class="circlem2">
+<li>If an explicit <a href="javascript:call_link('abencds_name_list_v1.htm')" class="blue">name list</a> is specified, this list determines the names of the elements</li>
+</ul>
+<ul class="circlem2">
+<li>If no explicit <a href="javascript:call_link('abencds_name_list_v1.htm')" class="blue">name list</a> is specified, the direct
+element names or the alternative element names defined using <span class="qtext400">AS</span> must match
+for each column in the <a href="javascript:call_link('abencds_select_list_v1.htm')" class="blue"><span class="qtext400">SELECT</span> lists</a> of all <span class="qtext400">SELECT</span> statements and are used.</li>
+</ul>
+<ul class="disc">
+<li>Key elements</li>
+</ul>
+<dl><dd>
+The definition of the key elements is taken from the <a href="javascript:call_link('abencds_select_list_v1.htm')" class="blue"><span class="qtext400">SELECT</span> list</a> of the first <span class="qtext400">SELECT</span> statement.
+</dd></dl>
+<ul class="disc">
+<li>Element annotations</li>
+</ul>
+<dl><dd>
+<a href="javascript:call_link('abencds_element_annotations_v1.htm')" class="blue">Element annotations</a> are applied only from
+the <a href="javascript:call_link('abencds_select_list_v1.htm')" class="blue"><span class="qtext400">SELECT</span> list</a> of the first <span class="qtext400">SELECT</span> statement.
+</dd></dl>
+<ul class="disc">
+<li>Data type</li>
+</ul>
+<ul class="circlem2">
+<li>The data type of each element of the CDS entity is the dictionary type of the element from the <a href="javascript:call_link('abencds_select_list_v1.htm')" class="blue">
+<span class="qtext400">SELECT</span> list</a> of the first <span class="qtext400">SELECT</span> statement.</li>
+</ul>
+<ul class="circlem2">
+<li>The data type used to create the union set on the database is a data type whose value range covers the data types of the associated columns of all result sets involved.</li>
+</ul>
+<p>
+The following table shows which data types can be merged with which data types of the following <span class="qtext400">
+SELECT</span> statements in the <a href="javascript:call_link('abencds_select_list_v1.htm')" class="blue"><span class="qtext400">SELECT</span>
+list</a> of the first <span class="qtext400">SELECT</span> statement using <span class="qtext400">UNION</span>.
+</p>
+<table border>
+<tr>
+<td><span class="bold">First/following</span></td>
+<td><span class="bold"><span class="qtext400">INT1</span></span></td>
+<td><span class="bold"><span class="qtext400">INT2</span></span></td>
+<td><span class="bold"><span class="qtext400">INT4</span></span></td>
+<td><span class="bold"><span class="qtext400">INT8</span></span></td>
+<td><span class="bold"><span class="qtext400">DEC</span></span></td>
+<td><span class="bold"><span class="qtext400">CURR</span></span></td>
+<td><span class="bold"><span class="qtext400">QUAN</span></span></td>
+<td><span class="bold"><span class="qtext400">FLTP</span></span></td>
+<td><span class="bold"><span class="qtext400">CHAR</span></span></td>
+<td><span class="bold"><span class="qtext400">SSTRING</span></span></td>
+<td><span class="bold"><span class="qtext400">NUMC</span></span></td>
+<td><span class="bold"><span class="qtext400">DATS</span></span></td>
+<td><span class="bold"><span class="qtext400">TIMS</span></span></td>
+<td><span class="bold"><span class="qtext400">ACCP</span></span></td>
+<td><span class="bold"><span class="qtext400">CLNT</span></span></td>
+<td><span class="bold"><span class="qtext400">LANG</span></span></td>
+<td><span class="bold"><span class="qtext400">UNIT</span></span></td>
+<td><span class="bold"><span class="qtext400">CUKY</span></span></td>
+<td><span class="bold"><span class="qtext400">RAW</span></span></td>
+</tr>
+<tr>
+<td><span class="bold"><span class="qtext400">INT1</span></span></td>
+<td>x</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><span class="bold"><span class="qtext400">INT2</span></span></td>
+<td>x</td>
+<td>x</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><span class="bold"><span class="qtext400">INT4</span></span></td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><span class="bold"><span class="qtext400">INT8</span></span></td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><span class="bold"><span class="qtext400">DEC</span></span></td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><span class="bold"><span class="qtext400">CURR</span></span></td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><span class="bold"><span class="qtext400">QUAN</span></span></td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><span class="bold"><span class="qtext400">FLTP</span></span></td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>w</td>
+<td>x</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><span class="bold"><span class="qtext400">CHAR</span></span></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>w</td>
+<td>w</td>
+<td>l</td>
+<td>w</td>
+<td>w</td>
+<td>l</td>
+<td>l</td>
+<td>l</td>
+<td>l</td>
+<td>l</td>
+<td>-</td>
+</tr>
+<tr>
+<td><span class="bold"><span class="qtext400">SSTRING</span></span></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>w</td>
+<td>w</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><span class="bold"><span class="qtext400">NUMC</span></span></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>w</td>
+<td>-</td>
+<td>l</td>
+<td>l</td>
+<td>l</td>
+<td>l</td>
+<td>l</td>
+<td>l</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><span class="bold"><span class="qtext400">DATS</span></span></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>w</td>
+<td>-</td>
+<td>l</td>
+<td>x</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><span class="bold"><span class="qtext400">TIMS</span></span></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>w</td>
+<td>-</td>
+<td>l</td>
+<td>-</td>
+<td>x</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><span class="bold"><span class="qtext400">ACCP</span></span></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>l</td>
+<td>-</td>
+<td>l</td>
+<td>-</td>
+<td>-</td>
+<td>x</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><span class="bold"><span class="qtext400">CLNT</span></span></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>l</td>
+<td>-</td>
+<td>l</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>x</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><span class="bold"><span class="qtext400">LANG</span></span></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>l</td>
+<td>-</td>
+<td>l</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>x</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><span class="bold"><span class="qtext400">UNIT</span></span></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>l</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>x</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><span class="bold"><span class="qtext400">CUKY</span></span></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>l</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>x</td>
+<td>-</td>
+</tr>
+<tr>
+<td><span class="bold"><span class="qtext400">RAW</span></span></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>x</td>
+</tr>
+</table><br>
+<p>
+There are no further restrictions to note in combinations using <span class="qtext400">"x"</span>. The following rules apply to the other combinations:
+</p>
+<ul class="disc">
+<li>In combinations with <span class="qtext400">"w"</span>, the length or the value range of the data
+type in the first <span class="qtext400">SELECT</span> must be long enough for all following <span class="qtext400">SELECT</span> lists. If this is not the case, a syntax check warning is raised.</li>
+</ul>
+<ul class="disc">
+<li>In combinations using <span class="qtext400">"l"</span>, the lengths of the data types must match exactly.</li>
+</ul>
+<p>
+If the length or value range of the first element does not cover the following elements in combinations
+with <span class="qtext400">"w"</span>, the value returned by the database can be too great for the
+data type of the element of the CDS entity. It is still possible to activate the view here, but the content may be truncated or exceptions may be raised in ABAP SQL
+<a href="javascript:call_link('abenquery_glosry.htm')" class="grey" title="Glossary Entry">queries</a> if a type reference is applied to the entity. This is due to the
+<a href="javascript:call_link('abenselect_into_conversion.htm')" class="blue">assignment rules</a> of the <a href="javascript:call_link('abapinto_clause.htm')" class="blue">
+<span class="qtext">INTO</span></a> clause. Assignments to ABAP data objects with a sufficiently large value range, on the other hand, do not cause problems.
+</p>
+<p>
+A CDS view in which union sets are formed with <span class="qtext400">UNION</span> can expose
+<a href="javascript:call_link('abencds_association_glosry.htm')" class="grey" title="Glossary Entry">CDS associations</a>. A
+CDS association must be defined and exposed in the same way in all <span class="qtext400">SELECT</span>
+statements joined with <span class="qtext400">UNION</span>. That is, CDS associations that are exposed
+in the respective <a href="javascript:call_link('abencds_select_list_v1.htm')" class="blue"><span class="qtext400">SELECT</span>
+lists</a> must appear in all <span class="qtext400">SELECT</span> statements joined with <span class="qtext400">UNION</span> and the following requirements must be met:
+</p>
+<ul class="disc">
+<li>They have the same name.</li>
+</ul>
+<ul class="disc">
+<li>They have the same  <a href="javascript:call_link('abencardinality_glosry.htm')" class="grey" title="Glossary Entry">cardinality</a>.</li>
+</ul>
+<ul class="disc">
+<li>They must be exposed at the same position in the <a href="javascript:call_link('abencds_select_list_v1.htm')" class="blue"><span class="qtext400">SELECT</span> list</a> using a
+<a href="javascript:call_link('abencds_path_expression_v1.htm')" class="blue">path expression</a>.</li>
+</ul>
+<ul class="disc">
+<li>They must have the same <span class="qtext">ON</span> conditions, that is:</li>
+</ul>
+<ul class="circlem2">
+<li>The conditions must relate to the same fields in the annotation source and annotation target and express the same logic for these fields.</li>
+</ul>
+<ul class="circlem2">
+<li>The fields of the <a href="javascript:call_link('abenassociation_source_glosry.htm')" class="grey" title="Glossary Entry">association
+source</a> that are listed in conditions must be at identical respective positions in the <span class="qtext400">SELECT</span> list.</li>
+</ul>
+<p>
+These rules also apply if a CDS association is defined in a data source of a <span class="qtext400">SELECT</span>
+statement and is exposed by the current statement. From outside, the CDS associations with the same
+name that are exposed in the individual <span class="qtext400">SELECT</span> lists act like a CDS association
+exposed by the union set. There are no restrictions on CDS associations that are not exposed in the <span class="qtext400">SELECT</span> lists.
+</p>
+<p><span class="h4">
+Hints
+</span></p>
+<ul class="disc">
+<li>Union sets can be a good way of transforming non-standardized DDIC database tables into a standardized view of the data.</li>
+</ul>
+<ul class="disc">
+<li>If the length of the value range of an element from the <span class="qtext400">SELECT</span> list
+of the first <span class="qtext400">SELECT</span> statement does not cover the associated elements of
+the following <span class="qtext400">SELECT</span> statements, it is advisable to define an appropriate
+type with a suitable <a href="javascript:call_link('abencds_cast_expression_v1.htm')" class="blue"><span class="qtext400">CAST</span></a> expression.</li>
+</ul>
+<ul class="disc">
+<li>The maximum number of different <span class="qtext400">SELECT</span> statements that can be joined
+using <span class="qtext400">UNION</span> depends on the database system. If this number is exceeded, the CDS view cannot be activated.</li>
+</ul>
+<p><span class="h4">
+Examples
+</span></p>
+<p>
+Union set without name list. The element names of the <span class="qtext400">SELECT</span> lists must match.
+</p>
+<dl><dd>
+<span class="qtext400">@AbapCatalog.sqlViewName: '...' <br>define view ... as <br>&nbsp;&nbsp;select <br>
+&nbsp;&nbsp;&nbsp;&nbsp;from demo_join1 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ a as c1, b as c2, c as c3, d as c4 } <br>
+&nbsp;&nbsp;&nbsp;&nbsp;union <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;select <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;from demo_join2 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ d as c1, e as c2, f as c3, g as c4 }</span>
+</dd></dl>
+<p>
+Union set with name list. The element names of the <span class="qtext400">SELECT</span> lists do not need to match.
+</p>
+<dl><dd>
+<span class="qtext400">@AbapCatalog.sqlViewName: '...' <br>define view ... ( c1, c2, c3, c4 ) as <br>&nbsp;&nbsp;select <br>
+&nbsp;&nbsp;&nbsp;&nbsp;from demo_join1 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ a, b, c, d } <br>&nbsp;&nbsp;&nbsp;&nbsp;union <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;select <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;from demo_join2 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ d, e, f, g }</span>
+</dd></dl>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+The following CDS view creates the union of the result sets of two <span class="qtext400">SELECT</span>
+statements. The element <span class="qtext400">col1</span> in the first <span class="qtext400">SELECT</span>
+list has the type <span class="qtext400">INT4</span>, whereas the associated element <span class="qtext400">col1</span>
+in the second <span class="qtext400">SELECT</span> list has the type <span class="qtext400">INT8</span>.
+This is why a syntax check warning is raised. In the case of the second element, <span class="qtext400">col2</span>,
+the example demonstrates how the warning can be bypassed using a <a href="javascript:call_link('abencds_cast_expression_v1.htm')" class="blue"><span class="qtext400">CAST</span></a> to the type <span class="qtext400">INT8</span>.
+</p>
+<dl><dd>
+<span class="qtext400">@AbapCatalog.sqlViewName: 'DEMOCDSUNIONTYPE' <br>@AccessControl.authorizationCheck: #NOT_REQUIRED <br>
+define view Demo_Cds_Union_Element_Type( <br>&nbsp;&nbsp;&nbsp;&nbsp;id, <br>&nbsp;&nbsp;&nbsp;&nbsp;col1, <br>
+&nbsp;&nbsp;&nbsp;&nbsp;col2 <br>&nbsp;&nbsp;) <br>&nbsp;&nbsp;as select from <br>&nbsp;&nbsp;&nbsp;&nbsp;demo_expressions <br>
+&nbsp;&nbsp;&nbsp;&nbsp;{ <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;id, <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;num1
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;as col1, <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cast( num1 as abap.int8 ) as col2 <br>&nbsp;&nbsp;&nbsp;&nbsp;} <br>
+union all select from <br>&nbsp;&nbsp;demo_expressions <br>&nbsp;&nbsp;&nbsp;&nbsp;{ <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;id, <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;numlong1 as col1, <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;numlong1 as col2 <br>&nbsp;&nbsp;&nbsp;&nbsp;}</span>
+</dd></dl>
+<p>
+The program <span class="lnkgrey"><span class="qtext400">DEMO_CDS_UNION_ELEMENT_TYPE</span></span> uses <a href="javascript:call_link('abapselect.htm')" class="blue"><span class="qtext">SELECT</span></a> to access the view four times:
+</p>
+<ul class="disc">
+<li>The first access writes directly to an internal table with the line type of the CDS entity. The
+access works because the value of the element <span class="qtext400">col1</span> matches the value range of the data type <span class="qtext">i</span>.</li>
+</ul>
+<ul class="disc">
+<li>The second access is the same as the first but one value in the element <span class="qtext400">col1</span>
+is outside the value range of the data type <span class="qtext">i</span> of the first column of the internal table <span class="qtext">result2</span>. This is why an exception is raised.</li>
+</ul>
+<ul class="disc">
+<li>In the third access, the exception is prevented since the data type of the first column of the result
+set (and hence the data type of the internal table <span class="qtext">result3</span>) is transformed
+to <span class="qtext">int8</span> using a <a href="javascript:call_link('abensql_cast.htm')" class="blue"><span class="qtext">CAST</span></a> in ABAP SQL.</li>
+</ul>
+<ul class="disc">
+<li>In the fourth access, the exception is prevented due to an appropriate declaration of the data type of the first column of the internal table <span class="qtext">result4</span>.</li>
+</ul>
+<p>
+The recommended method in all cases, however, is to handle the second element using a <a href="javascript:call_link('abencds_cast_expression_v1.htm')" class="blue"><span class="qtext400">CAST</span></a> in the CDS view.
+</p>
+<br>
+<br>
+<br>
+<br>
+</DIV>
+<fieldset style="opacity:0">
+<input id="url" type="text" />
+</fieldset>
+</BODY>
+</html>

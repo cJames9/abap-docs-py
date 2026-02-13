@@ -1,0 +1,185 @@
+<!doctype HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="EN">
+<!-- ABENSQL_EXPR_OVER_NTILE_ABEXA -->
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="author" content="SAP">
+<meta name="description" content="sql_win - Window Function NTILE">
+<title>
+sql_win - Window Function NTILE - ABAP Keyword Documentation
+</title>
+<link rel="icon" href="ABAPIcon.ico" type="image/ico">
+<link rel="shortcut icon" href="ABAPIcon.ico">
+<LINK rel="stylesheet" href="abap_docu.css" type="text/css">
+<script language="javascript" type="text/javascript" src="functions.js"></script>
+<script type="text/JavaScript">
+function urlToClipboard(id){
+ try{ var loc = top.location.href;}
+ catch(e){ alert( "URL cannnot be determined" ); return; }
+ var field = document.getElementById(id);
+ field.focus();
+ if ( loc.search( ".htm" ) == -1 && loc.search( ".HTM" ) == -1  ){ loc = loc + "index.htm"; }
+ if (   loc.search( "index.htm" ) != -1
+     || loc.search( "INDEX.HTM" ) != -1 ){
+   var off = loc.search( "file=" );
+   if ( off == -1  ){
+     field.value = loc + "?file=abensql_expr_over_ntile_abexa.htm"; }
+   else {
+     field.value = loc.substring( 0, off ) + "file=abensql_expr_over_ntile_abexa.htm";
+   }
+ }
+ else {
+    field.value = loc; }
+ field.setSelectionRange(0, field.value.length);
+ var r = confirm( "Copy URL to clipboard?\n\n" + field.value + "\n\nCopy to clipboard does not work in all browsers." );
+ if (r == true) {
+   try{
+     document.execCommand("copy");
+   }
+     catch(e){ alert( "URL could not be copied to clipboard" ); }
+ }
+ window.scrollTo(0,0);
+}
+</script>
+
+<script>
+window.adobeDataLayer = window.adobeDataLayer || [];
+window.adobeDataLayer.push({
+'event': 'globalDL',
+'site': { 
+'name': 'help',
+'country': 'glo'
+},
+'user': {
+'loginStatus': 'no'
+}
+});
+window.adobeDataLayer.push({ 
+'event': 'pageView', 
+'page': { 
+'name':  "", 
+'section': location.pathname.slice(1, location.pathname.indexOf("/", 1)), 
+'language': "en", 
+'country': "US", 
+'referrer': "https://help.sap.com/doc/abapdocu_755_index_htm/7.55/en-US/abap_docu_tree.htm", 
+'url': location.href, 
+'details': { 
+'productID':  "ABAP", 
+'deliverableID': "abapdocu_755_index_htm", 
+'topicID': "n/a", 
+'version': "7.55", 
+'machineTranslated': "no", 
+}, 
+}, 
+'user': { 
+'loginStatus': "no", 
+},
+}); 
+window.adobeDataLayer.push({
+'event': "stBeaconReady"
+}); 
+</script>
+</head>
+<body>
+<div class="all">
+<div style="float:right;">
+<input type="button" value="URL"
+style="font-size:10px; width:30px; height:18px; padding:0; "
+onclick="urlToClipboard('url')" title="Copy URL to Clipboard" ></div>
+<p>
+<input name="query" id="query" value="" type="text" title="Suchbegriff" size="30" maxlength="30" onkeyup="getInput()">&nbsp;
+<input type="button" value="Search"
+style="font-size:12px; width:50px; height:18px; padding:0"
+onclick="call_search('search.htm')" title="Search in ABAP Keyword Documentation" >
+<hr style="width:100%;height:1px"></p>
+<p class="copyright">AS ABAP Release 755, &copy;Copyright 2020 SAP SE. All rights reserved.</p>
+<span class="path">
+<a href="javascript:call_link('abenabap.htm')" class="blue">ABAP - Keyword Documentation</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_reference.htm')" class="blue">ABAP - Programming Language</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_language_external_data.htm')" class="blue">Processing External Data</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_sql.htm')" class="blue">ABAP Database Access</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenopensql.htm')" class="blue">ABAP SQL</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenopen_sql_operands.htm')" class="blue">ABAP SQL - Operands and Expressions</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abapsql_expr.htm')" class="blue">ABAP SQL - SQL Expressions sql_exp</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abapselect_over.htm')" class="blue">sql_exp - sql_win</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abensql_expr_over_abexas.htm')" class="blue">sql_win - Examples of Window Expressions</a>&nbsp;&rarr;&nbsp;
+</span>
+<p><span class="h1">
+sql_win - Window Function NTILE
+</span></p>
+<!-- @@DISCLAIMER@@ -->
+<p>
+This example demonstrates the <a href="javascript:call_link('abapselect_over.htm')" class="blue">window expression</a> with the
+<a href="javascript:call_link('abenwindow_function_glosry.htm')" class="grey" title="Glossary Entry">window function</a> <a href="javascript:call_link('abensql_win_func.htm')" class="blue"><span class="qtext">NTILE</span></a>.
+</p>
+<A name="@@ITOC@@ABENSQL_EXPR_OVER_NTILE_ABEXA_1"></A>
+<p><span class="h2">
+Source Code
+</span></p>
+<!-- Begin code -->
+<p class="qtextml1"><span class="qtextgrey">
+REPORT demo_select_over_ntile.<br>
+<br>
+CLASS demo DEFINITION.<br>
+&nbsp;&nbsp;PUBLIC SECTION.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;CLASS-METHODS:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;class_constructor,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;main.<br>
+ENDCLASS.<br>
+<br>
+CLASS demo IMPLEMENTATION.<br>
+&nbsp;&nbsp;METHOD main.<br>
+</span><span class="qtext">
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;SELECT name,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; salary,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; NTILE( 5 ) OVER( ORDER BY salary ) AS ntile<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FROM demo_employees<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; INTO TABLE @DATA(result).<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;cl_demo_output=&gt;display( result ).<br>
+</span><span class="qtextgrey">
+&nbsp;&nbsp;ENDMETHOD.<br>
+<br>
+&nbsp;&nbsp;METHOD class_constructor.<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;DELETE FROM demo_employees.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;INSERT demo_employees FROM TABLE @(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; VALUE #( ( name = 'Lothar Sudhoff' salary = '1354.00' )<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( name = 'Christa Martin' salary = '3247.00' )<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( name = 'Illya Gueldenpfennig' salary = '7453.00' )<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( name = 'Johannes Legrand' salary = '1468.00' )<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( name = 'Johann Buchholm' salary = '3245.00' )<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( name = 'Holm Trensch' salary = '2324.00' )<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( name = 'Laura Lindwurm' salary = '3247.00' )<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( name = 'Thilo Eichbaum' salary = '5436.00' )<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( name = 'Amelie Babilon' salary = '3485.00' )<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( name = 'Ulla Babilon' salary = '5489.00' )<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( name = 'Anna Picard' salary = '7453.00' )<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ) ).<br>
+&nbsp;&nbsp;ENDMETHOD.<br>
+ENDCLASS.<br>
+<br>
+START-OF-SELECTION.<br>
+&nbsp;&nbsp;demo=&gt;main( ).<br>
+</span></p>
+<!-- End code -->
+<A name="@@ITOC@@ABENSQL_EXPR_OVER_NTILE_ABEXA_2"></A>
+<p><span class="h2">
+Description
+</span></p>
+<p>
+All employees from the <span class="qtext400">DEMO_EMPLOYEES</span> table are sorted by their salary,
+starting with the lowest, and distributed into five salary groups by the <span class="qtext">NTILE</span>
+function. The first group, group 1, has one entry more than the other four groups, as the number of employees (11) cannot be distributed equally into the number of buckets (five in this example).
+</p>
+<br>
+<br>
+<br>
+<br>
+</DIV>
+<fieldset style="opacity:0">
+<input id="url" type="text" />
+</fieldset>
+</BODY>
+</html>

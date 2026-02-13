@@ -1,0 +1,271 @@
+<!doctype HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="EN">
+<!-- ABENNEWS-46-OBJECTS-ENTWICKLUNGEN -->
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="author" content="SAP">
+<meta name="description" content="ABAP Objects - Further Developments in Release 4.6A">
+<title>
+ABAP Objects - Further Developments in Release 4.6A - ABAP Keyword Documentation
+</title>
+<link rel="icon" href="ABAPIcon.ico" type="image/ico">
+<link rel="shortcut icon" href="ABAPIcon.ico">
+<LINK rel="stylesheet" href="abap_docu.css" type="text/css">
+<script language="javascript" type="text/javascript" src="functions.js"></script>
+<script type="text/JavaScript">
+function urlToClipboard(id){
+ try{ var loc = top.location.href;}
+ catch(e){ alert( "URL cannnot be determined" ); return; }
+ var field = document.getElementById(id);
+ field.focus();
+ if ( loc.search( ".htm" ) == -1 && loc.search( ".HTM" ) == -1  ){ loc = loc + "index.htm"; }
+ if (   loc.search( "index.htm" ) != -1
+     || loc.search( "INDEX.HTM" ) != -1 ){
+   var off = loc.search( "file=" );
+   if ( off == -1  ){
+     field.value = loc + "?file=abennews-46-objects-entwicklungen.htm"; }
+   else {
+     field.value = loc.substring( 0, off ) + "file=abennews-46-objects-entwicklungen.htm";
+   }
+ }
+ else {
+    field.value = loc; }
+ field.setSelectionRange(0, field.value.length);
+ var r = confirm( "Copy URL to clipboard?\n\n" + field.value + "\n\nCopy to clipboard does not work in all browsers." );
+ if (r == true) {
+   try{
+     document.execCommand("copy");
+   }
+     catch(e){ alert( "URL could not be copied to clipboard" ); }
+ }
+ window.scrollTo(0,0);
+}
+</script>
+
+<script>
+window.adobeDataLayer = window.adobeDataLayer || [];
+window.adobeDataLayer.push({
+'event': 'globalDL',
+'site': { 
+'name': 'help',
+'country': 'glo'
+},
+'user': {
+'loginStatus': 'no'
+}
+});
+window.adobeDataLayer.push({ 
+'event': 'pageView', 
+'page': { 
+'name':  "", 
+'section': location.pathname.slice(1, location.pathname.indexOf("/", 1)), 
+'language': "en", 
+'country': "US", 
+'referrer': "https://help.sap.com/doc/abapdocu_755_index_htm/7.55/en-US/abap_docu_tree.htm", 
+'url': location.href, 
+'details': { 
+'productID':  "ABAP", 
+'deliverableID': "abapdocu_755_index_htm", 
+'topicID': "n/a", 
+'version': "7.55", 
+'machineTranslated': "no", 
+}, 
+}, 
+'user': { 
+'loginStatus': "no", 
+},
+}); 
+window.adobeDataLayer.push({
+'event': "stBeaconReady"
+}); 
+</script>
+</head>
+<body>
+<div class="all">
+<div style="float:right;">
+<input type="button" value="URL"
+style="font-size:10px; width:30px; height:18px; padding:0; "
+onclick="urlToClipboard('url')" title="Copy URL to Clipboard" ></div>
+<p>
+<input name="query" id="query" value="" type="text" title="Suchbegriff" size="30" maxlength="30" onkeyup="getInput()">&nbsp;
+<input type="button" value="Search"
+style="font-size:12px; width:50px; height:18px; padding:0"
+onclick="call_search('search.htm')" title="Search in ABAP Keyword Documentation" >
+<hr style="width:100%;height:1px"></p>
+<p class="copyright">AS ABAP Release 755, &copy;Copyright 2020 SAP SE. All rights reserved.</p>
+<span class="path">
+<a href="javascript:call_link('abenabap.htm')" class="blue">ABAP - Keyword Documentation</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abennews.htm')" class="blue">ABAP - Release-Specific Changes</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abennews-4.htm')" class="blue">Changes in Releases 4.xx</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abennews-46a.htm')" class="blue">Changes in Release 4.6A</a>&nbsp;&rarr;&nbsp;
+</span>
+<p><span class="h1">
+ABAP Objects - Further Developments in Release 4.6A <br><br>
+</span></p>
+<!-- @@DISCLAIMER@@ -->
+<p>
+In Release 4.6A the following components are added to the core ABAP Objects functions: <br><br>
+</p>
+<br><A HREF="#!ABAP_MODIFICATION_1@1@" class="blue"> 1. Creating objects with explicitly specified class </A> <br>
+<br><A HREF="#!ABAP_MODIFICATION_2@2@" class="blue"> 2. Non-public instantiation </A> <br><br><A HREF="#!ABAP_MODIFICATION_3@3@" class="blue"> 3. Internal tables as collections </A> <br>
+<br><A HREF="#!ABAP_MODIFICATION_4@4@" class="blue"> 4. Functional methods in expressions </A> <br><br><A HREF="#!ABAP_MODIFICATION_5@5@" class="blue"> 5. C destructor </A> <br>
+<br><A HREF="#!ABAP_MODIFICATION_6@6@" class="blue"> 6. Change process for global interfaces </A> <br><br>
+<A HREF="#!ABAP_MODIFICATION_7@7@" class="blue"> 7. Compiler enhancements </A> <br><br><A HREF="#!ABAP_MODIFICATION_8@8@" class="blue"> 8. Internal optimizations </A> <br><br> <br><br>
+<p><span class="h4">
+<A NAME="!ABAP_MODIFICATION_1@1@"></A> <span class="bold">Modification 1</span>
+</span></p>
+<P>
+Creating Objects with Explicitly Specified Class <br><br><!-- /A --> <br>The statement <a href="javascript:call_link('abapcreate_object.htm')" class="blue">
+<span class="qtext">CREATE OBJECT</span></a> has two new variants that make it possible to specify the
+name of the class where the instance is created, both statically and dynamically. Previously, a reference
+variable with reference to the class had to be created before an object could be created. In the new
+variants of the statement <span class="qtext">CREATE OBJECT</span>, any reference variables can be used that are compatible with the specified class. <br><br> <br><br>
+</P>
+<p><span class="h4">
+<A NAME="!ABAP_MODIFICATION_2@2@"></A> <span class="bold">Modification 2</span>
+</span></p>
+<P>
+Non-Public Instantiation <br><br><!-- /A --> <br>The new additions <span class="qtext">CREATE PROTECTED</span>
+and <span class="qtext">CREATE PRIVATE</span> of the statement <a href="javascript:call_link('abapclass.htm')" class="blue"><span class="qtext">
+CLASS class DEFINITION</span></a> can be used to ensure that only the class itself or its subclasses
+can create instances of the class <span class="qtext">class</span>. This makes instance management non-ambiguous. <br><br> <br><br>
+</P>
+<p><span class="h4">
+<A NAME="!ABAP_MODIFICATION_3@3@"></A> <span class="bold">Modification 3</span>
+</span></p>
+<P>
+Internal Tables as Collections <br><br><!-- /A --> <br>If the line type of internal tables contains
+reference variables as components <span class="qtext">comp</span>, the attributes <span class="qtext">attr</span>
+of the object to which the reference of a line points can be used as key values for reading, sorting, and changing table lines. This is possible in the following statements: <br><br>
+</P>
+<ul class="disc">
+<li><span class="qtext">LOOP AT itab ... WHERE comp->attr ...</span></li>
+</ul>
+<ul class="disc">
+<li><span class="qtext">READ TABLE itab ... WITH <i class=bn>[</i>TABLE<i class=bn>]</i> KEY comp->attr = ...</span></li>
+</ul>
+<ul class="disc">
+<li><span class="qtext">SORT itab BY comp->attr ...</span></li>
+</ul>
+<ul class="disc">
+<li><span class="qtext">DELETE itab WHERE comp->attr ...</span></li>
+</ul>
+<ul class="disc">
+<li><span class="qtext">MODIFY itab ... TRANSPORTING ... WHERE comp->attr ...</span> <br><br></li>
+</ul>
+<p>
+If a table contains non-structured lines of the type of a reference variable, the attributes of the
+object to which a line points can be addressed using <span class="qtext">table_line</span><span class="qtext">->attr</span>. <br><br> <br><br>
+</p>
+<p><span class="h4">
+<A NAME="!ABAP_MODIFICATION_4@4@"></A> <span class="bold">Modification 4</span>
+</span></p>
+<P>
+<a href="javascript:call_link('abenfunctional_method_glosry.htm')" class="grey" title="Glossary Entry">Functional Methods</a> in Expressions <br>
+<br><!-- /A --> <br>Functional method calls are supported for the following statements and expressions: <br><br>
+</P>
+<ul class="disc">
+<li>In arithmetic expressions (<span class="qtext">COMPUTE</span>)</li>
+</ul>
+<ul class="disc">
+<li>In bit expressions (<span class="qtext">COMPUTE</span>)</li>
+</ul>
+<ul class="disc">
+<li>In relational expressions</li>
+</ul>
+<ul class="disc">
+<li>In multiple queries (<span class="qtext">CASE</span>, <span class="qtext">WHEN</span>)</li>
+</ul>
+<ul class="disc">
+<li>In loops (<span class="qtext">LOOP</span>)</li>
+</ul>
+<ul class="disc">
+<li>In assignments (<span class="qtext">=</span>) <br><br> <br><br></li>
+</ul>
+<p><span class="h4">
+<A NAME="!ABAP_MODIFICATION_5@5@"></A> <span class="bold">Modification 5</span>
+</span></p>
+<P>
+C Destructor <br><br><br><!-- /A -->
+</P>
+<p>
+ABAP Objects does not support an instance destructor that can be implemented in ABAP. For special cases, and for internal use only, there is a so called
+<a href="javascript:call_link('abenc_destructor.htm')" class="blue">C destructor</a>. <br><br> <br><br>
+</p>
+<p><span class="h4">
+<A NAME="!ABAP_MODIFICATION_6@6@"></A> <span class="bold">Modification 6</span>
+</span></p>
+<P>
+Change Process for Global Interfaces <br><br><br><!-- /A -->
+</P>
+<p>
+If a method is missing in the implementation, the syntax check produces a warning message instead of an error message. If the method is called at runtime, it is canceled. <br><br>
+</p>
+<p>
+If an implemented method is not used, a warning message is produced instead of an error message. The code of the method is ignored. <br><br> <br><br>
+</p>
+<p><span class="h4">
+<A NAME="!ABAP_MODIFICATION_7@7@"></A> <span class="bold">Modification 7</span>
+</span></p>
+<P>
+Compiler Enhancements <br><br><br><!-- /A -->
+</P>
+<p>
+The statement <a href="javascript:call_link('abapclass_deferred.htm')" class="blue"><span class="qtext">CLASS class DEFINITION LOAD</span></a> is no longer required with the following statements: <br><br>
+</p>
+<ul class="disc">
+<li><span class="qtext">CALL METHOD global_class=>method</span></li>
+</ul>
+<ul class="disc">
+<li><span class="qtext">SET HANDLER global_class=>method</span></li>
+</ul>
+<ul class="disc">
+<li><span class="qtext">METHODS m FOR EVENT e OF CLASS global_class</span> <br><br></li>
+</ul>
+<p>
+From within a global superclass, a subclass can be referenced provided that the superclass does not address components of the subclass. <br><br> <br><br>
+</p>
+<p><span class="h4">
+<A NAME="!ABAP_MODIFICATION_8@8@"></A> <span class="bold">Modification 8</span>
+</span></p>
+<P>
+Internal Optimizations <br><br><br><!-- /A -->
+</P>
+<ol>
+<li>
+Objects are now addressed indirectly using indexes instead of pointers. This makes the <span class="qtext">ABAP
+data</span> layout platform-independent. In addition, this ensures object mobility as a basis for future developments such as: <br><br>
+<br></li>
+</ol>
+<ul class="disc">
+<li>Integrated persistence services</li>
+</ul>
+<ul class="disc">
+<li>Shared memory objects</li>
+</ul>
+<ul class="disc">
+<li>Destroy for objects</li>
+</ul>
+<ul class="disc">
+<li>More compact memory management <br><br></li>
+</ul>
+<ul class="disc">
+<li>Improved memory management is achieved because objects are managed without blocks. In addition, objects can be released individually. <br><br></li>
+</ul>
+<ul class="disc">
+<li><a href="javascript:call_link('abengarbage_collector_glosry.htm')" class="grey" title="Glossary Entry">Garbage Collector</a>
+uses mark &amp; sweep instead of reference counting, which enables cycles to be detected. This provides efficient support for the debugger in finding all references to a specific object. <br><br></li>
+</ul>
+<ul class="disc">
+<li>Finally, a separate interface load has been introduced to relieve the load of the implementing classes from some of its tasks.</li>
+</ul>
+<br>
+<br>
+<br>
+<br>
+</DIV>
+<fieldset style="opacity:0">
+<input id="url" type="text" />
+</fieldset>
+</BODY>
+</html>

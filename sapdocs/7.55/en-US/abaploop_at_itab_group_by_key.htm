@@ -1,0 +1,275 @@
+<!doctype HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="EN">
+<!-- ABAPLOOP_AT_ITAB_GROUP_BY_KEY -->
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="author" content="SAP">
+<meta name="description" content="LOOP AT itab, group_key">
+<title>
+LOOP AT itab, group_key - ABAP Keyword Documentation
+</title>
+<link rel="icon" href="ABAPIcon.ico" type="image/ico">
+<link rel="shortcut icon" href="ABAPIcon.ico">
+<LINK rel="stylesheet" href="abap_docu.css" type="text/css">
+<script language="javascript" type="text/javascript" src="functions.js"></script>
+<script type="text/JavaScript">
+function urlToClipboard(id){
+ try{ var loc = top.location.href;}
+ catch(e){ alert( "URL cannnot be determined" ); return; }
+ var field = document.getElementById(id);
+ field.focus();
+ if ( loc.search( ".htm" ) == -1 && loc.search( ".HTM" ) == -1  ){ loc = loc + "index.htm"; }
+ if (   loc.search( "index.htm" ) != -1
+     || loc.search( "INDEX.HTM" ) != -1 ){
+   var off = loc.search( "file=" );
+   if ( off == -1  ){
+     field.value = loc + "?file=abaploop_at_itab_group_by_key.htm"; }
+   else {
+     field.value = loc.substring( 0, off ) + "file=abaploop_at_itab_group_by_key.htm";
+   }
+ }
+ else {
+    field.value = loc; }
+ field.setSelectionRange(0, field.value.length);
+ var r = confirm( "Copy URL to clipboard?\n\n" + field.value + "\n\nCopy to clipboard does not work in all browsers." );
+ if (r == true) {
+   try{
+     document.execCommand("copy");
+   }
+     catch(e){ alert( "URL could not be copied to clipboard" ); }
+ }
+ window.scrollTo(0,0);
+}
+</script>
+
+<script>
+window.adobeDataLayer = window.adobeDataLayer || [];
+window.adobeDataLayer.push({
+'event': 'globalDL',
+'site': { 
+'name': 'help',
+'country': 'glo'
+},
+'user': {
+'loginStatus': 'no'
+}
+});
+window.adobeDataLayer.push({ 
+'event': 'pageView', 
+'page': { 
+'name':  "", 
+'section': location.pathname.slice(1, location.pathname.indexOf("/", 1)), 
+'language': "en", 
+'country': "US", 
+'referrer': "https://help.sap.com/doc/abapdocu_755_index_htm/7.55/en-US/abap_docu_tree.htm", 
+'url': location.href, 
+'details': { 
+'productID':  "ABAP", 
+'deliverableID': "abapdocu_755_index_htm", 
+'topicID': "n/a", 
+'version': "7.55", 
+'machineTranslated': "no", 
+}, 
+}, 
+'user': { 
+'loginStatus': "no", 
+},
+}); 
+window.adobeDataLayer.push({
+'event': "stBeaconReady"
+}); 
+</script>
+</head>
+<body>
+<div class="all">
+<div style="float:right;">
+<input type="button" value="URL"
+style="font-size:10px; width:30px; height:18px; padding:0; "
+onclick="urlToClipboard('url')" title="Copy URL to Clipboard" ></div>
+<p>
+<input name="query" id="query" value="" type="text" title="Suchbegriff" size="30" maxlength="30" onkeyup="getInput()">&nbsp;
+<input type="button" value="Search"
+style="font-size:12px; width:50px; height:18px; padding:0"
+onclick="call_search('search.htm')" title="Search in ABAP Keyword Documentation" >
+<hr style="width:100%;height:1px"></p>
+<p class="copyright">AS ABAP Release 755, &copy;Copyright 2020 SAP SE. All rights reserved.</p>
+<span class="path">
+<a href="javascript:call_link('abenabap.htm')" class="blue">ABAP - Keyword Documentation</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_reference.htm')" class="blue">ABAP - Programming Language</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_data_working.htm')" class="blue">Processing Internal Data</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenitab.htm')" class="blue">Internal Tables (itab)</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abentable_processing_statements.htm')" class="blue">itab - Processing Statements</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abaploop_at_itab_variants.htm')" class="blue">LOOP AT itab</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abaploop_at_itab_group_by.htm')" class="blue">LOOP AT itab, GROUP BY</a>&nbsp;&rarr;&nbsp;
+</span>
+<p><span class="h1">
+LOOP AT itab, group_key
+</span></p>
+<!-- @@DISCLAIMER@@ -->
+<p><span class="h2">
+Syntax
+</span></p>
+<p>
+<span class="qtext"> ... key <i class=bn>|</i> ( key1 = dobj1 key2 = dobj2 ... <br>&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <i class=bn>[</i>gs = GROUP SIZE<i class=bn>]</i> <i class=bn>[</i>gi = GROUP INDEX<i class=bn>]</i> ) ...</span> <br><br>
+</p>
+<p><span class="h3">
+Additions:
+</span></p>
+<P>
+   <A HREF="#!ABAP_ADDITION_1@1@" class="blue"> 1. <span class="qtext">... gs = GROUP SIZE</span> </A> <br><br><A HREF="#!ABAP_ADDITION_2@2@" class="blue"> 2. <span class="qtext">... gi = GROUP INDEX</span> </A> <br><br>
+</P>
+<p><span class="h4">
+Effect
+</span></p>
+<p>
+Group key expression for constructing the group key in the
+<a href="javascript:call_link('abaploop_at_itab_group_by.htm')" class="blue">grouping</a> of internal tables. The group key is the result of the group key expression, whose data type can be defined as follows:
+</p>
+<ul class="disc">
+<li>If <span class="qtext">key</span> is specified, the group key is a single data object with any data type.</li>
+</ul>
+<ul class="disc">
+<li>If <span class="qtext">( key1 = dobj1 key2 = dobj2 ...
+)</span> is specified, the group key is a structure with the components <span class="qtext">key1</span>,
+<span class="qtext">key2</span>, ... The components can have any name and any data type. The structure type is defined here as a bound data type of the structure.</li>
+</ul>
+<p>
+<span class="qtext">key</span> or <span class="qtext">key1</span>, <span class="qtext">key2</span>, ... are
+<a href="javascript:call_link('abengeneral_expr_position_glosry.htm')" class="grey" title="Glossary Entry">general expression
+positions</a> in which the current line can be used in accordance with the output behavior defined in
+<a href="javascript:call_link('abaploop_at_itab.htm')" class="blue"><span class="qtext">result</span></a>. The data types of
+<span class="qtext">key</span> or <span class="qtext">key1</span>, <span class="qtext">key2</span>, ... must be known completely and statically.
+</p>
+<p>
+For each line of the internal table <span class="qtext">itab</span> read in the grouping phase, the
+value of the group key is calculated from the data objects, expressions, or calls specified here using the group key expression.
+</p>
+<p>
+If a group key binding is defined in the output behavior <a href="javascript:call_link('abaploop_at_itab_group_by_binding.htm')" class="blue">
+<span class="qtext">group_result</span></a> of the group loop, the data object or field symbol specified here can be used to access the value of the group key of every group in the group loop.
+</p>
+<p><span class="h4">
+Hints
+</span></p>
+<ul class="disc">
+<li>The calculated value of the group key for each read line of <span class="qtext">itab</span> must
+depend on the appropriate type of the read line to achieve a useful grouping. The following are some special cases:</li>
+</ul>
+<ul class="circlem2">
+<li>If the group key is a value independent of the line, there is only one group to which all read lines belong.</li>
+</ul>
+<ul class="circlem2">
+<li>If the group key is different for each line, there are as many groups as lines and each group contains only one line.</li>
+</ul>
+<dl><dd>
+The simplest solution is to directly assign the values of the lines to the group key or its components. However, since they are general expression positions on the right side, any type of evaluation is possible.
+</dd></dl>
+<ul class="disc">
+<li>The ability to directly construct any type of structure makes it easy to create multi-component
+group keys without having to declare a matching structure first or to concatenate the key components into, for example, a string.</li>
+</ul>
+<ul class="disc">
+<li>The syntax shown here applies both to groupings with <a href="javascript:call_link('abaploop_at_itab_group_by.htm')" class="blue"><span class="qtext">
+LOOP AT itab ... GROUP BY</span></a> and to groupings with <a href="javascript:call_link('abenfor_groups_of.htm')" class="blue"><span class="qtext">FOR GROUPS ... OF</span></a>. <br><br></li>
+</ul>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+A structured group key is used to group by more than just one criterion. The group criteria here are
+simply columns of the internal table. This is a representative binding in which the work area <span class="qtext">wa</span> is reused in the group loop to access the group key.
+</p>
+<p class="qtextml1">
+<span class="qtext">
+SELECT * <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FROM spfli <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; INTO TABLE @DATA(spfli_tab). <br>
+ <br>LOOP AT spfli_tab INTO DATA(wa) <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;GROUP BY ( key1 = wa-carrid key2 = wa-airpfrom ). <br>
+&nbsp;&nbsp;cl_demo_output=>write( |{ wa-carrid } { wa-airpfrom }| ). <br>ENDLOOP. <br>cl_demo_output=>display( ). <br><br>
+</span>
+</p>
+<A NAME="@@GROUP SIZE@@LOOP AT GROUP BY@@"></A>
+<A NAME="@@GROUP INDEX@@LOOP AT GROUP BY@@"></A>
+<p><span class="h3">
+<A NAME="!ABAP_ADDITION_1@1@"></A> <span class="bold">Addition 1</span>
+</span></p>
+<P>
+ <span class="qtext">... gs = GROUP SIZE</span>   <br><!-- /A -->
+</P>
+<p><span class="h3">
+<A NAME="!ABAP_ADDITION_2@2@"></A> <span class="bold">Addition 2</span>
+</span></p>
+<P>
+ <span class="qtext">... gi = GROUP INDEX</span>   <br><!-- /A -->
+</P>
+<p><span class="h4">
+Effect
+</span></p>
+<p>
+Declares additional components for a structured group key. These components are not part of the group key and are used to store group-specific information instead:
+</p>
+<ul class="disc">
+<li>The component <span class="qtext">gs</span> is filled with the number of group members for each group.</li>
+</ul>
+<ul class="disc">
+<li>The component <span class="qtext">gi</span> is filled with a group index for each group. The group index of the group key constructed first is 1 and is raised by 1 for each new group key.</li>
+</ul>
+<p>
+Before the additional components can be declared, a group key binding must be defined in the output
+behavior <a href="javascript:call_link('abaploop_at_itab_group_by_binding.htm')" class="blue"><span class="qtext">group_result</span></a>.
+The additional components can be accessed in the group loop using the data object or field symbol specified here.
+</p>
+<p>
+The names of the components <span class="qtext">gs</span> and <span class="qtext">gi</span> can be freely
+defined. The language elements <span class="qtext">GROUP SIZE</span> or <span class="qtext">GROUP INDEX</span> on the right side give the components their special semantics.
+</p>
+<p><span class="h4">
+Hints
+</span></p>
+<ul class="disc">
+<li>If the groups are not sorted using <a href="javascript:call_link('abaploop_at_itab_group_by.htm')" class="blue"><span class="qtext">ASCENDING</span></a>
+or <a href="javascript:call_link('abaploop_at_itab_group_by.htm')" class="blue"><span class="qtext">DESCENDING</span></a>, the
+groups in the group loop are processed in the order of the group index. If the groups are sorted differently, the original position is noted in the group index.</li>
+</ul>
+<ul class="disc">
+<li>The additional components can still be evaluated even if the addition <a href="javascript:call_link('abaploop_at_itab_group_by.htm')" class="blue">
+<span class="qtext">WITHOUT MEMBERS</span></a> is used and the group members cannot be accessed.</li>
+</ul>
+<ul class="disc">
+<li>Implicitly, no further values are created that match the results of
+<a href="javascript:call_link('abenaggregate_expression_glosry.htm')" class="grey" title="Glossary Entry">aggregate expressions</a>
+when <a href="javascript:call_link('abapgroupby_clause.htm')" class="blue"><span class="qtext">GROUP BY</span></a> is used in
+the ABAP SQL statement <a href="javascript:call_link('abapselect.htm')" class="blue"><span class="qtext">SELECT</span></a>,
+except in the component <span class="qtext">gs</span> with the right side <span class="qtext">GROUP SIZE</span>. Aggregations like this are easy to program (see the
+<a href="javascript:call_link('abenloop_group_by_aggregates_abexa.htm')" class="blue">example</a>), particularly when applying
+constructor operators such as <a href="javascript:call_link('abenconstructor_expression_reduce.htm')" class="blue"><span class="qtext">REDUCE</span></a>
+to the group members. The ABAP SQL addition <a href="javascript:call_link('abaphaving_clause.htm')" class="blue"><span class="qtext">HAVING</span></a> for restricting the loops of groups is a similar case. Here, for example, the
+<a href="javascript:call_link('abenfilter_operator_glosry.htm')" class="grey" title="Glossary Entry">filter operator</a> <a href="javascript:call_link('abenconstructor_expression_filter.htm')" class="blue">
+<span class="qtext">FILTER</span></a> can be used. <br><br></li>
+</ul>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+Declaration of a structured group key with additional components for group index and group size. A group key binding must be defined with <span class="qtext">INTO data(key)</span>.
+</p>
+<p class="qtextml1">
+<span class="qtext">
+SELECT * <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FROM spfli <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; INTO TABLE @DATA(spfli_tab). <br>
+ <br>LOOP AT spfli_tab INTO DATA(wa) <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;GROUP BY ( key1 = wa-carrid key2 = wa-airpfrom <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; indx = GROUP INDEX <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; size = GROUP SIZE ) <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;INTO data(key). <br>
+&nbsp;&nbsp;cl_demo_output=>write( |{ key-indx } { key-key1 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} { key-key2 } { key-size }| ). <br>ENDLOOP. <br>cl_demo_output=>display( ). <br><br>
+</span>
+</p>
+<br>
+<br>
+<br>
+<br>
+</DIV>
+<fieldset style="opacity:0">
+<input id="url" type="text" />
+</fieldset>
+</BODY>
+</html>

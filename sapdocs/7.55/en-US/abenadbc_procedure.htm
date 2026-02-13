@@ -1,0 +1,213 @@
+<!doctype HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="EN">
+<!-- ABENADBC_PROCEDURE -->
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="author" content="SAP">
+<meta name="description" content="ADBC - Stored Procedures">
+<title>
+ADBC - Stored Procedures - ABAP Keyword Documentation
+</title>
+<link rel="icon" href="ABAPIcon.ico" type="image/ico">
+<link rel="shortcut icon" href="ABAPIcon.ico">
+<LINK rel="stylesheet" href="abap_docu.css" type="text/css">
+<script language="javascript" type="text/javascript" src="functions.js"></script>
+<script type="text/JavaScript">
+function urlToClipboard(id){
+ try{ var loc = top.location.href;}
+ catch(e){ alert( "URL cannnot be determined" ); return; }
+ var field = document.getElementById(id);
+ field.focus();
+ if ( loc.search( ".htm" ) == -1 && loc.search( ".HTM" ) == -1  ){ loc = loc + "index.htm"; }
+ if (   loc.search( "index.htm" ) != -1
+     || loc.search( "INDEX.HTM" ) != -1 ){
+   var off = loc.search( "file=" );
+   if ( off == -1  ){
+     field.value = loc + "?file=abenadbc_procedure.htm"; }
+   else {
+     field.value = loc.substring( 0, off ) + "file=abenadbc_procedure.htm";
+   }
+ }
+ else {
+    field.value = loc; }
+ field.setSelectionRange(0, field.value.length);
+ var r = confirm( "Copy URL to clipboard?\n\n" + field.value + "\n\nCopy to clipboard does not work in all browsers." );
+ if (r == true) {
+   try{
+     document.execCommand("copy");
+   }
+     catch(e){ alert( "URL could not be copied to clipboard" ); }
+ }
+ window.scrollTo(0,0);
+}
+</script>
+
+<script>
+window.adobeDataLayer = window.adobeDataLayer || [];
+window.adobeDataLayer.push({
+'event': 'globalDL',
+'site': { 
+'name': 'help',
+'country': 'glo'
+},
+'user': {
+'loginStatus': 'no'
+}
+});
+window.adobeDataLayer.push({ 
+'event': 'pageView', 
+'page': { 
+'name':  "", 
+'section': location.pathname.slice(1, location.pathname.indexOf("/", 1)), 
+'language': "en", 
+'country': "US", 
+'referrer': "https://help.sap.com/doc/abapdocu_755_index_htm/7.55/en-US/abap_docu_tree.htm", 
+'url': location.href, 
+'details': { 
+'productID':  "ABAP", 
+'deliverableID': "abapdocu_755_index_htm", 
+'topicID': "n/a", 
+'version': "7.55", 
+'machineTranslated': "no", 
+}, 
+}, 
+'user': { 
+'loginStatus': "no", 
+},
+}); 
+window.adobeDataLayer.push({
+'event': "stBeaconReady"
+}); 
+</script>
+</head>
+<body>
+<div class="all">
+<div style="float:right;">
+<input type="button" value="URL"
+style="font-size:10px; width:30px; height:18px; padding:0; "
+onclick="urlToClipboard('url')" title="Copy URL to Clipboard" ></div>
+<p>
+<input name="query" id="query" value="" type="text" title="Suchbegriff" size="30" maxlength="30" onkeyup="getInput()">&nbsp;
+<input type="button" value="Search"
+style="font-size:12px; width:50px; height:18px; padding:0"
+onclick="call_search('search.htm')" title="Search in ABAP Keyword Documentation" >
+<hr style="width:100%;height:1px"></p>
+<p class="copyright">AS ABAP Release 755, &copy;Copyright 2020 SAP SE. All rights reserved.</p>
+<span class="path">
+<a href="javascript:call_link('abenabap.htm')" class="blue">ABAP - Keyword Documentation</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_reference.htm')" class="blue">ABAP - Programming Language</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_language_external_data.htm')" class="blue">Processing External Data</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_sql.htm')" class="blue">ABAP Database Access</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abennative_sql.htm')" class="blue">Native SQL</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenadbc.htm')" class="blue">ABAP Database Connectivity (ADBC)</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencl_sql_statement.htm')" class="blue">ADBC - CL_SQL_STATEMENT</a>&nbsp;&rarr;&nbsp;
+</span>
+<p><span class="h1">
+ADBC - Stored Procedures
+</span></p>
+<!-- @@DISCLAIMER@@ -->
+<p>
+<a href="javascript:call_link('abenstored_procedure_glosry.htm')" class="grey" title="Glossary Entry">Stored procedures</a>
+can be executed using the following instance method of the class <span class="lnkgrey"><span class="qtext400">CL_SQL_STATEMENT</span></span>
+</p>
+<ul class="disc">
+<li><span class="qtext400">EXECUTE_PROCEDURE</span></li>
+</ul>
+<p>
+The method has an mandatory input parameter <span class="qtext400">PROC_NAME</span> of type <span class="qtext">string</span>, which must be passed the name of an existing stored procedure. In the same way as in
+<a href="javascript:call_link('abenadbc_ddl_dml.htm')" class="blue">DML statements</a>, it is possible to bind ABAP data objects
+as actual parameters to the formal parameters of the stored procedure using the method <span class="qtext400">SET_PARAM</span>.
+The type of parameter must be specified using the additional parameter <span class="qtext">INOUT</span>.
+Possible values are defined in the constants <span class="qtext400">C_PARAM_IN</span>, <span class="qtext400">C_PARAM_OUT</span>,
+and <span class="qtext400">C_PARAM_INOUT</span> of the class <span class="qtext400">CL_SQL_STATEMENT</span>.
+<span class="qtext400">C_PARAM_IN</span> is the default value. The order of the calls determines the assignment to the formal parameters from left to right.
+</p>
+<p><span class="h4">
+Hints
+</span></p>
+<ul class="disc">
+<li>The methods <span class="qtext400">SET_PARAM_STRUCT</span> and <span class="qtext400">SET_PARAM_TABLE</span>
+cannot be used. This means that structures and internal tables cannot be bound to actual parameters.
+On databases where this is allowed, a stored procedure can also be called using the method <a href="javascript:call_link('abenadbc_query.htm')" class="blue">
+<span class="qtext400">EXECUTE_QUERY</span></a>. This method makes it possible to bind internal tables to the result set. See the example below.</li>
+</ul>
+<ul class="disc">
+<li>On the <a href="javascript:call_link('abenhana_database_glosry.htm')" class="grey" title="Glossary Entry">SAP HANA database</a>, the stored procedures are
+<a href="javascript:call_link('abendatabase_procedure_glosry.htm')" class="grey" title="Glossary Entry">database procedures</a> written in
+<a href="javascript:call_link('abensql_script_glosry.htm')" class="grey" title="Glossary Entry">SQLScript</a>. In ABAP, the
+<a href="javascript:call_link('abenamdp.htm')" class="blue">ABAP Managed Database Procedures (AMDP)</a> are available for managing
+and calling these stored procedures. The special statement <a href="javascript:call_link('abapcall_database_procedure.htm')" class="blue"><span class="qtext">CALL DATABASE PROCEDURE</span></a> makes it possible to access them using a
+<a href="javascript:call_link('abensecondary_db_connection_glosry.htm')" class="grey" title="Glossary Entry">secondary connection</a>.</li>
+</ul>
+<ul class="disc">
+<li><span class="qtext400">EXECUTE_PROCEDURE</span> can be used to call procedures with input and output
+parameters but cannot be used to call functions with return values. In SQL, functions are used directly in suitable operand positions.</li>
+</ul>
+<ul class="disc">
+<li>When parameters are submitted, <a href="javascript:call_link('abennative_sql_type_mapping.htm')" class="blue">mapping</a>
+takes place between the ABAP types and the database types. The ABAP types must match the database types.
+If they do not match, conversions must be made in the Native SQL interface. These conversions are platform-dependent and can raise exceptions.</li>
+</ul>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+Uses ADBC to call an <a href="javascript:call_link('abensql_script_procedure_glosry.htm')" class="grey" title="Glossary Entry">SQLScript procedure</a> in the SAP HANA database managed using
+<a href="javascript:call_link('abenamdp_glosry.htm')" class="grey" title="Glossary Entry">AMDP</a>. Before the ADBC call, a
+method of the class <span class="lnkgrey"><span class="qtext400">CL_AMDP_RUNTIME_SERVICES</span></span> must be applied to ensure that the procedure exists on the database. This would not be necessary if the associated
+<a href="javascript:call_link('abenamdp_method_glosry.htm')" class="grey" title="Glossary Entry">AMDP</a> method were used for the call.
+</p>
+<p class="qtextml1">
+<span class="qtext">
+IF cl_db_sys=>is_in_memory_db = abap_false. <br>&nbsp;&nbsp;RETURN. <br>ENDIF. <br>TRY. <br>&nbsp;&nbsp;&nbsp;&nbsp;cl_amdp_runtime_services=>prepare_method_for_call( <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`CL_DEMO_AMDP=>INCREASE_PRICE` ). <br>&nbsp;&nbsp;CATCH cx_amdp_runtime_services. <br>
+&nbsp;&nbsp;&nbsp;&nbsp;RETURN. <br>ENDTRY. <br> <br>DATA incprice TYPE sflight-price VALUE '0.5'. <br>TRY. <br>
+&nbsp;&nbsp;&nbsp;&nbsp;DATA(sql) = NEW cl_sql_statement( ). <br>&nbsp;&nbsp;&nbsp;&nbsp;sql->set_param( data_ref = REF #( sy-mandt ) <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;inout&nbsp;&nbsp;&nbsp;&nbsp;= cl_sql_statement=>c_param_in ). <br>
+&nbsp;&nbsp;&nbsp;&nbsp;sql->set_param( data_ref = REF #( incprice ) <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;inout&nbsp;&nbsp;&nbsp;&nbsp;= cl_sql_statement=>c_param_in ). <br>
+&nbsp;&nbsp;&nbsp;&nbsp;sql->execute_procedure( <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;proc_name = '"CL_DEMO_AMDP=>INCREASE_PRICE"' ). <br>
+&nbsp;&nbsp;&nbsp;&nbsp;cl_demo_output=>display( `Price increased successfully` ). <br>&nbsp;&nbsp;CATCH cx_sql_exception INTO DATA(exc). <br>
+&nbsp;&nbsp;&nbsp;&nbsp;cl_demo_output=>display( exc->get_text( ) ). <br>ENDTRY.
+</span>
+</p>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+Calls a stored procedure of the SAP HANA database using the method <a href="javascript:call_link('abenadbc_query.htm')" class="blue"><span class="qtext400">EXECUTE_QUERY</span></a>. The stored procedure is an
+<a href="javascript:call_link('abenamdp_glosry.htm')" class="grey" title="Glossary Entry">AMDP</a>-managed
+<a href="javascript:call_link('abensql_script_procedure_glosry.htm')" class="grey" title="Glossary Entry">SQLScript procedure</a> with a tabular output parameter. The null value is bound to the output parameter to
+<a href="https://help.sap.com/viewer/4fe29514fd584807ac9f2a04f6754767/2.0.04/en-US/b4b0eec1968f41a099c828a4a6c8ca0f.html" target="_blank" class="blue">
+create a temporary table</a> for this parameter on the database. This table then can be joined to an internal table <span class="qtext">result</span> using <span class="qtext400">SET_PARAM_TABLE</span>.
+</p>
+<p class="qtextml1">
+<span class="qtext">
+IF cl_db_sys=>is_in_memory_db = abap_false. <br>&nbsp;&nbsp;RETURN. <br>ENDIF. <br>TRY. <br>&nbsp;&nbsp;&nbsp;&nbsp;cl_amdp_runtime_services=>prepare_method_for_call( <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`CL_DEMO_AMDP_SCARR=>SELECT_SCARR` ). <br>&nbsp;&nbsp;CATCH cx_amdp_runtime_services. <br>
+&nbsp;&nbsp;&nbsp;&nbsp;RETURN. <br>ENDTRY. <br> <br>DATA result TYPE cl_demo_amdp_scarr=>scarr_tab. <br>
+TRY. <br>&nbsp;&nbsp;&nbsp;&nbsp;DATA(query_result) = NEW cl_sql_statement( <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )->execute_query( statement = <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`CALL "CL_DEMO_AMDP_SCARR=>SELECT_SCARR"( '` &amp;&amp; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; sy-mandt &amp;&amp; `', NULL )` ). <br>&nbsp;&nbsp;&nbsp;&nbsp;query_result->set_param_table( itab_ref = REF #( result ) ). <br>
+&nbsp;&nbsp;&nbsp;&nbsp;query_result->next_package( ). <br>&nbsp;&nbsp;&nbsp;&nbsp;cl_demo_output=>display( result ). <br>
+&nbsp;&nbsp;CATCH cx_sql_exception INTO DATA(exc). <br>&nbsp;&nbsp;&nbsp;&nbsp;cl_demo_output=>display( |Exception\n{ exc->get_text( ) <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}\n{ exc->sql_message }| ). <br>&nbsp;&nbsp;&nbsp;&nbsp;RETURN. <br>ENDTRY.
+</span>
+</p>
+<p><span class="h4">
+Executable Example
+</span></p>
+<p>
+<a href="javascript:call_link('abenadbc_procedure_abexa.htm')" class="blue">ADBC, Stored Procedure</a>
+</p>
+<br>
+<br>
+<br>
+<br>
+</DIV>
+<fieldset style="opacity:0">
+<input id="url" type="text" />
+</fieldset>
+</BODY>
+</html>

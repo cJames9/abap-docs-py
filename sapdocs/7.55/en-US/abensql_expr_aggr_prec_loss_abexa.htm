@@ -1,0 +1,182 @@
+<!doctype HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="EN">
+<!-- ABENSQL_EXPR_AGGR_PREC_LOSS_ABEXA -->
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="author" content="SAP">
+<meta name="description" content="sql_agg - Aggregate Function ALLOW_PRECISION_LOSS">
+<title>
+sql_agg - Aggregate Function ALLOW_PRECISION_LOSS - ABAP Keyword Documentation
+</title>
+<link rel="icon" href="ABAPIcon.ico" type="image/ico">
+<link rel="shortcut icon" href="ABAPIcon.ico">
+<LINK rel="stylesheet" href="abap_docu.css" type="text/css">
+<script language="javascript" type="text/javascript" src="functions.js"></script>
+<script type="text/JavaScript">
+function urlToClipboard(id){
+ try{ var loc = top.location.href;}
+ catch(e){ alert( "URL cannnot be determined" ); return; }
+ var field = document.getElementById(id);
+ field.focus();
+ if ( loc.search( ".htm" ) == -1 && loc.search( ".HTM" ) == -1  ){ loc = loc + "index.htm"; }
+ if (   loc.search( "index.htm" ) != -1
+     || loc.search( "INDEX.HTM" ) != -1 ){
+   var off = loc.search( "file=" );
+   if ( off == -1  ){
+     field.value = loc + "?file=abensql_expr_aggr_prec_loss_abexa.htm"; }
+   else {
+     field.value = loc.substring( 0, off ) + "file=abensql_expr_aggr_prec_loss_abexa.htm";
+   }
+ }
+ else {
+    field.value = loc; }
+ field.setSelectionRange(0, field.value.length);
+ var r = confirm( "Copy URL to clipboard?\n\n" + field.value + "\n\nCopy to clipboard does not work in all browsers." );
+ if (r == true) {
+   try{
+     document.execCommand("copy");
+   }
+     catch(e){ alert( "URL could not be copied to clipboard" ); }
+ }
+ window.scrollTo(0,0);
+}
+</script>
+
+<script>
+window.adobeDataLayer = window.adobeDataLayer || [];
+window.adobeDataLayer.push({
+'event': 'globalDL',
+'site': { 
+'name': 'help',
+'country': 'glo'
+},
+'user': {
+'loginStatus': 'no'
+}
+});
+window.adobeDataLayer.push({ 
+'event': 'pageView', 
+'page': { 
+'name':  "", 
+'section': location.pathname.slice(1, location.pathname.indexOf("/", 1)), 
+'language': "en", 
+'country': "US", 
+'referrer': "https://help.sap.com/doc/abapdocu_755_index_htm/7.55/en-US/abap_docu_tree.htm", 
+'url': location.href, 
+'details': { 
+'productID':  "ABAP", 
+'deliverableID': "abapdocu_755_index_htm", 
+'topicID': "n/a", 
+'version': "7.55", 
+'machineTranslated': "no", 
+}, 
+}, 
+'user': { 
+'loginStatus': "no", 
+},
+}); 
+window.adobeDataLayer.push({
+'event': "stBeaconReady"
+}); 
+</script>
+</head>
+<body>
+<div class="all">
+<div style="float:right;">
+<input type="button" value="URL"
+style="font-size:10px; width:30px; height:18px; padding:0; "
+onclick="urlToClipboard('url')" title="Copy URL to Clipboard" ></div>
+<p>
+<input name="query" id="query" value="" type="text" title="Suchbegriff" size="30" maxlength="30" onkeyup="getInput()">&nbsp;
+<input type="button" value="Search"
+style="font-size:12px; width:50px; height:18px; padding:0"
+onclick="call_search('search.htm')" title="Search in ABAP Keyword Documentation" >
+<hr style="width:100%;height:1px"></p>
+<p class="copyright">AS ABAP Release 755, &copy;Copyright 2020 SAP SE. All rights reserved.</p>
+<span class="path">
+<a href="javascript:call_link('abenabap.htm')" class="blue">ABAP - Keyword Documentation</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_reference.htm')" class="blue">ABAP - Programming Language</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_language_external_data.htm')" class="blue">Processing External Data</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_sql.htm')" class="blue">ABAP Database Access</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenopensql.htm')" class="blue">ABAP SQL</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenopen_sql_operands.htm')" class="blue">ABAP SQL - Operands and Expressions</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abapsql_expr.htm')" class="blue">ABAP SQL - SQL Expressions sql_exp</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abapselect_aggregate.htm')" class="blue">sql_exp - sql_agg</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abensql_agg_expr_abexas.htm')" class="blue">sql_agg - Examples of Aggregate Expressions</a>&nbsp;&rarr;&nbsp;
+</span>
+<p><span class="h1">
+sql_agg - Aggregate Function ALLOW_PRECISION_LOSS
+</span></p>
+<!-- @@DISCLAIMER@@ -->
+<p>
+This example demonstrates the <a href="javascript:call_link('abensql_agg_func.htm')" class="blue">aggregate function</a> <span class="qtext">ALLOW_PRECISION_LOSS</span>.
+</p>
+<A name="@@ITOC@@ABENSQL_EXPR_AGGR_PREC_LOSS_ABEXA_1"></A>
+<p><span class="h2">
+Source Code
+</span></p>
+<!-- Begin code -->
+<p class="qtextml1"><span class="qtextgrey">
+REPORT demo_allow_precision_loss.<br>
+<br>
+CLASS demo DEFINITION.<br>
+&nbsp;&nbsp;PUBLIC SECTION.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;CLASS-METHODS main.<br>
+ENDCLASS.<br>
+<br>
+CLASS demo IMPLEMENTATION.<br>
+&nbsp;&nbsp;METHOD main.<br>
+</span><span class="qtext">
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;TYPES result_type TYPE p LENGTH 6 DECIMALS 2.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;DATA: allow_precision_loss_result TYPE result_type,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;normal_sum_result&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; TYPE result_type.<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;DELETE FROM demo_expressions.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;INSERT demo_expressions FROM TABLE @(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VALUE #( ( id = 'X' dec2 = '2.119999' )<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( id = 'Y' dec2 = '2.118888' )<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( id = 'A' dec2 = '1.13999' )<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( id = 'Z' dec2 = '2.668888' )<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) ).<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;SELECT SUM( CAST( dec2 AS DEC( 10,2 ) ) ) AS sum1<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FROM demo_expressions INTO @normal_sum_result.<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;SELECT allow_precision_loss( SUM( CAST( dec2 AS DEC( 10,2 ) ) ) )<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; AS sum1<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FROM demo_expressions INTO @allow_precision_loss_result.<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;cl_demo_output=&gt;write_data( allow_precision_loss_result ).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;cl_demo_output=&gt;write_data( normal_sum_result ).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;cl_demo_output=&gt;display( ).<br>
+</span><span class="qtextgrey">
+&nbsp;&nbsp;ENDMETHOD.<br>
+ENDCLASS.<br>
+<br>
+START-OF-SELECTION.<br>
+&nbsp;&nbsp;demo=&gt;main( ).<br>
+</span></p>
+<!-- End code -->
+<A name="@@ITOC@@ABENSQL_EXPR_AGGR_PREC_LOSS_ABEXA_2"></A>
+<p><span class="h2">
+Description
+</span></p>
+<p>
+Sums up decimal values with five or more decimal places and converts them to a decimal number with two
+decimal places. The result of the aggregate expression differs when using <span class="qtext">ALLOW_PRECISION_LOSS</span>.
+</p>
+<p>
+In this example, <span class="qtext">ALLOW_PRECISION_LOSS</span> first sums up all decimals and then
+converts them, which is why it performs fewer operations. Without <span class="qtext">ALLOW_PRECISION_LOSS</span>, each decimal is converted individually and then added up.
+</p>
+<br>
+<br>
+<br>
+<br>
+</DIV>
+<fieldset style="opacity:0">
+<input id="url" type="text" />
+</fieldset>
+</BODY>
+</html>

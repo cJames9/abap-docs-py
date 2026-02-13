@@ -1,0 +1,190 @@
+<!doctype HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="EN">
+<!-- ABENOBJECT -->
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="author" content="SAP">
+<meta name="description" content="ABAP Objects - Objects">
+<meta name="keywords" content="ABAP, object">
+<title>
+ABAP Objects - Objects - ABAP Keyword Documentation
+</title>
+<link rel="icon" href="ABAPIcon.ico" type="image/ico">
+<link rel="shortcut icon" href="ABAPIcon.ico">
+<LINK rel="stylesheet" href="abap_docu.css" type="text/css">
+<script language="javascript" type="text/javascript" src="functions.js"></script>
+<script type="text/JavaScript">
+function urlToClipboard(id){
+ try{ var loc = top.location.href;}
+ catch(e){ alert( "URL cannnot be determined" ); return; }
+ var field = document.getElementById(id);
+ field.focus();
+ if ( loc.search( ".htm" ) == -1 && loc.search( ".HTM" ) == -1  ){ loc = loc + "index.htm"; }
+ if (   loc.search( "index.htm" ) != -1
+     || loc.search( "INDEX.HTM" ) != -1 ){
+   var off = loc.search( "file=" );
+   if ( off == -1  ){
+     field.value = loc + "?file=abenobject.htm"; }
+   else {
+     field.value = loc.substring( 0, off ) + "file=abenobject.htm";
+   }
+ }
+ else {
+    field.value = loc; }
+ field.setSelectionRange(0, field.value.length);
+ var r = confirm( "Copy URL to clipboard?\n\n" + field.value + "\n\nCopy to clipboard does not work in all browsers." );
+ if (r == true) {
+   try{
+     document.execCommand("copy");
+   }
+     catch(e){ alert( "URL could not be copied to clipboard" ); }
+ }
+ window.scrollTo(0,0);
+}
+</script>
+
+<script>
+window.adobeDataLayer = window.adobeDataLayer || [];
+window.adobeDataLayer.push({
+'event': 'globalDL',
+'site': { 
+'name': 'help',
+'country': 'glo'
+},
+'user': {
+'loginStatus': 'no'
+}
+});
+window.adobeDataLayer.push({ 
+'event': 'pageView', 
+'page': { 
+'name':  "", 
+'section': location.pathname.slice(1, location.pathname.indexOf("/", 1)), 
+'language': "en", 
+'country': "US", 
+'referrer': "https://help.sap.com/doc/abapdocu_755_index_htm/7.55/en-US/abap_docu_tree.htm", 
+'url': location.href, 
+'details': { 
+'productID':  "ABAP", 
+'deliverableID': "abapdocu_755_index_htm", 
+'topicID': "n/a", 
+'version': "7.55", 
+'machineTranslated': "no", 
+}, 
+}, 
+'user': { 
+'loginStatus': "no", 
+},
+}); 
+window.adobeDataLayer.push({
+'event': "stBeaconReady"
+}); 
+</script>
+</head>
+<body>
+<div class="all">
+<div style="float:right;">
+<input type="button" value="URL"
+style="font-size:10px; width:30px; height:18px; padding:0; "
+onclick="urlToClipboard('url')" title="Copy URL to Clipboard" ></div>
+<p>
+<input name="query" id="query" value="" type="text" title="Suchbegriff" size="30" maxlength="30" onkeyup="getInput()">&nbsp;
+<input type="button" value="Search"
+style="font-size:12px; width:50px; height:18px; padding:0"
+onclick="call_search('search.htm')" title="Search in ABAP Keyword Documentation" >
+<hr style="width:100%;height:1px"></p>
+<p class="copyright">AS ABAP Release 755, &copy;Copyright 2020 SAP SE. All rights reserved.</p>
+<span class="path">
+<a href="javascript:call_link('abenabap.htm')" class="blue">ABAP - Keyword Documentation</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_reference.htm')" class="blue">ABAP - Programming Language</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abendeclarations.htm')" class="blue">Declarations</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_declarations.htm')" class="blue">Declaration Statements</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenclasses_and_interfaces.htm')" class="blue">Classes and Interfaces (ABAP Objects)</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_objects_oview.htm')" class="blue">ABAP Objects - Overview</a>&nbsp;&rarr;&nbsp;
+</span>
+<p><span class="h1">
+ABAP Objects - Objects
+</span></p>
+<!-- @@DISCLAIMER@@ -->
+<p>
+Objects are instances of classes. There can be any number of objects or instances in a class. Each object has a unique identity and its own attributes.
+</p>
+<p>
+By default, all objects have the same priority in the
+<a href="javascript:call_link('abendata_area_glosry.htm')" class="grey" title="Glossary Entry">data area</a> of an
+<a href="javascript:call_link('abeninternal_session_glosry.htm')" class="grey" title="Glossary Entry">internal session</a>. This means that objects can only be accessed within an internal session.
+</p>
+<p>
+For cross-transaction objects, there are <a href="javascript:call_link('abenshared_objects_glosry.htm')" class="grey" title="Glossary Entry">shared objects</a> that can be accessed by all programs of an AS instance at the same time.
+</p>
+<p>
+<a href="javascript:call_link('abenobject_services_glosry.htm')" class="grey" title="Glossary Entry">Object Services</a> are
+available for handling persistent objects in the database. These can link the attributes of objects with the content of DDIC database tables and can execute object-oriented transactions.
+</p>
+<A name="@@ITOC@@ABENOBJECT_1"></A>
+<p><span class="h2">
+Creating Objects
+</span></p>
+<p>
+To create an object, an <a href="javascript:call_link('abenreferences.htm')" class="blue">object reference variable</a> is required that can point to the required class: <br>
+</p>
+<ul class="disc">
+<li>After a class reference variable <span class="qtext">obj</span> is declared for a class <span class="qtext">class</span>,
+an object of that class can be created using the statement <a href="javascript:call_link('abapcreate_object.htm')" class="blue"><span class="qtext">
+CREATE OBJECT obj</span></a>. This statement creates an instance of the class <span class="qtext">class</span> and the reference variable <span class="qtext">obj</span> contains a
+<a href="javascript:call_link('abenreferences.htm')" class="blue">reference</a> to this object. <br></li>
+</ul>
+<ul class="disc">
+<li>After a class reference variable <span class="qtext">obj</span> is declared for a superclass of
+the class <span class="qtext">class</span> or an interface reference variable <span class="qtext">obj</span>
+for an interface implemented by the class <span class="qtext">class</span>, the addition <span class="qtext">TYPE
+class</span> of the statement <a href="javascript:call_link('abapcreate_object.htm')" class="blue"><span class="qtext">CREATE OBJECT obj</span></a> can be used to create an instance of the class <span class="qtext">class</span>.</li>
+</ul>
+<p>
+The instance operator <a href="javascript:call_link('abenconstructor_expression_new.htm')" class="blue"><span class="qtext">NEW</span></a> enables objects to be created in
+<a href="javascript:call_link('abengeneral_expr_position_glosry.htm')" class="grey" title="Glossary Entry">general expression positions</a>.
+</p>
+<A name="@@ITOC@@ABENOBJECT_2"></A>
+<p><span class="h2">
+Access to Instance Components
+</span></p>
+<p>
+A program can access the visible instance components of an object only by using references in
+<a href="javascript:call_link('abenreferences.htm')" class="blue">reference variables</a>. For the corresponding syntax, see <a href="javascript:call_link('abenclass_components_addressing.htm')" class="blue">Accessing Components of Classes</a>.
+</p>
+<A name="@@ITOC@@ABENOBJECT_3"></A>
+<p><span class="h2">
+Lifetime of Objects
+</span></p>
+<p>
+An object lives for as long as it is used in the internal session (known as the
+<a href="javascript:call_link('abenheap_glosry.htm')" class="grey" title="Glossary Entry">heap</a>). An object is used for as long as at least one
+<a href="javascript:call_link('abenheap_reference_glosry.htm')" class="grey" title="Glossary Entry">heap reference</a> points
+to the object, to an instance attribute, or to a part of the instance attribute or as long as at least one method of the object is registered as an
+<a href="javascript:call_link('abenevent_handler_glosry.htm')" class="grey" title="Glossary Entry">event handler</a>. Field
+symbols to which an instance attribute or part of an instance attribute is assigned, have the same effect as data references.
+</p>
+<p>
+As soon as an object has no more references and none of its methods are registered as an event handler, it can be deleted by the
+<a href="javascript:call_link('abengarbage_collector_glosry.htm')" class="grey" title="Glossary Entry">Garbage Collector</a>. This releases the identity of the object to be taken by a new object.
+</p>
+<p><span class="h4">
+Hint
+</span></p>
+<p>
+In addition to the regular references, there are <a href="javascript:call_link('abencl_abap_weak_reference.htm')" class="blue">weak references</a> represented by objects exist that do not keep an object alive.
+</p>
+<br>
+<br>
+<!-- POSTFIX --><span class="h4">Continue</span><br>
+<a href="javascript:call_link('abenreferences.htm')" class="blue">ABAP Objects - Object References</a><br>
+<a href="javascript:call_link('abenclass_components_addressing.htm')" class="blue">ABAP Objects - Accessing Class Components</a><br>
+<a href="javascript:call_link('abenclass_attributes_as_key.htm')" class="blue">ABAP Objects - Object References in Internal Tables</a><br>
+<br>
+<br>
+</DIV>
+<fieldset style="opacity:0">
+<input id="url" type="text" />
+</fieldset>
+</BODY>
+</html>

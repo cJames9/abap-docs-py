@@ -1,0 +1,251 @@
+<!doctype HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="EN">
+<!-- ABENPRAGMA -->
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="author" content="SAP">
+<meta name="description" content="Pragmas">
+<meta name="keywords" content="ABAP, pragma">
+<title>
+Pragmas - ABAP Keyword Documentation
+</title>
+<link rel="icon" href="ABAPIcon.ico" type="image/ico">
+<link rel="shortcut icon" href="ABAPIcon.ico">
+<LINK rel="stylesheet" href="abap_docu.css" type="text/css">
+<script language="javascript" type="text/javascript" src="functions.js"></script>
+<script type="text/JavaScript">
+function urlToClipboard(id){
+ try{ var loc = top.location.href;}
+ catch(e){ alert( "URL cannnot be determined" ); return; }
+ var field = document.getElementById(id);
+ field.focus();
+ if ( loc.search( ".htm" ) == -1 && loc.search( ".HTM" ) == -1  ){ loc = loc + "index.htm"; }
+ if (   loc.search( "index.htm" ) != -1
+     || loc.search( "INDEX.HTM" ) != -1 ){
+   var off = loc.search( "file=" );
+   if ( off == -1  ){
+     field.value = loc + "?file=abenpragma.htm"; }
+   else {
+     field.value = loc.substring( 0, off ) + "file=abenpragma.htm";
+   }
+ }
+ else {
+    field.value = loc; }
+ field.setSelectionRange(0, field.value.length);
+ var r = confirm( "Copy URL to clipboard?\n\n" + field.value + "\n\nCopy to clipboard does not work in all browsers." );
+ if (r == true) {
+   try{
+     document.execCommand("copy");
+   }
+     catch(e){ alert( "URL could not be copied to clipboard" ); }
+ }
+ window.scrollTo(0,0);
+}
+</script>
+
+<script>
+window.adobeDataLayer = window.adobeDataLayer || [];
+window.adobeDataLayer.push({
+'event': 'globalDL',
+'site': { 
+'name': 'help',
+'country': 'glo'
+},
+'user': {
+'loginStatus': 'no'
+}
+});
+window.adobeDataLayer.push({ 
+'event': 'pageView', 
+'page': { 
+'name':  "", 
+'section': location.pathname.slice(1, location.pathname.indexOf("/", 1)), 
+'language': "en", 
+'country': "US", 
+'referrer': "https://help.sap.com/doc/abapdocu_755_index_htm/7.55/en-US/abap_docu_tree.htm", 
+'url': location.href, 
+'details': { 
+'productID':  "ABAP", 
+'deliverableID': "abapdocu_755_index_htm", 
+'topicID': "n/a", 
+'version': "7.55", 
+'machineTranslated': "no", 
+}, 
+}, 
+'user': { 
+'loginStatus': "no", 
+},
+}); 
+window.adobeDataLayer.push({
+'event': "stBeaconReady"
+}); 
+</script>
+</head>
+<body>
+<div class="all">
+<div style="float:right;">
+<input type="button" value="URL"
+style="font-size:10px; width:30px; height:18px; padding:0; "
+onclick="urlToClipboard('url')" title="Copy URL to Clipboard" ></div>
+<p>
+<input name="query" id="query" value="" type="text" title="Suchbegriff" size="30" maxlength="30" onkeyup="getInput()">&nbsp;
+<input type="button" value="Search"
+style="font-size:12px; width:50px; height:18px; padding:0"
+onclick="call_search('search.htm')" title="Search in ABAP Keyword Documentation" >
+<hr style="width:100%;height:1px"></p>
+<p class="copyright">AS ABAP Release 755, &copy;Copyright 2020 SAP SE. All rights reserved.</p>
+<span class="path">
+<a href="javascript:call_link('abenabap.htm')" class="blue">ABAP - Keyword Documentation</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_reference.htm')" class="blue">ABAP - Programming Language</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_syntax.htm')" class="blue">ABAP Syntax</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenprogram_directives.htm')" class="blue">Program Directives</a>&nbsp;&rarr;&nbsp;
+</span>
+<A NAME="@@##@@!ABAP_ELEMENT!@@"></A>
+<p><span class="h1">
+Pragmas
+</span></p>
+<!-- @@DISCLAIMER@@ -->
+<p>
+Pragmas are <a href="javascript:call_link('abenprogram_directive_glosry.htm')" class="grey" title="Glossary Entry">program directives</a> that can be used to hide warnings of various check tools. The following are supported:
+</p>
+<ul class="disc">
+<li>Warnings of the ABAP Compiler <a href="javascript:call_link('abensyntax_check_glosry.htm')" class="grey" title="Glossary Entry">syntax check</a></li>
+</ul>
+<ul class="disc">
+<li>Warnings of the <a href="javascript:call_link('abenextended_program_check_glosry.htm')" class="grey" title="Glossary Entry">extended program check</a></li>
+</ul>
+<p>
+For more information, see:
+</p>
+<ul class="disc">
+<li><A HREF="#@@ITOC@@ABENPRAGMA_1" class="blue">Positioning of Pragmas in ABAP Source Code</A> transportable</li>
+</ul>
+<p><span class="h2">
+Syntax
+</span></p>
+<p>
+A pragma is structured as follows:
+</p>
+<dl><dd>
+<span class="qtext">##code[par][par]...</span>
+</dd></dl>
+<p>
+It is not case-sensitive and does not contain blanks. The pragma code (<span class="qtext">code</span>) determines the effect and parameters (<span class="qtext">par</span>) further restrict the effect if necessary.
+</p>
+<p>
+A message is affected by a pragma if all the parameters <span class="italic">specified</span> match
+the <span class="italic">concrete</span> parameters. The concrete parameters can also be taken from
+the long text of the message. <span class="italic">Compulsory</span> parameters are underlined in the
+long text and must not be omitted. Non-compulsory parameters are optional. Optional parameters can be
+omitted using empty parentheses <span class="qtext">[]</span> at the appropriate position or by completely omitting an end part.
+</p>
+<p><span class="h4">
+Hints
+</span></p>
+<ul class="disc">
+<li>The existence of a pragma for a system check warning can be checked using the <span class="italic">long
+text of the message</span>, which in this case always exists. The description of a message in the extended program check is also lists the pragma, which can be used to hide it.</li>
+</ul>
+<ul class="disc">
+<li>Pragmas replace the previously used <a href="javascript:call_link('abenpseudo_comment_slin.htm')" class="blue">pseudo comments</a>
+to hide warnings from the extended program check. These pseudo comments therefore are obsolete and should
+no longer be used. The program <span class="lnkgrey"><span class="qtext400">ABAP_SLIN_PRAGMAS</span></span> shows which pragmas are to be used instead of the obsolete pseudo comments.</li>
+</ul>
+<ul class="disc">
+<li>In a program that uses pragmas to deactivate warnings, the statement <a href="javascript:call_link('abapset_extended_check.htm')" class="blue"><span class="qtext">SET EXTENDED CHECK</span></a> and the
+<a href="javascript:call_link('abenpseudo_comment_slin.htm')" class="blue">pseudo comment</a> <span class="qtext">#EC *</span> can no longer be used and produce an extended program check warning that cannot be deactivated.</li>
+</ul>
+<ul class="disc">
+<li>A pragma in a type definition made using <a href="javascript:call_link('abaptypes.htm')" class="blue"><span class="qtext">TYPES</span></a>
+-for example, to hide the warning for redundant secondary keys of table types- can also be applied to
+data declarations using <a href="javascript:call_link('abapdata.htm')" class="blue"><span class="qtext">DATA</span></a> in the
+case of non-generic types and related statements that reference the data type using <a href="javascript:call_link('abapdata_referring.htm')" class="blue">
+<span class="qtext">TYPE</span></a>.  If a reference is made to a generic data type defined using <span class="qtext">
+TYPES</span>, that is, a table type for which no primary table key is defined, a pragma specified there
+is not applied to the data declaration, since it implicitly uses a full table type implicitly and the pragma must potentially be specified again.</li>
+</ul>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+An example of a pragma for syntax check warnings is:
+</p>
+<dl><dd>
+<span class="qtext">##SHADOW</span>
+</dd></dl>
+<p>
+This pragma can be used to hide a syntax warning in a method definition that reports the hiding of a built-in function. The pragma has an optional parameter in which the name of the function can be specified as well.
+</p>
+<dl><dd>
+<span class="qtext">##SHADOW[SUBSTRING]</span>
+</dd></dl>
+<p>
+A warning about <span class="qtext400">"SUBSTRING"</span> is suppressed using one of the following:
+</p>
+<ul class="disc">
+<li><span class="qtext">##SHADOW</span></li>
+</ul>
+<ul class="disc">
+<li><span class="qtext">##SHADOW[SUBSTRING]</span></li>
+</ul>
+<ul class="disc">
+<li><span class="qtext">##SHADOW[]</span></li>
+</ul>
+<p>
+but not using <span class="qtext">SHADOW[FIND]</span>.
+</p>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+An example of pragmas for hiding warnings from the extended program check is:
+</p>
+<dl><dd>
+<span class="qtext">DATA TEXT TYPE STRING&nbsp;&nbsp; ##needed.</span>
+</dd></dl>
+<dl><dd>
+<span class="qtext">text&nbsp;&nbsp;= 'Hello Pragmas' ##no_text.</span>
+</dd></dl>
+<p><span class="h4">
+Examples
+</span></p>
+<p>
+In some executable examples for key accesses to internal tables
+(<a href="javascript:call_link('abenread_itab_using_key_abexa.htm')" class="blue">read</a>,
+<a href="javascript:call_link('abendelete_itab_using_key_abexa.htm')" class="blue">delete</a>), syntax warnings are hidden by the associated pragma. The pragmas were found in the long text of the syntax warnings.
+</p>
+<A name="@@ITOC@@ABENPRAGMA_1"></A>
+<p><span class="h2">
+Positioning of Pragmas in ABAP Source Code
+</span></p>
+<p>
+A pragma applies to the current statement, that is to the statement that ends at the next
+"<span class="qtext">.</span>" or "<span class="qtext">,</span>". Pragmas in front of the "<span class="qtext">:</span>" of a chained statement apply to the entire chained statement. Pragmas that are used when calling a
+<a href="javascript:call_link('abenmacro_glosry.htm')" class="grey" title="Glossary Entry">macro</a> apply to all statements of the macro.
+</p>
+<p>
+Pragmas must only be used at specific positions in the source code for reasons of readability, namely:
+</p>
+<ul class="disc">
+<li>At the <span class="italic">start</span> of a line, after any number of blanks</li>
+</ul>
+<ul class="disc">
+<li>At the <span class="italic">end</span> of a line, only followed by "<span class="qtext">.</span>", "<span class="qtext">,</span>", or "<span class="qtext">:</span>".</li>
+</ul>
+<ul class="disc">
+<li><span class="italic">Not</span> <span class="italic">after</span> "<span class="qtext">.</span>", "<span class="qtext">,</span>", or "<span class="qtext">:</span>". <br>
+Multiple pragmas may be positioned one after another -separated by blanks- at allowed positions.</li>
+</ul>
+<p>
+Unknown, formally incorrect, or incorrectly parameterized pragmas lead to a syntax warning. Incorrectly positioned pragmas for warnings in the syntax check have no effect. warning.
+</p>
+<br>
+<br>
+<br>
+<br>
+</DIV>
+<fieldset style="opacity:0">
+<input id="url" type="text" />
+</fieldset>
+</BODY>
+</html>

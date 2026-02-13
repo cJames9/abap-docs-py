@@ -1,0 +1,219 @@
+<!doctype HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="EN">
+<!-- ABENCONVERSION_RULES -->
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="author" content="SAP">
+<meta name="description" content="Assignment and Conversion Rules">
+<meta name="keywords" content="ABAP, assignment rules, conversion, conversion rule">
+<title>
+Assignment and Conversion Rules - ABAP Keyword Documentation
+</title>
+<link rel="icon" href="ABAPIcon.ico" type="image/ico">
+<link rel="shortcut icon" href="ABAPIcon.ico">
+<LINK rel="stylesheet" href="abap_docu.css" type="text/css">
+<script language="javascript" type="text/javascript" src="functions.js"></script>
+<script type="text/JavaScript">
+function urlToClipboard(id){
+ try{ var loc = top.location.href;}
+ catch(e){ alert( "URL cannnot be determined" ); return; }
+ var field = document.getElementById(id);
+ field.focus();
+ if ( loc.search( ".htm" ) == -1 && loc.search( ".HTM" ) == -1  ){ loc = loc + "index.htm"; }
+ if (   loc.search( "index.htm" ) != -1
+     || loc.search( "INDEX.HTM" ) != -1 ){
+   var off = loc.search( "file=" );
+   if ( off == -1  ){
+     field.value = loc + "?file=abenconversion_rules.htm"; }
+   else {
+     field.value = loc.substring( 0, off ) + "file=abenconversion_rules.htm";
+   }
+ }
+ else {
+    field.value = loc; }
+ field.setSelectionRange(0, field.value.length);
+ var r = confirm( "Copy URL to clipboard?\n\n" + field.value + "\n\nCopy to clipboard does not work in all browsers." );
+ if (r == true) {
+   try{
+     document.execCommand("copy");
+   }
+     catch(e){ alert( "URL could not be copied to clipboard" ); }
+ }
+ window.scrollTo(0,0);
+}
+</script>
+
+<script>
+window.adobeDataLayer = window.adobeDataLayer || [];
+window.adobeDataLayer.push({
+'event': 'globalDL',
+'site': { 
+'name': 'help',
+'country': 'glo'
+},
+'user': {
+'loginStatus': 'no'
+}
+});
+window.adobeDataLayer.push({ 
+'event': 'pageView', 
+'page': { 
+'name':  "", 
+'section': location.pathname.slice(1, location.pathname.indexOf("/", 1)), 
+'language': "en", 
+'country': "US", 
+'referrer': "https://help.sap.com/doc/abapdocu_755_index_htm/7.55/en-US/abap_docu_tree.htm", 
+'url': location.href, 
+'details': { 
+'productID':  "ABAP", 
+'deliverableID': "abapdocu_755_index_htm", 
+'topicID': "n/a", 
+'version': "7.55", 
+'machineTranslated': "no", 
+}, 
+}, 
+'user': { 
+'loginStatus': "no", 
+},
+}); 
+window.adobeDataLayer.push({
+'event': "stBeaconReady"
+}); 
+</script>
+</head>
+<body>
+<div class="all">
+<div style="float:right;">
+<input type="button" value="URL"
+style="font-size:10px; width:30px; height:18px; padding:0; "
+onclick="urlToClipboard('url')" title="Copy URL to Clipboard" ></div>
+<p>
+<input name="query" id="query" value="" type="text" title="Suchbegriff" size="30" maxlength="30" onkeyup="getInput()">&nbsp;
+<input type="button" value="Search"
+style="font-size:12px; width:50px; height:18px; padding:0"
+onclick="call_search('search.htm')" title="Search in ABAP Keyword Documentation" >
+<hr style="width:100%;height:1px"></p>
+<p class="copyright">AS ABAP Release 755, &copy;Copyright 2020 SAP SE. All rights reserved.</p>
+<span class="path">
+<a href="javascript:call_link('abenabap.htm')" class="blue">ABAP - Keyword Documentation</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_reference.htm')" class="blue">ABAP - Programming Language</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_data_working.htm')" class="blue">Processing Internal Data</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenvalue_assignments.htm')" class="blue">Assignments</a>&nbsp;&rarr;&nbsp;
+</span>
+<p><span class="h1">
+Assignment and Conversion Rules
+</span></p>
+<!-- @@DISCLAIMER@@ -->
+<p>
+When the value of a source object (<span class="qtext">source</span>) is assigned to a destination object (<span class="qtext">destination</span>), three cases can be distinguished with respect to the data type:
+</p>
+<ol>
+<li>
+<span class="qtext">source</span> and <span class="qtext">destination</span> are
+<a href="javascript:call_link('abencompatible_glosry.htm')" class="grey" title="Glossary Entry">compatible</a>, which means that all
+<a href="javascript:call_link('abentechnical_type_attr_glosry.htm')" class="grey" title="Glossary Entry">technical type attributes</a>
+match. The content is transferred from <span class="qtext">source</span> to <span class="qtext">destination</span>
+without being converted. For flat data objects and coherent character-like or byte-like structural areas, a copy of the source object is created down to the exact byte. In the case of
+<a href="javascript:call_link('abendeep_glosry.htm')" class="grey" title="Glossary Entry">deep</a> data objects, a reference
+is created whose actual byte-like content is not visible externally in the destination object. When entire structures are assigned, the behavior in terms of
+<a href="javascript:call_link('abenalignment_gap_glosry.htm')" class="grey" title="Glossary Entry">alignment gaps</a> is undefined.
+The binary content of an alignment gap in the destination structure can either be copied from the source structure or keep the original value. <br><br>
+<br></li>
+<li>
+<span class="qtext">source</span> and <span class="qtext">destination</span> are not compatible but can be
+<a href="javascript:call_link('abenconvertible_glosry.htm')" class="grey" title="Glossary Entry">converted</a>. The content
+of <span class="qtext">source</span> is converted in accordance with the conversion rules and then transferred
+to <span class="qtext">destination</span>. Two data types are convertible if a conversion rule exists
+for them. An exception is raised if the content of <span class="qtext">source</span> cannot be handled
+in accordance with the conversion rules. After an exception, the content of <span class="qtext">destination</span>
+depends on the category of the data type. An assignment where a conversion takes place is always slower than an assignment without conversion. <br><br>
+<br></li>
+<li>
+If the data objects are neither compatible nor convertible, no assignment can take place. If the syntax
+check recognizes this status, a syntax error is raised, otherwise an exception is raised when the program is executed.
+<br></li>
+</ol>
+<p>
+The following sections describe the conversion rules. Conversion rules exist for:
+</p>
+<ul class="disc">
+<li><a href="javascript:call_link('abenconversion_elementary.htm')" class="blue">Elementary data objects</a></li>
+</ul>
+<ul class="disc">
+<li><a href="javascript:call_link('abenconversion_struc.htm')" class="blue">Structures</a></li>
+</ul>
+<ul class="disc">
+<li><a href="javascript:call_link('abenconversion_itab.htm')" class="blue">Internal tables</a></li>
+</ul>
+<ul class="disc">
+<li><a href="javascript:call_link('abenconversion_mesh.htm')" class="blue">Meshes</a></li>
+</ul>
+<ul class="disc">
+<li><a href="javascript:call_link('abenconversion_enumerated.htm')" class="blue">Enumerated types</a></li>
+</ul>
+<p>
+The special <a href="javascript:call_link('abenconversion_references.htm')" class="blue">assignment rules for reference variables</a> are listed in a separate section.
+</p>
+<p>
+The conversion rules shown here generally apply to all
+<a href="javascript:call_link('abenequals_operator.htm')" class="blue">assignments</a> and all statements in which the content of data objects is changed. Exceptions to these rules are described in the individual statements.
+</p>
+<p>
+The <a href="javascript:call_link('abenconversion_operator_glosry.htm')" class="grey" title="Glossary Entry">conversion operator</a>
+<a href="javascript:call_link('abenconstructor_expression_conv.htm')" class="blue"><span class="qtext">CONV</span></a> can be
+used in many operand positions to convert a source value to an explicitly specified target data type in accordance with the rules described here.
+<a href="javascript:call_link('abencl_abap_conv.htm')" class="blue">System classes</a> are available for special conversions of character sets and numeric formats.
+</p>
+<p><span class="h4">
+Hints
+</span></p>
+<ul class="disc">
+<li>In the <a href="javascript:call_link('abenoperand_position_glosry.htm')" class="grey" title="Glossary Entry">operand positions</a>
+of many statements, assignments take place internally according to the assignment rules. It depends
+on the operands and the operand position whether the exceptions that occur during an assignment can be handled or not. The following are some examples:</li>
+</ul>
+<ul class="circlem2">
+<li>If <a href="javascript:call_link('abapcall_method_functional.htm')" class="blue">functional method calls</a> are used in
+operand positions, exceptions that can be handled when data objects are used directly cannot be handled, but lead directly to runtime errors.</li>
+</ul>
+<ul class="circlem2">
+<li>In <a href="javascript:call_link('abenlogexp.htm')" class="blue">comparisons</a>, some different
+<a href="javascript:call_link('abenlogexp_rules_operands.htm')" class="blue">rules</a> apply than in assignments. Exceptions
+that are catchable in assignments are either handled implicitly or lead to runtime errors and cannot be handled explicitly in comparisons.</li>
+</ul>
+<ul class="circlem2">
+<li>Using <a href="javascript:call_link('abenexpression_glosry.htm')" class="grey" title="Glossary Entry">expressions</a> in operand positions can make uncatchable exceptions catchable in some cases.</li>
+</ul>
+<ul class="disc">
+<li>The <a href="javascript:call_link('abenlossless_operator_glosry.htm')" class="grey" title="Glossary Entry">lossless operator</a>
+<a href="javascript:call_link('abenconstructor_expression_exact.htm')" class="blue"><span class="qtext">EXACT</span></a> can
+be used to perform checks before the conversion is executed, which ensure that only valid values are assigned and that no values are lost in assignments.</li>
+</ul>
+<ul class="disc">
+<li>Checks generally are not made on assignments between compatible data objects. If a data object already
+contains an invalid value, for example an invalid date or time in a date or time field, it is transferred like a valid value if the assignment is being made to a compatible data object.</li>
+</ul>
+<p><span class="h4">
+Programming Guideline
+</span></p>
+<p>
+<a href="javascript:call_link('abenuse_conversion_rules_guidl.htm')" class="lnkpurple" title="Guideline">Avoid unexpected conversion results</a>
+</p>
+<br>
+<br>
+<!-- POSTFIX --><span class="h4">Continue</span><br>
+<a href="javascript:call_link('abenconversion_elementary.htm')" class="blue">Conversion Rules for Elementary Data Objects</a><br>
+<a href="javascript:call_link('abenconversion_struc.htm')" class="blue">Conversion Rules for Structures</a><br>
+<a href="javascript:call_link('abenconversion_itab.htm')" class="blue">Conversion Rules for Internal Tables</a><br>
+<a href="javascript:call_link('abenconversion_mesh.htm')" class="blue">Conversion Rules for Meshes</a><br>
+<a href="javascript:call_link('abenconversion_enumerated.htm')" class="blue">Conversion Rules for Enumerated Types</a><br>
+<a href="javascript:call_link('abencl_abap_conv.htm')" class="blue">System Classes for Converting Character Sets and Number Formats</a><br>
+<a href="javascript:call_link('abenconversion_perfo.htm')" class="blue">Conversions, Performance Notes</a><br>
+<br>
+<br>
+</DIV>
+<fieldset style="opacity:0">
+<input id="url" type="text" />
+</fieldset>
+</BODY>
+</html>

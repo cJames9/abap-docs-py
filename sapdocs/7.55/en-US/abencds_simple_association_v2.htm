@@ -1,0 +1,485 @@
+<!doctype HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="EN">
+<!-- ABENCDS_SIMPLE_ASSOCIATION_V2 -->
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="author" content="SAP">
+<meta name="description" content="CDS DDL - CDS View Entity, ASSOCIATION">
+<title>
+CDS DDL - CDS View Entity, ASSOCIATION - ABAP Keyword Documentation
+</title>
+<link rel="icon" href="ABAPIcon.ico" type="image/ico">
+<link rel="shortcut icon" href="ABAPIcon.ico">
+<LINK rel="stylesheet" href="abap_docu.css" type="text/css">
+<script language="javascript" type="text/javascript" src="functions.js"></script>
+<script type="text/JavaScript">
+function urlToClipboard(id){
+ try{ var loc = top.location.href;}
+ catch(e){ alert( "URL cannnot be determined" ); return; }
+ var field = document.getElementById(id);
+ field.focus();
+ if ( loc.search( ".htm" ) == -1 && loc.search( ".HTM" ) == -1  ){ loc = loc + "index.htm"; }
+ if (   loc.search( "index.htm" ) != -1
+     || loc.search( "INDEX.HTM" ) != -1 ){
+   var off = loc.search( "file=" );
+   if ( off == -1  ){
+     field.value = loc + "?file=abencds_simple_association_v2.htm"; }
+   else {
+     field.value = loc.substring( 0, off ) + "file=abencds_simple_association_v2.htm";
+   }
+ }
+ else {
+    field.value = loc; }
+ field.setSelectionRange(0, field.value.length);
+ var r = confirm( "Copy URL to clipboard?\n\n" + field.value + "\n\nCopy to clipboard does not work in all browsers." );
+ if (r == true) {
+   try{
+     document.execCommand("copy");
+   }
+     catch(e){ alert( "URL could not be copied to clipboard" ); }
+ }
+ window.scrollTo(0,0);
+}
+</script>
+
+<script>
+window.adobeDataLayer = window.adobeDataLayer || [];
+window.adobeDataLayer.push({
+'event': 'globalDL',
+'site': { 
+'name': 'help',
+'country': 'glo'
+},
+'user': {
+'loginStatus': 'no'
+}
+});
+window.adobeDataLayer.push({ 
+'event': 'pageView', 
+'page': { 
+'name':  "", 
+'section': location.pathname.slice(1, location.pathname.indexOf("/", 1)), 
+'language': "en", 
+'country': "US", 
+'referrer': "https://help.sap.com/doc/abapdocu_755_index_htm/7.55/en-US/abap_docu_tree.htm", 
+'url': location.href, 
+'details': { 
+'productID':  "ABAP", 
+'deliverableID': "abapdocu_755_index_htm", 
+'topicID': "n/a", 
+'version': "7.55", 
+'machineTranslated': "no", 
+}, 
+}, 
+'user': { 
+'loginStatus': "no", 
+},
+}); 
+window.adobeDataLayer.push({
+'event': "stBeaconReady"
+}); 
+</script>
+</head>
+<body>
+<div class="all">
+<div style="float:right;">
+<input type="button" value="URL"
+style="font-size:10px; width:30px; height:18px; padding:0; "
+onclick="urlToClipboard('url')" title="Copy URL to Clipboard" ></div>
+<p>
+<input name="query" id="query" value="" type="text" title="Suchbegriff" size="30" maxlength="30" onkeyup="getInput()">&nbsp;
+<input type="button" value="Search"
+style="font-size:12px; width:50px; height:18px; padding:0"
+onclick="call_search('search.htm')" title="Search in ABAP Keyword Documentation" >
+<hr style="width:100%;height:1px"></p>
+<p class="copyright">AS ABAP Release 755, &copy;Copyright 2020 SAP SE. All rights reserved.</p>
+<span class="path">
+<a href="javascript:call_link('abenabap.htm')" class="blue">ABAP - Keyword Documentation</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds.htm')" class="blue">ABAP - Core Data Services (ABAP CDS)</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds_entities.htm')" class="blue">ABAP CDS - Data Definitions</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds_f1_ddl_syntax.htm')" class="blue">ABAP CDS - DDL for Data Definitions</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds_view_entity.htm')" class="blue">ABAP CDS - CDS Entities</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds_v2_views.htm')" class="blue">ABAP CDS - View Entities</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds_define_view_entity.htm')" class="blue">CDS DDL - DEFINE VIEW ENTITY</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds_select_statement_v2.htm')" class="blue">CDS DDL - CDS View Entity, SELECT</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds_association_v2.htm')" class="blue">CDS DDL - CDS View Entity, SELECT, Associations</a>&nbsp;&rarr;&nbsp;
+</span>
+<A NAME="@@ASSOCIATION@@!ABAP_CDS_SELECT!@@"></A>
+<A NAME="@@$projection@@!ABAP_CDS_SELECT_ASSO!@@"></A>
+<A NAME="@@TO@@!ABAP_CDS_SELECT_ASSO!@@"></A>
+<A NAME="@@ON@@!ABAP_CDS_SELECT_ASSO!@@"></A>
+<p><span class="h1">
+CDS DDL - CDS View Entity, ASSOCIATION
+</span></p>
+<!-- @@DISCLAIMER@@ -->
+<p><span class="h2">
+Syntax
+</span></p>
+<p>
+<span class="qtext400">... ASSOCIATION <i class=bn>[</i> [min..max] <i class=bn>]</i> TO target <i class=bn>[</i>AS _assoc<i class=bn>]</i> ON
+<a href="javascript:call_link('abencds_conditional_expression_v2.htm')" class="blue">cds_cond</a> <br>&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class=bn>[</i> WITH DEFAULT FILTER <a href="javascript:call_link('abencds_conditional_expression_v2.htm')" class="blue">cds_cond</a> <i class=bn>]</i> ...</span> <br><br>
+</p>
+<p><span class="h3">
+Additions:
+</span></p>
+<P>
+   <A HREF="#!ABAP_ADDITION_1@1@" class="blue"> 1. <span class="qtext400">... [min..max]</span> </A> <br>
+<br><A HREF="#!ABAP_ADDITION_2@2@" class="blue"> 2. <span class="qtext400">... AS _assoc</span> </A> <br>
+<br><A HREF="#!ABAP_ADDITION_3@3@" class="blue"> 3. <span class="qtext400">... ON cds_cond</span> </A> <br>
+<br><A HREF="#!ABAP_ADDITION_4@4@" class="blue"> 4. <span class="qtext400">... WITH DEFAULT FILTER cds_cond</span> </A> <br><br>
+</P>
+<p><span class="h4">
+Effect
+</span></p>
+<p>
+Defines a <a href="javascript:call_link('abencds_association_glosry.htm')" class="grey" title="Glossary Entry">CDS association</a>
+with the name <span class="qtext400">_assoc</span> in a <a href="javascript:call_link('abencds_select_statement_v2.htm')" class="blue"><span class="qtext400">SELECT</span> statement</a> of a
+<a href="javascript:call_link('abencds_v2_view_glosry.htm')" class="grey" title="Glossary Entry">CDS view entity</a>. A CDS association associates the current CDS view entity as
+<a href="javascript:call_link('abenassociation_source_glosry.htm')" class="grey" title="Glossary Entry">association source</a> with the
+<a href="javascript:call_link('abenassociation_target_glosry.htm')" class="grey" title="Glossary Entry">association target</a>
+<span class="qtext400">target</span> using an <span class="qtext400">ON</span> condition <a href="javascript:call_link('abencds_conditional_expression_v2.htm')" class="blue">
+<span class="qtext400">cds_cond</span></a>. A data source <span class="qtext400">target</span> can be a
+<a href="javascript:call_link('abenddic_db_table_glosry.htm')" class="grey" title="Glossary Entry">DDIC database table</a>, another
+<a href="javascript:call_link('abencds_v2_view_glosry.htm')" class="grey" title="Glossary Entry">CDS view entity</a>, a
+<a href="javascript:call_link('abencds_v1_view_glosry.htm')" class="grey" title="Glossary Entry">CDS DDIC-based view</a>, a
+<a href="javascript:call_link('abentable_function_glosry.htm')" class="grey" title="Glossary Entry">table function</a>, a
+<a href="javascript:call_link('abenhierarchy_glosry.htm')" class="grey" title="Glossary Entry">hierarchy</a>, an
+<a href="javascript:call_link('abencds_abstract_entity_glosry.htm')" class="grey" title="Glossary Entry">abstract entity</a>, or a
+<a href="javascript:call_link('abencds_custom_entity_glosry.htm')" class="grey" title="Glossary Entry">custom entity</a>. If <span class="qtext400">target</span> is an
+<a href="javascript:call_link('abencds_abstract_entity_glosry.htm')" class="grey" title="Glossary Entry">CDS abstract entity</a>, the way the CDS association can be used is restricted.
+</p>
+<p>
+Usage of associations in the <span class="qtext400">SELECT</span> list: All use cases of a CDS association are described in topic <a href="javascript:call_link('abencds_assoc_join_v2.htm')" class="blue">CDS DDL - CDS associations and joins</a>.
+</p>
+<p>
+Associations and joins: in some cases, a CDS association is internally transformed into a join. All use cases of CDS associations and information about the joins created on the database are described in topic
+<a href="javascript:call_link('abencds_assoc_join_v2.htm')" class="blue">CDS DDL - CDS associations and joins</a>.
+</p>
+<p>
+The automatically generated join type can be changed  by specifying a different join type in the attributes of a path expression, see topic
+<a href="javascript:call_link('abencds_path_expr_jointype_v2.htm')" class="blue">CDS DDL - path_expr, join_type</a>.
+</p>
+<p><span class="h4">
+Hints
+</span></p>
+<ul class="disc">
+<li>CDS associations and <a href="javascript:call_link('abencds_joined_data_source_v2.htm')" class="blue">join expressions</a>
+can both be used in a <span class="qtext400">SELECT</span> statement of a CDS view entity. A path expression can even consist of a mix of joins and associations. When accessed, the associations and joins are merged.</li>
+</ul>
+<ul class="disc">
+<li><a href="javascript:call_link('abencds_cycle_problems.htm')" class="blue">Cyclical dependencies</a> should be avoided when using CDS associations to prevent problems occurring in mass activations of CDS entities.</li>
+</ul>
+<ul class="disc">
+<li>CDS associations whose <a href="javascript:call_link('abenassociation_target_glosry.htm')" class="grey" title="Glossary Entry">association target</a> is an
+<a href="javascript:call_link('abencds_abstract_entity_glosry.htm')" class="grey" title="Glossary Entry">CDS abstract entity</a> cannot be used anywhere where they could produce instances of join expressions.</li>
+</ul>
+<ul class="disc">
+<li>Exposed <a href="javascript:call_link('abenself_association_glosry.htm')" class="grey" title="Glossary Entry">self associations</a> can be specified as
+<a href="javascript:call_link('abenhierarchy_association_glosry.htm')" class="grey" title="Glossary Entry">hierarchy associations</a> in
+<a href="javascript:call_link('abencds_hierarchy_glosry.htm')" class="grey" title="Glossary Entry">CDS hierarchies</a> or in the ABAP SQL
+<a href="javascript:call_link('abenhierarchy_generator_glosry.htm')" class="grey" title="Glossary Entry">hierarchy
+generator</a> <a href="javascript:call_link('abenselect_hierarchy_generator.htm')" class="blue"><span class="qtext">HIERARCHY</span></a>.</li>
+</ul>
+<ul class="disc">
+<li>A self association whose association target is the same as the association source cannot be created
+as a join in the CDS view entity where it is defined. So it is not allowed to use a self association in a position where a join is generated. <br><br></li>
+</ul>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+The CDS view entity <span class="qtext400">DEMO_SALES_CDS_INV_HEADER</span> shown below  returns information
+about sales invoices and works with the DDIC database tables <span class="lnkgrey"><span class="qtext400">DEMO_SO_INV_HE</span></span>,
+<span class="lnkgrey"><span class="qtext400">DEMO_SALES_ORDER</span></span>, <span class="lnkgrey"><span class="qtext400">
+DEMO_SALES_BUPA</span></span>,  and <span class="lnkgrey"><span class="qtext400">DEMO_SALES_SO_I</span></span>.
+</p>
+<p>
+Two CDS associations are defined:
+</p>
+<ul class="disc">
+<li><span class="qtext400">_buyer</span> stands for a join between the current view and the
+<a href="javascript:call_link('abenassociation_target_glosry.htm')" class="grey" title="Glossary Entry">association target</a> <span class="qtext400">DEMO_SALES_BUPA</span>.</li>
+</ul>
+<ul class="disc">
+<li><span class="qtext400">_invoice_items</span> stands for a join between the current view and the
+<a href="javascript:call_link('abenassociation_target_glosry.htm')" class="grey" title="Glossary Entry">association target</a>  <span class="qtext400">DEMO_SALES_SO_I</span>.</li>
+</ul>
+<p>
+The <a href="javascript:call_link('abenassociation_source_glosry.htm')" class="grey" title="Glossary Entry">association source</a>
+fields used in the <span class="qtext400">ON</span> conditions, <span class="qtext400">buyer_id</span> and <span class="qtext400">so_key</span>, are part of the <span class="qtext400">SELECT</span> list.
+</p>
+<ul class="disc">
+<li>The CDS association <span class="qtext400">_buyer</span> is not exposed in the <span class="qtext400">SELECT</span>
+list and can only be used in path expressions of the current <span class="qtext400">SELECT</span> statement.
+This association can be specified in the <span class="qtext400">WHERE</span> condition due to the cardinality <span class="qtext400">[1..1]</span>.</li>
+</ul>
+<ul class="disc">
+<li>The CDS association <span class="qtext400">_invoice_items</span> is not accessed in path expressions
+of the current <span class="qtext400">SELECT</span> statement. However, this association is exposed
+in the <span class="qtext400">SELECT</span> list, which means it can be used in path expressions of
+other CDS views. This association cannot be specified in a <span class="qtext400">WHERE</span> condition due to the cardinality <span class="qtext400">[1..*]</span>.</li>
+</ul>
+<dl><dd>
+<span class="qtext400">@AccessControl.authorizationCheck: #NOT_REQUIRED <br>define view entity demo_sales_cds_inv_header <br>
+&nbsp;&nbsp;as select from demo_so_inv_he <br>&nbsp;&nbsp;&nbsp;&nbsp;inner join&nbsp;&nbsp; demo_sales_order as _inner <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;on demo_so_inv_he.so_key = _inner.so_key <br>&nbsp;&nbsp;association [1..1] to demo_sales_bupa as _buyer <br>
+&nbsp;&nbsp;&nbsp;&nbsp;on demo_so_inv_he.buyer_id = _buyer.id <br>&nbsp;&nbsp;association [1..1] to demo_sales_so_i as _invoice_items <br>
+&nbsp;&nbsp;&nbsp;&nbsp;on $projection.so_key = _invoice_items.so_item_key <br>&nbsp;&nbsp;{ <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//_buyer <br>
+&nbsp;&nbsp;&nbsp;&nbsp;key _buyer.id, <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_buyer.birth_name, <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_buyer.family_name, <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//_inner <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_inner.lifecycle_status, <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//demo_so_inv_he <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;demo_so_inv_he.so_key, <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;demo_so_inv_he.gross_amount, <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;demo_so_inv_he.net_amount, <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;demo_so_inv_he.tax_amount, <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;demo_so_inv_he.currency_code, <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//_invoice_items <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_invoice_items <br>&nbsp;&nbsp;} <br>&nbsp;&nbsp;where _buyer.title = 'Mr.'</span>
+</dd></dl>
+<p>
+The CDS view entity can be accessed in an ABAP program with a simple ABAP SQL <span class="qtext400">SELECT</span> statement.
+</p>
+<dl><dd>
+<span class="qtext">SELECT id, birth_name, family_name <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FROM demo_sales_cds_inv_header <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; INTO TABLE @DATA(itab).</span>
+</dd></dl>
+<p>
+The complexity of the actual query is wrapped transparently in the CDS view entity for the application
+programmer. When the view is accessed, the join (defined by the CDS association <span class="qtext400">_invoice_items</span>)
+between <span class="qtext400">DEMO_SO_INV_HE</span> and <span class="qtext400">DEMO_SALES_SO_I</span> is not built, because there are no path expressions that need to access the join.
+</p>
+<p>
+The CDS view entity <span class="qtext400">DEMO_SALES_CDS_INV_HEADER</span> shown above is used as the
+data source in the definition of the CDS view entity <span class="qtext400">DEMO_SALES_CDS_SO_ITEM</span>. This data source is used to access the
+<a href="javascript:call_link('abencds_select_list_association_v2.htm')" class="blue">exposed</a> CDS association <span class="qtext400">_invoice_items</span>.
+The elements of the CDS association are accessed in this view. There is no visual indication that it
+is the result of a join. This join between <span class="qtext400">DEMO_SALES_CDS_INV_HEADER</span> and
+<span class="qtext400">DEMO_SALES_SO_I</span> is created when the CDS view entity <span class="qtext400">DEMO_SALES_CDS_SO_ITEM</span>
+is activated. The other CDS association <span class="qtext400">_buyer</span> of the CDS view entity <span class="qtext400">DEMO_SALES_CDS_INV_HEADER</span> cannot be accessed.
+</p>
+<dl><dd>
+<span class="qtext400">@AccessControl.authorizationCheck: #NOT_REQUIRED <br>define view entity DEMO_SALES_CDS_SO_ITEM <br>
+&nbsp;&nbsp;as select from <br>&nbsp;&nbsp;&nbsp;&nbsp;demo_sales_cds_inv_header <br>&nbsp;&nbsp;&nbsp;&nbsp;{ <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;key id, <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;birth_name, <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;family_name, <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lifecycle_status, <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;so_key, <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;net_amount, <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tax_amount, <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;currency_code, <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/* Associations */ <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_invoice_items.material, <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_invoice_items.posnr <br>&nbsp;&nbsp;&nbsp;&nbsp;}</span> <br><br>
+</dd></dl>
+<A NAME="@@[ ]@@!ABAP_CDS_SELECT_ASSO!@@"></A>
+<p><span class="h3">
+<A NAME="!ABAP_ADDITION_1@1@"></A> <span class="bold">Addition 1</span>
+</span></p>
+<P>
+<span class="qtext400">... [min..max]</span>   <br><!-- /A -->
+</P>
+<p><span class="h4">
+Effect
+</span></p>
+<p>
+Defines the  <a href="javascript:call_link('abencardinality_glosry.htm')" class="grey" title="Glossary Entry">cardinality</a> of the
+<a href="javascript:call_link('abenassociation_target_glosry.htm')" class="grey" title="Glossary Entry">association target</a>
+of a CDS view entity, which is defined with a CDS association <span class="qtext400">ASSOCIATION</span>. The square brackets <span class="qtext400">[
+]</span> are part of the syntax. For <span class="qtext400">min</span> and <span class="qtext400">max</span>, positive integers (including 0) and asterisks (<span class="qtext400">*</span>) can be specified:
+</p>
+<ul class="disc">
+<li><span class="qtext400">max</span> cannot be 0.</li>
+</ul>
+<ul class="disc">
+<li>An asterisk <span class="qtext400">*</span> for <span class="qtext400">max</span> means any number of rows.</li>
+</ul>
+<ul class="disc">
+<li><span class="qtext400">min</span> can be omitted (set to 0 if omitted).</li>
+</ul>
+<ul class="disc">
+<li><span class="qtext400">min</span> cannot be <span class="qtext400">*</span>.</li>
+</ul>
+<ul class="disc">
+<li>When a CDS association is used in a <a href="javascript:call_link('abencds_where_clause_v2.htm')" class="blue"><span class="qtext400">WHERE</span> condition</a>, 1 must be specified for <span class="qtext400">max</span>.</li>
+</ul>
+<p>
+If the cardinality is not defined explicitly, the cardinality to-one is used implicitly (<span class="qtext400">[min..1]</span>).
+</p>
+<p>
+A cardinality is specified to document the semantics of the data model and, in some database systems, for optimizations. In these database systems, left outer joins (<span class="qtext400">LEFT OUTER JOIN</span>) produced by
+<a href="javascript:call_link('abencds_path_expression_v2.htm')" class="blue">path expressions</a> are given the addition <span class="qtext400">
+TO ONE</span> if an explicit or implicit "to 1" cardinality is used and the addition <span class="qtext400">TO
+MANY</span> if any other cardinality is used. These additions work in the same way as when they are
+specified explicitly in <a href="javascript:call_link('abencds_joined_data_source_v2.htm')" class="blue"><span class="qtext400">LEFT
+OUTER JOIN</span></a>. This means that an optimization is attempted and the result can be undefined if the result set does not match the cardinality.
+</p>
+<p><span class="h4">
+Hints
+</span></p>
+<ul class="disc">
+<li>To avoid undefined and platform-dependent behavior, the cardinality should always be defined to match the data in question.</li>
+</ul>
+<ul class="disc">
+<li>The specified cardinality is evaluated by the syntax check for paths specified in the CDS DDL of CDS or in ABAP SQL. A non-matching cardinality usually produces a syntax check warning.</li>
+</ul>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+Specifies the cardinality of a CDS association incorrectly. The following CDS view entity joins the
+DDIC database tables <span class="lnkgrey"><span class="qtext400">SCARR</span></span> and <span class="lnkgrey"><span class="qtext400">
+SPFLI</span></span> in a CDS association <span class="qtext400">_spfli</span> without specifying the
+cardinality explicitly. The implicitly set cardinality is "to 1". If the CDS association is used in a path specified in the <span class="qtext400">SELECT</span> list, this is implemented in some database systems (for example the
+<a href="javascript:call_link('abenhana_database_glosry.htm')" class="grey" title="Glossary Entry">SAP HANA database</a>) as
+a left outer join using the implicit addition <span class="qtext400">TO ONE</span>. The actual cardinality of the data is, however, <span class="qtext400">TO MANY</span>.
+</p>
+<dl><dd>
+<span class="qtext400">@AccessControl.authorizationCheck: #NOT_REQUIRED <br>define view entity DEMO_CDS_WRONG_CARDINALITY_1 <br>
+&nbsp;&nbsp;as select from scarr <br>&nbsp;&nbsp;association to spfli as _spfli on _spfli.carrid = scarr.carrid <br>
+{ <br>&nbsp;&nbsp;scarr.carrid&nbsp;&nbsp; as carrid, <br>&nbsp;&nbsp;scarr.carrname as carrname, <br>&nbsp;&nbsp;_spfli.connid&nbsp;&nbsp;as connid <br>}</span>
+</dd></dl>
+<p>
+The program <span class="lnkgrey"><span class="qtext400">DEMO_CDS_WRONG_CARDINALITY_1</span></span>
+uses different <span class="qtext">SELECT</span> statements to access the view. On optimizing database
+systems, such as the SAP HANA database, the two reads return a different number of rows, potentially an unexpected result.
+</p>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+Specifies the cardinality of a CDS association correctly. The following CDS view entity joins the DDIC
+database tables <span class="lnkgrey"><span class="qtext400">SCARR</span></span> and <span class="lnkgrey"><span class="qtext400">
+SPFLI</span></span> in a CDS association <span class="qtext400">_spfli</span> while specifying the cardinality
+explicitly. If the CDS association is used in a path specified in the <span class="qtext400">SELECT</span> list, this is implemented in some database systems (for example the
+<a href="javascript:call_link('abenhana_database_glosry.htm')" class="grey" title="Glossary Entry">SAP HANA database</a>) as
+a left outer join using the implicit addition <span class="qtext400">TO MANY</span>, which matches the actual cardinality of the data.
+</p>
+<dl><dd>
+<span class="qtext400">@AccessControl.authorizationCheck: #NOT_REQUIRED <br>define view entity DEMO_CDS_EXPLICIT_CARD_1 <br>
+&nbsp;&nbsp;as select from scarr <br>&nbsp;&nbsp;&nbsp;&nbsp;association [1..*] to spfli as _spfli on <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_spfli.carrid = scarr.carrid <br>&nbsp;&nbsp;&nbsp;&nbsp;{ <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;scarr.carrid&nbsp;&nbsp; as carrid, <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;scarr.carrname as carrname, <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_spfli.connid&nbsp;&nbsp;as connid <br>&nbsp;&nbsp;&nbsp;&nbsp;}</span>
+</dd></dl>
+<p>
+The program <span class="lnkgrey"><span class="qtext400">DEMO_CDS_EXPLICIT_CARD_1</span></span>  uses
+different <span class="qtext">SELECT</span> statements to access the view. The two reads return the same number of rows on all database systems. <br><br>
+</p>
+<A NAME="@@AS@@!ABAP_CDS_SELECT_ASSO!@@"></A>
+<p><span class="h3">
+<A NAME="!ABAP_ADDITION_2@2@"></A> <span class="bold">Addition 2</span>
+</span></p>
+<P>
+<span class="qtext400">... AS _assoc</span>   <br><!-- /A -->
+</P>
+<p><span class="h4">
+Effect
+</span></p>
+<p>
+Defines the name <span class="qtext400">_assoc</span> of a CDS association. If no name is defined explicitly using <span class="qtext400">AS</span>, <span class="qtext400">_assoc</span> is set implicitly to the name of the
+<a href="javascript:call_link('abenassociation_target_glosry.htm')" class="grey" title="Glossary Entry">association target</a>. The name <span class="qtext400">_assoc</span> must comply with the naming rules for
+<a href="javascript:call_link('abencds_general_syntax_rules.htm')" class="blue">names</a>.
+</p>
+<p><span class="h4">
+Hint
+</span></p>
+<p>
+It is recommended to use an underscore <span class="qtext400">_</span> as the first character of the CDS association name. <br><br>
+</p>
+<p><span class="h3">
+<A NAME="!ABAP_ADDITION_3@3@"></A> <span class="bold">Addition 3</span>
+</span></p>
+<P>
+<span class="qtext400">... ON cds_cond</span>   <br><!-- /A -->
+</P>
+<p><span class="h4">
+Effect
+</span></p>
+<p>
+When specifying the <span class="qtext400">ON</span> condition, the following rules apply:
+</p>
+<ul class="disc">
+<li>Fields of the <a href="javascript:call_link('abenassociation_source_glosry.htm')" class="grey" title="Glossary Entry">association
+source</a> must be prefixed by the name of the data source. If an alias name was assigned, then the alias name must be used as prefix.</li>
+</ul>
+<ul class="disc">
+<li>The fields of the <a href="javascript:call_link('abenassociation_target_glosry.htm')" class="grey" title="Glossary Entry">association
+target</a> must be prefixed by the name of the CDS association (prefix <span class="qtext400">_assoc.</span> separated by a period).</li>
+</ul>
+<ul class="disc">
+<li>Fields that are listed in the <span class="qtext400">SELECT</span> list of the current view entity must be prefixed with <span class="qtext400">$projection</span>.</li>
+</ul>
+<ul class="disc">
+<li>If the prefix <span class="qtext400">$projection</span> refers to a path expression, a literal, or an
+<a href="javascript:call_link('abencds_expressions_v2.htm')" class="blue">expression</a> of the <span class="qtext400">SELECT</span>
+list, then the current CDS association cannot be exposed in the <span class="qtext400">SELECT</span> list to avoid invalid join expressions.</li>
+</ul>
+<ul class="disc">
+<li>If the CDS association is exposed in the <a href="javascript:call_link('abencds_select_list_v2.htm')" class="blue"><span class="qtext400">SELECT</span> list</a> of the current <span class="qtext400">SELECT</span> statement, the fields of the
+<a href="javascript:call_link('abenassociation_source_glosry.htm')" class="grey" title="Glossary Entry">association source</a>
+specified in the <span class="qtext400">ON</span> condition must also be listed in the <a href="javascript:call_link('abencds_select_list_v2.htm')" class="blue">
+<span class="qtext400">SELECT</span> list</a>. This ensures that a join expression can be built from the CDS association (when used in a path expression).</li>
+</ul>
+<p>
+The following rules apply to the operands and syntax of the <span class="qtext400">ON</span> condition:
+</p>
+<ul class="disc">
+<li>All relational operators are allowed. That means all comparison operators are allowed as well as
+<span class="qtext400">BETWEEN</span>, <span class="qtext400">LIKE</span>, <span class="qtext400">IS [NOT] NULL</span>, and <span class="qtext400">IS [NOT] INITIAL</span>.</li>
+</ul>
+<ul class="disc">
+<li>The Boolean operators <span class="qtext400">NOT</span>, <span class="qtext400">AND</span>, and <span class="qtext400">OR</span> are allowed.</li>
+</ul>
+<ul class="disc">
+<li><span class="qtext400">lhs</span> can be a <a href="javascript:call_link('abencds_field_v2.htm')" class="blue">field</a>
+of one of the two data sources <a href="javascript:call_link('abencds_data_source_v2.htm')" class="blue"><span class="qtext400">data_source</span></a>
+of the CDS association. If a comparison operator is used as operator, then <span class="qtext400">lhs</span> can also be a literal.</li>
+</ul>
+<ul class="disc">
+<li><span class="qtext400">rhs</span> can be a <a href="javascript:call_link('abencds_field_v2.htm')" class="blue">field</a>
+of both data sources <a href="javascript:call_link('abencds_data_source_v2.htm')" class="blue"><span class="qtext400">data_source</span></a> of the CDS association, a
+<a href="javascript:call_link('abencds_literal_v2.htm')" class="blue">literal</a>, a
+<a href="javascript:call_link('abencds_parameter_v2.htm')" class="blue">parameter</a>, or a
+<a href="javascript:call_link('abencds_session_variable_v2.htm')" class="blue">session variable</a>. Exception: if the operator <span class="qtext400">LIKE</span> is used, then <span class="qtext400">rhs</span> must be a character literal.</li>
+</ul>
+<ul class="disc">
+<li>A field of the <a href="javascript:call_link('abenassociation_source_glosry.htm')" class="grey" title="Glossary Entry">association
+source</a> can also be specified by an alternative element name (defined using <a href="javascript:call_link('abencds_select_list_entry_v2.htm')" class="blue"><span class="qtext400">AS</span></a>) of the current CDS view entity.</li>
+</ul>
+<ul class="disc">
+<li>Path expressions are not allowed.</li>
+</ul>
+<ul class="disc">
+<li>CDS DDL expressions are not allowed. <br><br></li>
+</ul>
+<A NAME="@@WITH DEFAULT FILTER@@!ABAP_CDS_SELECT_ASSO!@@"></A>
+<p><span class="h3">
+<A NAME="!ABAP_ADDITION_4@4@"></A> <span class="bold">Addition 4</span>
+</span></p>
+<P>
+<span class="qtext400">... WITH DEFAULT FILTER cds_cond</span>   <br><!-- /A -->
+</P>
+<p><span class="h4">
+Effect
+</span></p>
+<p>
+Defines a standard filter condition for a <a href="javascript:call_link('abencds_path_expression_v2.htm')" class="blue">path expression</a>.
+</p>
+<ul class="disc">
+<li>If no <a href="javascript:call_link('abencds_path_expression_filter_v2.htm')" class="blue">filter condition</a> is specified
+when the CDS association is used in a path expression, the condition <a href="javascript:call_link('abencds_conditional_expression_v2.htm')" class="blue">
+<span class="qtext400">cds_cond</span></a> specified using <span class="qtext400">DEFAULT FILTER</span> is used as the filter condition and applied in an extended condition for the join. The same
+<a href="javascript:call_link('abencds_path_expression_filter_v2.htm')" class="blue">rules</a> apply to the default filter condition as to a filter condition specified as an attribute.</li>
+</ul>
+<ul class="disc">
+<li>If a <a href="javascript:call_link('abencds_path_expression_filter_v2.htm')" class="blue">filter condition</a> is specified
+when the CDS association is used in a path expression, this condition is used instead of the default filter condition.</li>
+</ul>
+<p><span class="h4">
+Hint
+</span></p>
+<p>
+When the syntax check evaluates a cardinality specified using <span class="qtext400">[min..max]</span>, the default filter condition is respected alongside the <span class="qtext400">ON</span> condition.
+</p>
+<br>
+<br>
+<br>
+<br>
+</DIV>
+<fieldset style="opacity:0">
+<input id="url" type="text" />
+</fieldset>
+</BODY>
+</html>

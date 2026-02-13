@@ -1,0 +1,215 @@
+<!doctype HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="EN">
+<!-- ABENNEWS-751-TRANSFORMATIONS -->
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="author" content="SAP">
+<meta name="description" content="Transformations in Release 7.51">
+<title>
+Transformations in Release 7.51 - ABAP Keyword Documentation
+</title>
+<link rel="icon" href="ABAPIcon.ico" type="image/ico">
+<link rel="shortcut icon" href="ABAPIcon.ico">
+<LINK rel="stylesheet" href="abap_docu.css" type="text/css">
+<script language="javascript" type="text/javascript" src="functions.js"></script>
+<script type="text/JavaScript">
+function urlToClipboard(id){
+ try{ var loc = top.location.href;}
+ catch(e){ alert( "URL cannnot be determined" ); return; }
+ var field = document.getElementById(id);
+ field.focus();
+ if ( loc.search( ".htm" ) == -1 && loc.search( ".HTM" ) == -1  ){ loc = loc + "index.htm"; }
+ if (   loc.search( "index.htm" ) != -1
+     || loc.search( "INDEX.HTM" ) != -1 ){
+   var off = loc.search( "file=" );
+   if ( off == -1  ){
+     field.value = loc + "?file=abennews-751-transformations.htm"; }
+   else {
+     field.value = loc.substring( 0, off ) + "file=abennews-751-transformations.htm";
+   }
+ }
+ else {
+    field.value = loc; }
+ field.setSelectionRange(0, field.value.length);
+ var r = confirm( "Copy URL to clipboard?\n\n" + field.value + "\n\nCopy to clipboard does not work in all browsers." );
+ if (r == true) {
+   try{
+     document.execCommand("copy");
+   }
+     catch(e){ alert( "URL could not be copied to clipboard" ); }
+ }
+ window.scrollTo(0,0);
+}
+</script>
+
+<script>
+window.adobeDataLayer = window.adobeDataLayer || [];
+window.adobeDataLayer.push({
+'event': 'globalDL',
+'site': { 
+'name': 'help',
+'country': 'glo'
+},
+'user': {
+'loginStatus': 'no'
+}
+});
+window.adobeDataLayer.push({ 
+'event': 'pageView', 
+'page': { 
+'name':  "", 
+'section': location.pathname.slice(1, location.pathname.indexOf("/", 1)), 
+'language': "en", 
+'country': "US", 
+'referrer': "https://help.sap.com/doc/abapdocu_755_index_htm/7.55/en-US/abap_docu_tree.htm", 
+'url': location.href, 
+'details': { 
+'productID':  "ABAP", 
+'deliverableID': "abapdocu_755_index_htm", 
+'topicID': "n/a", 
+'version': "7.55", 
+'machineTranslated': "no", 
+}, 
+}, 
+'user': { 
+'loginStatus': "no", 
+},
+}); 
+window.adobeDataLayer.push({
+'event': "stBeaconReady"
+}); 
+</script>
+</head>
+<body>
+<div class="all">
+<div style="float:right;">
+<input type="button" value="URL"
+style="font-size:10px; width:30px; height:18px; padding:0; "
+onclick="urlToClipboard('url')" title="Copy URL to Clipboard" ></div>
+<p>
+<input name="query" id="query" value="" type="text" title="Suchbegriff" size="30" maxlength="30" onkeyup="getInput()">&nbsp;
+<input type="button" value="Search"
+style="font-size:12px; width:50px; height:18px; padding:0"
+onclick="call_search('search.htm')" title="Search in ABAP Keyword Documentation" >
+<hr style="width:100%;height:1px"></p>
+<p class="copyright">AS ABAP Release 755, &copy;Copyright 2020 SAP SE. All rights reserved.</p>
+<span class="path">
+<a href="javascript:call_link('abenabap.htm')" class="blue">ABAP - Keyword Documentation</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abennews.htm')" class="blue">ABAP - Release-Specific Changes</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abennews-75.htm')" class="blue">Changes in Releases 7.5x</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abennews-751.htm')" class="blue">Changes in Release 7.51</a>&nbsp;&rarr;&nbsp;
+</span>
+<p><span class="h1">
+Transformations in Release 7.51 <br><br>
+</span></p>
+<!-- @@DISCLAIMER@@ -->
+<br><A HREF="#!ABAP_MODIFICATION_1@1@" class="blue"> 1. New domains for mapping from ABAP to XML </A> <br>
+<br><A HREF="#!ABAP_MODIFICATION_2@2@" class="blue"> 2. New formats for <span class="qtext400">format</span>
+in the attribute <span class="qtext400">option</span> of <span class="qtext400">tt:value</span> </A> <br>
+<br><A HREF="#!ABAP_MODIFICATION_3@3@" class="blue"> 3. <span class="qtext400">decimals</span> new for
+the attribute <span class="qtext400">option</span> of <span class="qtext400">tt:value</span> </A> <br><br>
+<A HREF="#!ABAP_MODIFICATION_4@4@" class="blue"> 4. <span class="qtext400">Regime</span> new for the attribute <span class="qtext400">option</span> of <span class="qtext400">tt:value</span> </A> <br>
+<br><A HREF="#!ABAP_MODIFICATION_5@5@" class="blue"> 5. <span class="qtext400">noError</span> new for the attribute <span class="qtext400">option</span> of <span class="qtext400">tt:value</span> </A> <br><br> <br><br>
+<p><span class="h4">
+<A NAME="!ABAP_MODIFICATION_1@1@"></A> <span class="bold">Modification 1</span>
+</span></p>
+<P>
+<span class="bold">New Domains for Mapping from ABAP to XML</span> <br><br><!-- /A -->
+</P>
+<p>
+The following new <a href="javascript:call_link('abenabap_xslt_asxml_schema.htm')" class="blue">special domains</a> have been introduced, which override the default mapping of elementary ABAP types to asXML.
+</p>
+<ul class="disc">
+<li><span class="qtext400">XSDUUID_BASE64</span> for 16-byte UUIDs in base64 format</li>
+</ul>
+<ul class="disc">
+<li><span class="qtext400">XSDCURRCODE</span> for ISO currency keys</li>
+</ul>
+<ul class="disc">
+<li><span class="qtext400">XSDUNITCODE</span> for ISO unit keys <br><br> <br><br></li>
+</ul>
+<p><span class="h4">
+<A NAME="!ABAP_MODIFICATION_2@2@"></A> <span class="bold">Modification 2</span>
+</span></p>
+<P>
+<span class="bold">New Formats for <span class="qtext400">format</span> in the Attribute <span class="qtext400">option</span> of <span class="qtext400">tt:value</span></span> <br><br><!-- /A -->
+</P>
+<p>
+The following new formats can be specified in parentheses after <a href="javascript:call_link('abenst_option_format.htm')" class="blue"><span class="qtext400">
+format</span></a> in the <a href="javascript:call_link('abenst_option.htm')" class="blue"><span class="qtext400">option</span></a>
+attribute of the ST command <a href="javascript:call_link('abenst_tt_value_elementary.htm')" class="blue"><span class="qtext400">tt:value</span></a>:
+</p>
+<ul class="disc">
+<li><span class="qtext400">hex</span> for a hexadecimal display of byte-type values</li>
+</ul>
+<ul class="disc">
+<li><span class="qtext400">uri</span> and <span class="qtext400">uri_full</span> for masking special characters in URIs</li>
+</ul>
+<ul class="disc">
+<li><span class="qtext400">uri1</span> and <span class="qtext400">uri2</span> for displaying literal values in URIs for OData.</li>
+</ul>
+<ul class="disc">
+<li><span class="qtext400">currCode</span>, <span class="qtext400">unitCode</span> for converting SAP-specific currency and unit keys in ISO units.</li>
+</ul>
+<ul class="disc">
+<li><span class="qtext400">currency=CURRCODE</span>, <span class="qtext400">unit=UNITCODE</span> for formatting numbers according to a currency or unit key</li>
+</ul>
+<ul class="disc">
+<li><span class="qtext400">alpha</span> for handling leading zeros in strings</li>
+</ul>
+<p>
+Other enhancements:
+</p>
+<ul class="disc">
+<li><span class="qtext400">dateTimeLocal</span>, <span class="qtext400">dateTimeOffset</span>, and <span class="qtext400">
+ticksOffset</span> can now be used on the time stamp types <span class="qtext400">TIMESTAMP</span> and <span class="qtext400">TIMESTAMPL</span>.</li>
+</ul>
+<ul class="disc">
+<li><span class="qtext400">guid</span> can now also be used on the type <span class="qtext">c</span> of length 22 for 16-byte UUIDs in base64 format. <br><br> <br><br></li>
+</ul>
+<p><span class="h4">
+<A NAME="!ABAP_MODIFICATION_3@3@"></A> <span class="bold">Modification 3</span>
+</span></p>
+<P>
+<span class="bold"><span class="qtext400">decimals</span> New for the Attribute <span class="qtext400">option</span> of <span class="qtext400">tt:value</span></span> <br><br><!-- /A -->
+</P>
+<p>
+<a href="javascript:call_link('abenst_option_format.htm')" class="blue"><span class="qtext400">decimals</span></a> can now be
+specified in the attribute <a href="javascript:call_link('abenst_option.htm')" class="blue"><span class="qtext400">option</span></a>
+of the ST command <a href="javascript:call_link('abenst_tt_value_elementary.htm')" class="blue"><span class="qtext400">tt:value</span></a>, where it defines the number of decimal places of numeric types. <br><br> <br><br>
+</p>
+<p><span class="h4">
+<A NAME="!ABAP_MODIFICATION_4@4@"></A> <span class="bold">Modification 4</span>
+</span></p>
+<P>
+<span class="bold"><span class="qtext400">regime</span> New for the Attribute <span class="qtext400">option</span> of <span class="qtext400">tt:value</span></span> <br><br><!-- /A -->
+</P>
+<p>
+<a href="javascript:call_link('abenst_option_format.htm')" class="blue"><span class="qtext400">regime(num<i class=bn>|</i>char<i
+class=bn>|</i>bin)</span></a> can now be specified in the attribute <a href="javascript:call_link('abenst_option.htm')" class="blue"><span class="qtext400">
+option</span></a> of the ST command <a href="javascript:call_link('abenst_tt_value_elementary.htm')" class="blue"><span class="qtext400">tt:value</span></a>,
+where it can be used to force numeric, character-like, or byte-like handling. <br><br> <br><br>
+</p>
+<p><span class="h4">
+<A NAME="!ABAP_MODIFICATION_5@5@"></A> <span class="bold">Modification 5</span>
+</span></p>
+<P>
+<span class="bold"><span class="qtext400">noError</span> New for the Attribute <span class="qtext400">option</span> of <span class="qtext400">tt:value</span></span> <br><br><!-- /A -->
+</P>
+<p>
+<a href="javascript:call_link('abenst_option_format.htm')" class="blue"><span class="qtext400">noError</span></a> now can be
+specified in the attribute <a href="javascript:call_link('abenst_option.htm')" class="blue"><span class="qtext400">option</span></a>
+of the ST command <a href="javascript:call_link('abenst_tt_value_elementary.htm')" class="blue"><span class="qtext400">tt:value</span></a>,
+where it prevents exceptions in the formattings <span class="qtext400">language</span>, <span class="qtext400">currCode</span>,
+and <span class="qtext400">unitCode</span>. These formattings evaluate entries in database tables.
+</p>
+<br>
+<br>
+<br>
+<br>
+</DIV>
+<fieldset style="opacity:0">
+<input id="url" type="text" />
+</fieldset>
+</BODY>
+</html>

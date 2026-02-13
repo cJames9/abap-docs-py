@@ -1,0 +1,170 @@
+<!doctype HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="EN">
+<!-- ABENABAP_IXML_LIB_PARSE_EVENT -->
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="author" content="SAP">
+<meta name="description" content="iXML - Sequential Parsing">
+<title>
+iXML - Sequential Parsing - ABAP Keyword Documentation
+</title>
+<link rel="icon" href="ABAPIcon.ico" type="image/ico">
+<link rel="shortcut icon" href="ABAPIcon.ico">
+<LINK rel="stylesheet" href="abap_docu.css" type="text/css">
+<script language="javascript" type="text/javascript" src="functions.js"></script>
+<script type="text/JavaScript">
+function urlToClipboard(id){
+ try{ var loc = top.location.href;}
+ catch(e){ alert( "URL cannnot be determined" ); return; }
+ var field = document.getElementById(id);
+ field.focus();
+ if ( loc.search( ".htm" ) == -1 && loc.search( ".HTM" ) == -1  ){ loc = loc + "index.htm"; }
+ if (   loc.search( "index.htm" ) != -1
+     || loc.search( "INDEX.HTM" ) != -1 ){
+   var off = loc.search( "file=" );
+   if ( off == -1  ){
+     field.value = loc + "?file=abenabap_ixml_lib_parse_event.htm"; }
+   else {
+     field.value = loc.substring( 0, off ) + "file=abenabap_ixml_lib_parse_event.htm";
+   }
+ }
+ else {
+    field.value = loc; }
+ field.setSelectionRange(0, field.value.length);
+ var r = confirm( "Copy URL to clipboard?\n\n" + field.value + "\n\nCopy to clipboard does not work in all browsers." );
+ if (r == true) {
+   try{
+     document.execCommand("copy");
+   }
+     catch(e){ alert( "URL could not be copied to clipboard" ); }
+ }
+ window.scrollTo(0,0);
+}
+</script>
+
+<script>
+window.adobeDataLayer = window.adobeDataLayer || [];
+window.adobeDataLayer.push({
+'event': 'globalDL',
+'site': { 
+'name': 'help',
+'country': 'glo'
+},
+'user': {
+'loginStatus': 'no'
+}
+});
+window.adobeDataLayer.push({ 
+'event': 'pageView', 
+'page': { 
+'name':  "", 
+'section': location.pathname.slice(1, location.pathname.indexOf("/", 1)), 
+'language': "en", 
+'country': "US", 
+'referrer': "https://help.sap.com/doc/abapdocu_755_index_htm/7.55/en-US/abap_docu_tree.htm", 
+'url': location.href, 
+'details': { 
+'productID':  "ABAP", 
+'deliverableID': "abapdocu_755_index_htm", 
+'topicID': "n/a", 
+'version': "7.55", 
+'machineTranslated': "no", 
+}, 
+}, 
+'user': { 
+'loginStatus': "no", 
+},
+}); 
+window.adobeDataLayer.push({
+'event': "stBeaconReady"
+}); 
+</script>
+</head>
+<body>
+<div class="all">
+<div style="float:right;">
+<input type="button" value="URL"
+style="font-size:10px; width:30px; height:18px; padding:0; "
+onclick="urlToClipboard('url')" title="Copy URL to Clipboard" ></div>
+<p>
+<input name="query" id="query" value="" type="text" title="Suchbegriff" size="30" maxlength="30" onkeyup="getInput()">&nbsp;
+<input type="button" value="Search"
+style="font-size:12px; width:50px; height:18px; padding:0"
+onclick="call_search('search.htm')" title="Search in ABAP Keyword Documentation" >
+<hr style="width:100%;height:1px"></p>
+<p class="copyright">AS ABAP Release 755, &copy;Copyright 2020 SAP SE. All rights reserved.</p>
+<span class="path">
+<a href="javascript:call_link('abenabap.htm')" class="blue">ABAP - Keyword Documentation</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_reference.htm')" class="blue">ABAP - Programming Language</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_data_communication.htm')" class="blue">Data Interfaces and Communication Interfaces</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_xml.htm')" class="blue">ABAP and XML</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_xml_libs.htm')" class="blue">XML - Class Libraries</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_ixml_lib.htm')" class="blue">iXML Library</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_ixml_lib_parse.htm')" class="blue">iXML - Parsing</a>&nbsp;&rarr;&nbsp;
+</span>
+<p><span class="h1">
+iXML - Sequential Parsing
+</span></p>
+<!-- @@DISCLAIMER@@ -->
+<p>
+To parse XML data sequentially, a dedicated <a href="javascript:call_link('abenabap_ixml_lib_parse.htm')" class="blue">parser</a> is called multiple times as follows:
+</p>
+<dl><dd>
+<span class="qtext">DATA(event) = parser->parse_event( ).</span>
+</dd></dl>
+<p>
+Here, <span class="qtext">parser</span> is a reference variable that points to the parser. The method
+<span class="qtext400">PARSE_EVENT</span> returns a reference variable with the type <span class="lnkgrey"><span class="qtext400">
+IF_IXML_EVENT</span></span> that points to an object representing an event that occurred during parsing.
+The parser processes the input stream <a href="javascript:call_link('abenabap_ixml_lib_input_output.htm')" class="blue"><span class="qtext">
+istream</span></a> in  sequences defined by the events for which the caller registered itself earlier.
+The possible events are saved as constants <span class="qtext">co_event...</span> in the interface <span class="lnkgrey"><span class="qtext400">IF_IXML_EVENT</span></span>. They are registered using the method
+</p>
+<dl><dd>
+<span class="qtext">parser->set_event_subscription( events = if_ixml_event=>co_event... + <br>&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if_ixml_event=>co_event... + <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ... ).</span>
+</dd></dl>
+<p>
+The parser stops after every event registered in this way and returns the properties of the current
+sequence using the object referenced by <span class="qtext">event</span>. The method <span class="qtext400">PARSE_EVENT</span>
+must be called again to process the next sequence. If all XML data was parsed or if an error occurs, the return value of <span class="qtext400">PARSE_EVENT</span> is initial.
+</p>
+<p>
+By default, DOM-based XML documents are constructed bit by bit in the memory during sequential processing.
+Once processing is complete, they are available in the same ways as after the method <a href="javascript:call_link('abenabap_ixml_lib_parse_dom.htm')" class="blue"><span class="qtext400">PARSE</span></a>.
+<a href="javascript:call_link('abenabap_ixml_lib_parse_error.htm')" class="blue">Troubleshooting</a> is also similar. During
+sequential parsing, the document represents a valid XML document with the elements parsed up until now.
+If sequential parsing is ended before all elements in the input stream have been processed, the XML
+document represents the part of the input stream parsed up until now. The method <span class="qtext400">SET_DOM_GENERATING</span> of the parser can be used to switch the generation of the DOM representation off.
+</p>
+<p><span class="h4">
+Hints
+</span></p>
+<ul class="disc">
+<li>A parsing event is an iterator concept and not an event raised by <a href="javascript:call_link('abapevents.htm')" class="blue"><span class="qtext">EVENTS</span></a> in ABAP Objects.</li>
+</ul>
+<ul class="disc">
+<li>If the caller does not register any events before <span class="qtext400">PARSE_EVENT</span> is called, <span class="qtext400">PARSE_EVENT</span> works like <span class="qtext400">PARSE</span>.</li>
+</ul>
+<ul class="disc">
+<li>The sequential parsing shown here is not a variant of SAX (Simple API for XML). Callback methods are not called when an event occurs.</li>
+</ul>
+<p><span class="h4">
+Executable Example
+</span></p>
+<p>
+<a href="javascript:call_link('abenixml_sequential_parsing_abexa.htm')" class="blue">iXML Library - Sequential Parsing</a>
+</p>
+<br>
+<br>
+<br>
+<br>
+</DIV>
+<fieldset style="opacity:0">
+<input id="url" type="text" />
+</fieldset>
+</BODY>
+</html>

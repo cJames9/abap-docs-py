@@ -1,0 +1,302 @@
+<!doctype HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="EN">
+<!-- ABENCDS_SIMPLE_BO_ABEXA -->
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="author" content="SAP">
+<meta name="description" content="RAP - Simple unmanaged RAP business object">
+<title>
+RAP - Simple unmanaged RAP business object - ABAP Keyword Documentation
+</title>
+<link rel="icon" href="ABAPIcon.ico" type="image/ico">
+<link rel="shortcut icon" href="ABAPIcon.ico">
+<LINK rel="stylesheet" href="abap_docu.css" type="text/css">
+<script language="javascript" type="text/javascript" src="functions.js"></script>
+<script type="text/JavaScript">
+function urlToClipboard(id){
+ try{ var loc = top.location.href;}
+ catch(e){ alert( "URL cannnot be determined" ); return; }
+ var field = document.getElementById(id);
+ field.focus();
+ if ( loc.search( ".htm" ) == -1 && loc.search( ".HTM" ) == -1  ){ loc = loc + "index.htm"; }
+ if (   loc.search( "index.htm" ) != -1
+     || loc.search( "INDEX.HTM" ) != -1 ){
+   var off = loc.search( "file=" );
+   if ( off == -1  ){
+     field.value = loc + "?file=abencds_simple_bo_abexa.htm"; }
+   else {
+     field.value = loc.substring( 0, off ) + "file=abencds_simple_bo_abexa.htm";
+   }
+ }
+ else {
+    field.value = loc; }
+ field.setSelectionRange(0, field.value.length);
+ var r = confirm( "Copy URL to clipboard?\n\n" + field.value + "\n\nCopy to clipboard does not work in all browsers." );
+ if (r == true) {
+   try{
+     document.execCommand("copy");
+   }
+     catch(e){ alert( "URL could not be copied to clipboard" ); }
+ }
+ window.scrollTo(0,0);
+}
+</script>
+
+<script>
+window.adobeDataLayer = window.adobeDataLayer || [];
+window.adobeDataLayer.push({
+'event': 'globalDL',
+'site': { 
+'name': 'help',
+'country': 'glo'
+},
+'user': {
+'loginStatus': 'no'
+}
+});
+window.adobeDataLayer.push({ 
+'event': 'pageView', 
+'page': { 
+'name':  "", 
+'section': location.pathname.slice(1, location.pathname.indexOf("/", 1)), 
+'language': "en", 
+'country': "US", 
+'referrer': "https://help.sap.com/doc/abapdocu_755_index_htm/7.55/en-US/abap_docu_tree.htm", 
+'url': location.href, 
+'details': { 
+'productID':  "ABAP", 
+'deliverableID': "abapdocu_755_index_htm", 
+'topicID': "n/a", 
+'version': "7.55", 
+'machineTranslated': "no", 
+}, 
+}, 
+'user': { 
+'loginStatus': "no", 
+},
+}); 
+window.adobeDataLayer.push({
+'event': "stBeaconReady"
+}); 
+</script>
+</head>
+<body>
+<div class="all">
+<div style="float:right;">
+<input type="button" value="URL"
+style="font-size:10px; width:30px; height:18px; padding:0; "
+onclick="urlToClipboard('url')" title="Copy URL to Clipboard" ></div>
+<p>
+<input name="query" id="query" value="" type="text" title="Suchbegriff" size="30" maxlength="30" onkeyup="getInput()">&nbsp;
+<input type="button" value="Search"
+style="font-size:12px; width:50px; height:18px; padding:0"
+onclick="call_search('search.htm')" title="Search in ABAP Keyword Documentation" >
+<hr style="width:100%;height:1px"></p>
+<p class="copyright">AS ABAP Release 755, &copy;Copyright 2020 SAP SE. All rights reserved.</p>
+<span class="path">
+<a href="javascript:call_link('abenabap.htm')" class="blue">ABAP - Keyword Documentation</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds.htm')" class="blue">ABAP - Core Data Services (ABAP CDS)</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds_rap_objects.htm')" class="blue">ABAP CDS - RAP Objects</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencds_business_objects.htm')" class="blue">ABAP CDS - RAP Business Objects (BO)</a>&nbsp;&rarr;&nbsp;
+</span>
+<p><span class="h1">
+RAP - Simple unmanaged RAP business object
+</span></p>
+<!-- @@DISCLAIMER@@ -->
+<p>
+This example demonstrates a simple unmanaged <a href="javascript:call_link('abenrap_bo_glosry.htm')" class="grey" title="Glossary Entry">RAP business object</a> and different ways of accessing it.
+</p>
+<p>
+<span class="bold">Data model</span>
+</p>
+<p>
+The CDS data model consists of one single <a href="javascript:call_link('abenroot_entity_glosry.htm')" class="grey" title="Glossary Entry">root entity</a> without
+<a href="javascript:call_link('abenchild_entity_glosry.htm')" class="grey" title="Glossary Entry">child entities</a>:
+</p>
+<dl><dd>
+<span class="qtext400">@AbapCatalog.sqlViewName: 'DEMOROOTSIMPLE' <br>@AbapCatalog.preserveKey: true <br>
+@AccessControl.authorizationCheck: #NOT_REQUIRED <br>define root view demo_cds_simple_root_entity <br>&nbsp;&nbsp;as select from sflight <br>
+{ <br>&nbsp;&nbsp;key carrid, <br>&nbsp;&nbsp;key connid, <br>&nbsp;&nbsp;key fldate, <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;price, <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;currency <br>}</span>
+</dd></dl>
+<p>
+<span class="bold">Behavior definition</span>
+</p>
+<p>
+The <a href="javascript:call_link('abencds_behavior_definition_glosry.htm')" class="grey" title="Glossary Entry">CDS behavior definition</a> <span class="lnkgrey"><span class="qtext400">DEMO_CDS_SIMPLE_ROOT_ENTITY</span></span> is defined in
+<a href="javascript:call_link('abencds_bdl_glosry.htm')" class="grey" title="Glossary Entry">CDS BDL</a> as follows:
+</p>
+<dl><dd>
+<span class="qtext400">unmanaged; <br> <br>define behavior for demo_cds_simple_root_entity alias demo_simple_bo <br>
+{ <br>&nbsp;&nbsp;create; <br>&nbsp;&nbsp;action enhancePrice parameter demo_cds_param_for_simple_bo; <br>}</span>
+</dd></dl>
+<p>
+One <a href="javascript:call_link('abencrud_glosry.htm')" class="grey" title="Glossary Entry">CRUD</a> operation is specified
+with <span class="qtext400">create</span> and one additional operation is specified with <span class="qtext400">action</span>. The action expects a parameter that must be typed with a structured CDS entity, for which the following
+<a href="javascript:call_link('abencds_abstract_entity_glosry.htm')" class="grey" title="Glossary Entry">CDS abstract entity</a> is defined:
+</p>
+<dl><dd>
+<span class="qtext400">define abstract entity demo_cds_param_for_simple_bo <br>{ <br>&nbsp;&nbsp;percentage : abap.int4; <br>}</span>
+</dd></dl>
+<p>
+<span class="bold">Behavior implementation</span>
+</p>
+<p>
+For the above CDS behavior definition, one <a href="javascript:call_link('abenbehavior_pool_glosry.htm')" class="grey" title="Glossary Entry">ABAP behavior pool (ABP)</a> is created. The global class of the behavior pool is <span class="lnkgrey"><span
+ class="qtext400">BP_DEMO_CDS_SIMPLE_ROOT_ENTITY</span></span>. The actual behavior implementation takes
+place in local classes that are defined and implemented in the <span class="lnkgrey"><span>CCIMP include</span></span> of the behavior pool. The global class has two private static attributes:
+</p>
+<ul class="disc">
+<li><span class="qtext400">BUFFER</span>, an internal table with the structured line type of the root entity <span class="qtext400">DEMO_CDS_SIMPLE_ROOT_ENTITY</span> that holds the business data.</li>
+</ul>
+<ul class="disc">
+<li><span class="qtext400">BUFFER</span>, an internal table of line type <span class="qtext">i</span>, that logs the lines that were changed by the behavior implementation.</li>
+</ul>
+<p>
+There are two local classes:
+</p>
+<ul class="disc">
+<li><span class="qtext400">LHC_DEMO_SIMPLE_BO</span></li>
+</ul>
+<dl><dd>
+The handler class of the behavior pool.
+</dd></dl>
+<ul class="disc">
+<li><span class="qtext400">LSC_DEMO_SIMPLE_BO</span></li>
+</ul>
+<dl><dd>
+The saver class of the behavior pool.
+</dd></dl>
+<p>
+<span class="bold">Business service</span>
+</p>
+<p>
+<span class="lnkgrey"><span class="qtext400">DEMO_SD_SIMPLE_ROOT_ENTITY</span></span>
+</p>
+<A name="@@ITOC@@ABENCDS_SIMPLE_BO_ABEXA_1"></A>
+<p><span class="h2">
+Source Code
+</span></p>
+<!-- Begin code -->
+<p class="qtextml1"><span class="qtextgrey">
+REPORT demo_eml_simple_bo.<br>
+<br>
+CLASS demo DEFINITION.<br>
+&nbsp;&nbsp;PUBLIC SECTION.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;CLASS-METHODS main.<br>
+ENDCLASS.<br>
+<br>
+CLASS demo IMPLEMENTATION.<br>
+&nbsp;&nbsp;METHOD main.<br>
+</span><span class="qtext">
+&nbsp;&nbsp;&nbsp;&nbsp;DATA(carrid)&nbsp;&nbsp;&nbsp;&nbsp; = CONV sflight-carrid( 'LH' ).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;DATA(connid)&nbsp;&nbsp;&nbsp;&nbsp; = CONV sflight-connid( '0400' ).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;DATA(percentage) = 10.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;cl_demo_input=&gt;new(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)-&gt;add_field( CHANGING field = carrid<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)-&gt;add_field( CHANGING field = connid<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)-&gt;add_field( CHANGING field = percentage<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)-&gt;request( ).<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;DATA(out) = cl_demo_output=&gt;new( ).<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;Using derived type<br>
+&nbsp;&nbsp;&nbsp;&nbsp;TYPES create_type TYPE TABLE FOR<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CREATE demo_cds_simple_root_entity.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;DATA create_tab TYPE create_type.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;create_tab = VALUE #( ( carrid&nbsp;&nbsp;= carrid ) ).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;MODIFY<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENTITY demo_cds_simple_root_entity<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CREATE FROM create_tab<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FAILED DATA(failed).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;IF failed-demo_simple_bo IS NOT INITIAL.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;out-&gt;display( 'Carrier not found' ).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RETURN.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;Using derived type<br>
+&nbsp;&nbsp;&nbsp;&nbsp;TYPES read_type TYPE TABLE FOR<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;READ IMPORT demo_cds_simple_root_entity.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;DATA read_tab TYPE read_type.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;TYPES result_type TYPE TABLE FOR<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;READ RESULT demo_cds_simple_root_entity.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;DATA created_data TYPE result_type.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;read_tab = VALUE #( ( carrid&nbsp;&nbsp;= carrid connid = connid ) ).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;READ<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENTITY demo_cds_simple_root_entity<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FROM read_tab<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RESULT created_data.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;out-&gt;next_section( 'After CREATE'<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)-&gt;write( created_data ).<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;Using type inference<br>
+&nbsp;&nbsp;&nbsp;&nbsp;MODIFY<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENTITY demo_cds_simple_root_entity<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXECUTE enhanceprice FROM VALUE #( (<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;carrid&nbsp;&nbsp;= carrid<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connid = connid<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;%param = VALUE #( percentage = percentage ) ) )<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FAILED failed.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;IF failed-demo_simple_bo IS NOT INITIAL.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CASE failed-demo_simple_bo[ 1 ]-%fail-cause.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHEN if_abap_behv=&gt;cause-not_found.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;out-&gt;display( 'Connection not found' ).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHEN if_abap_behv=&gt;cause-unspecific.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;out-&gt;display( 'Percentage not accepted' ).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDCASE.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RETURN.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;Using type inference<br>
+&nbsp;&nbsp;&nbsp;&nbsp;READ<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENTITY demo_cds_simple_root_entity<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FROM VALUE #( ( carrid&nbsp;&nbsp;= carrid connid = connid ) )<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RESULT DATA(modified_data).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;out-&gt;next_section( 'After EXECUTE'<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)-&gt;write( modified_data ).<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;COMMIT ENTITIES.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;IF sy-subrc &lt;&gt; 0.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;out-&gt;display( 'Error in commit!' ).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RETURN.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;SELECT FROM demo_cds_simple_root_entity<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FIELDS *<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; WHERE carrid = @carrid&nbsp;&nbsp;AND<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; connid = @connid<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ORDER BY carrid, connid, fldate<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; INTO TABLE @DATA(check).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ASSERT modified_data = check.<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;out-&gt;display( ).<br>
+</span><span class="qtextgrey">
+&nbsp;&nbsp;ENDMETHOD.<br>
+ENDCLASS.<br>
+<br>
+START-OF-SELECTION.<br>
+&nbsp;&nbsp;demo=&gt;main( ).<br>
+</span></p>
+<!-- End code -->
+<A name="@@ITOC@@ABENCDS_SIMPLE_BO_ABEXA_2"></A>
+<p><span class="h2">
+Description
+</span></p>
+<p>
+
+</p>
+<p>
+<span class="qtext400">DEMO_ODATA_SIMPLE_BO_GATEWAY</span>
+</p>
+<p>
+<span class="qtext400">DEMO_ODATA_SIMPLE_BO_ICF</span>
+</p>
+<br>
+<br>
+<br>
+<br>
+</DIV>
+<fieldset style="opacity:0">
+<input id="url" type="text" />
+</fieldset>
+</BODY>
+</html>

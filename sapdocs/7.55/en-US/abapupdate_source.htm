@@ -1,0 +1,466 @@
+<!doctype HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="EN">
+<!-- ABAPUPDATE_SOURCE -->
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="author" content="SAP">
+<meta name="description" content="UPDATE dbtab, source">
+<title>
+UPDATE dbtab, source - ABAP Keyword Documentation
+</title>
+<link rel="icon" href="ABAPIcon.ico" type="image/ico">
+<link rel="shortcut icon" href="ABAPIcon.ico">
+<LINK rel="stylesheet" href="abap_docu.css" type="text/css">
+<script language="javascript" type="text/javascript" src="functions.js"></script>
+<script type="text/JavaScript">
+function urlToClipboard(id){
+ try{ var loc = top.location.href;}
+ catch(e){ alert( "URL cannnot be determined" ); return; }
+ var field = document.getElementById(id);
+ field.focus();
+ if ( loc.search( ".htm" ) == -1 && loc.search( ".HTM" ) == -1  ){ loc = loc + "index.htm"; }
+ if (   loc.search( "index.htm" ) != -1
+     || loc.search( "INDEX.HTM" ) != -1 ){
+   var off = loc.search( "file=" );
+   if ( off == -1  ){
+     field.value = loc + "?file=abapupdate_source.htm"; }
+   else {
+     field.value = loc.substring( 0, off ) + "file=abapupdate_source.htm";
+   }
+ }
+ else {
+    field.value = loc; }
+ field.setSelectionRange(0, field.value.length);
+ var r = confirm( "Copy URL to clipboard?\n\n" + field.value + "\n\nCopy to clipboard does not work in all browsers." );
+ if (r == true) {
+   try{
+     document.execCommand("copy");
+   }
+     catch(e){ alert( "URL could not be copied to clipboard" ); }
+ }
+ window.scrollTo(0,0);
+}
+</script>
+
+<script>
+window.adobeDataLayer = window.adobeDataLayer || [];
+window.adobeDataLayer.push({
+'event': 'globalDL',
+'site': { 
+'name': 'help',
+'country': 'glo'
+},
+'user': {
+'loginStatus': 'no'
+}
+});
+window.adobeDataLayer.push({ 
+'event': 'pageView', 
+'page': { 
+'name':  "", 
+'section': location.pathname.slice(1, location.pathname.indexOf("/", 1)), 
+'language': "en", 
+'country': "US", 
+'referrer': "https://help.sap.com/doc/abapdocu_755_index_htm/7.55/en-US/abap_docu_tree.htm", 
+'url': location.href, 
+'details': { 
+'productID':  "ABAP", 
+'deliverableID': "abapdocu_755_index_htm", 
+'topicID': "n/a", 
+'version': "7.55", 
+'machineTranslated': "no", 
+}, 
+}, 
+'user': { 
+'loginStatus': "no", 
+},
+}); 
+window.adobeDataLayer.push({
+'event': "stBeaconReady"
+}); 
+</script>
+</head>
+<body>
+<div class="all">
+<div style="float:right;">
+<input type="button" value="URL"
+style="font-size:10px; width:30px; height:18px; padding:0; "
+onclick="urlToClipboard('url')" title="Copy URL to Clipboard" ></div>
+<p>
+<input name="query" id="query" value="" type="text" title="Suchbegriff" size="30" maxlength="30" onkeyup="getInput()">&nbsp;
+<input type="button" value="Search"
+style="font-size:12px; width:50px; height:18px; padding:0"
+onclick="call_search('search.htm')" title="Search in ABAP Keyword Documentation" >
+<hr style="width:100%;height:1px"></p>
+<p class="copyright">AS ABAP Release 755, &copy;Copyright 2020 SAP SE. All rights reserved.</p>
+<span class="path">
+<a href="javascript:call_link('abenabap.htm')" class="blue">ABAP - Keyword Documentation</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_reference.htm')" class="blue">ABAP - Programming Language</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_language_external_data.htm')" class="blue">Processing External Data</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_sql.htm')" class="blue">ABAP Database Access</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenopensql.htm')" class="blue">ABAP SQL</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenopen_sql_writing.htm')" class="blue">ABAP SQL - Write Access</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abapupdate.htm')" class="blue">UPDATE dbtab</a>&nbsp;&rarr;&nbsp;
+</span>
+<p><span class="h1">
+UPDATE dbtab, source <br><br>
+</span></p>
+<!-- @@DISCLAIMER@@ -->
+<p>
+<a href="javascript:call_link('abapupdate_shortref.htm')" class="blue">Short Reference</a> <br><br>
+</p>
+<p><span class="h2">
+Syntax
+</span></p>
+<p>
+<span class="qtext">... <i class=bn>{</i> <i class=bn>{</i>SET
+<a href="javascript:call_link('abapupdate_set_expression.htm')" class="blue">set_expression1</a>,
+<a href="javascript:call_link('abapupdate_set_expression.htm')" class="blue">set_expression2</a>, ... <i class=bn>[</i>WHERE
+<a href="javascript:call_link('abenosql_stmt_logexp.htm')" class="blue">sql_cond</a><i class=bn>]</i> <i class=bn>[</i><a href="javascript:call_link('abenosql_db_hints.htm')" class="blue">db_hints</a><i class=bn>]</i><i class=bn>}</i></span> <br>
+<span class="qtext">&nbsp;&nbsp;&nbsp;&nbsp;<i class=bn>|</i> <i class=bn>{</i>FROM <i class=bn>{</i>@wa<i
+class=bn>|</i>@( expr )<i class=bn>}</i><i class=bn>|</i><i class=bn>{</i>TABLE @itab<i class=bn>|</i>@( expr )<i class=bn>}</i><i class=bn>}</i> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class=bn>[</i><a href="javascript:call_link('abapupdate_set_indicator.htm')" class="blue">INDICATORS <i
+class=bn>[</i>NOT<i class=bn>]</i> SET STRUCTURE set_ind</a><i class=bn>]</i> <i class=bn>}</i> ...</span> <br><br>
+</p>
+<p><span class="h2">
+Alternatives:
+</span></p>
+<P>
+   <A HREF="#!ABAP_ALTERNATIVE_1@1@" class="blue"> 1. <span class="qtext">... SET set_expression1, set_expression2, ... <i
+class=bn>[</i>WHERE sql_cond<i class=bn>]</i> <i class=bn>[</i>db_hints<i class=bn>]</i></span> </A> <br>
+<br><A HREF="#!ABAP_ALTERNATIVE_2@2@" class="blue"> 2. <span class="qtext">... FROM @wa<i class=bn>|</i>@( expr ) <i
+class=bn>[</i>INDICATORS <i class=bn>[</i>NOT<i class=bn>]</i> SET STRUCTURE set_ind<i class=bn>]</i></span> </A> <br>
+<br><A HREF="#!ABAP_ALTERNATIVE_3@3@" class="blue"> 3. <span class="qtext">... FROM TABLE @itab<i class=bn>|</i>@( expr ) <i
+class=bn>[</i>INDICATORS <i class=bn>[</i>NOT<i class=bn>]</i> SET STRUCTURE set_ind<i class=bn>]</i></span> </A> <br><br>
+</P>
+<p><span class="h4">
+Effect
+</span></p>
+<p>
+The data in <span class="qtext">source</span> defines which rows and columns are changed. Either individual
+columns are changed using the addition <span class="qtext">SET</span>, or entire rows are overwritten using the addition <span class="qtext">FROM</span>.
+</p>
+<p>
+After <span class="qtext">FROM</span> a non-table-like data object, or after <span class="qtext">TABLE</span> an internal table, can be specified as a
+<a href="javascript:call_link('abenopen_sql_host_variables.htm')" class="blue">host variable</a> or
+<a href="javascript:call_link('abenopen_sql_host_expressions.htm')" class="blue">host expression</a>. The content of these objects determines which rows are changed and which values are used to overwrite the rows.
+</p>
+<p>
+After <span class="qtext">FROM</span>, <a href="javascript:call_link('abapupdate_set_indicator.htm')" class="blue">set indicators</a>
+can be used to define individual fields within a row to be changed (instead of overwriting the entire content of a row).
+</p>
+<p><span class="h4">
+Hint
+</span></p>
+<p>
+Host variables without the escape character <span class="qtext">@</span> are
+<a href="javascript:call_link('abenopen_sql_hostvar_obsolete.htm')" class="blue">obsolete</a>. The escape character <span class="qtext">@</span> must be specified in the
+<a href="javascript:call_link('abenopensql_strict_modes.htm')" class="blue">strict modes</a> of the syntax check from Release 7.40, SP05. <br><br>
+</p>
+<A NAME="@@SET@@UPDATE dbtab@@"></A>
+<A NAME="@@WHERE@@UPDATE dbtab@@"></A>
+<p><span class="h2">
+<A NAME="!ABAP_ALTERNATIVE_1@1@"></A> <span class="bold">Alternative 1</span>
+</span></p>
+<P>
+ <span class="qtext">... SET set_expression1, set_expression2, ... <i class=bn>[</i>WHERE
+<a href="javascript:call_link('abenosql_stmt_logexp.htm')" class="blue">sql_cond</a><i class=bn>]</i> <i class=bn>[</i><a href="javascript:call_link('abenosql_db_hints.htm')" class="blue">db_hints</a><i class=bn>]</i></span> <br><br><br><!-- /A -->
+</P>
+<p><span class="h3">
+Additions:
+</span></p>
+<P>
+   <A HREF="#!ABAP_ADDITION_1@1@" class="blue"> 1. <span class="qtext">... WHERE sql_cond</span> </A> <br><br><A HREF="#!ABAP_ADDITION_2@2@" class="blue"> 2. <span class="qtext">... db_hints</span> </A> <br><br>
+</P>
+<p><span class="h4">
+Effect
+</span></p>
+<p>
+After the addition <span class="qtext">SET</span>, the changes are specified in a list of change expressions:
+<a href="javascript:call_link('abapupdate_set_expression.htm')" class="blue"><span class="qtext">set_expression1</span></a>,
+<a href="javascript:call_link('abapupdate_set_expression.htm')" class="blue"><span class="qtext">set_expression2</span></a>, <span class="qtext">...</span>.
+</p>
+<p>
+The content of primary key fields can be modified only if the affected DDIC database table is not associated
+with a search help. If these changes would create a row which would produce duplicate entries in the
+primary key or a unique secondary index of the DDIC database table, no rows are changed and <span class="qtext">sy-subrc</span> is set to 4.
+</p>
+<p>
+If the value of a column with type <span class="qtext400">LRAW</span> or <span class="qtext400">LCHR</span>
+is modified, the associated <span class="qtext400">INT2</span> or <span class="qtext400">INT4</span> field must also be given a value.
+</p>
+<p><span class="h4">
+Hints
+</span></p>
+<ul class="disc">
+<li>When a comma-separated list is used, the syntax check is performed in a
+<a href="javascript:call_link('abenopensql_strict_mode_740_sp05.htm')" class="blue">strict mode</a>, which handles the statement more strictly than the regular syntax check.</li>
+</ul>
+<ul class="disc">
+<li>Instead of using commas, blanks can be used to separate change expressions in an
+<a href="javascript:call_link('abenopen_sql_lists_obsolete.htm')" class="blue">obsolete form</a>. Commas must be specified, however, in the
+<a href="javascript:call_link('abenopensql_strict_modes.htm')" class="blue">strict modes</a> of the syntax check from Release 7.40, SP05.</li>
+</ul>
+<p><span class="h4">
+Executable Example
+</span></p>
+<p>
+<a href="javascript:call_link('abenupdate_set_abexa.htm')" class="blue"><span class="qtext">UPDATE</span>, Use of <span class="qtext">SET</span></a> <br><br>
+</p>
+<p><span class="h3">
+<A NAME="!ABAP_ADDITION_1@1@"></A> <span class="bold">Addition 1</span>
+</span></p>
+<P>
+ <span class="qtext">... WHERE sql_cond</span>   <br><!-- /A -->
+</P>
+<p><span class="h4">
+Effect
+</span></p>
+<p>
+The addition <span class="qtext">WHERE</span> determines in which rows of the DDIC database table the
+changes are made. Those rows are change for which the logical expression <a href="javascript:call_link('abenosql_stmt_logexp.htm')" class="blue"><span class="qtext">sql_cond</span></a> is true. The
+<a href="javascript:call_link('abenosql_stmt_logexp.htm')" class="blue">relational expressions</a> of
+the logical expression <a href="javascript:call_link('abenasql_cond.htm')" class="blue"><span class="qtext">sql_cond</span></a> are subject to the restriction that no
+<a href="javascript:call_link('abensubquery_glosry.htm')" class="grey" title="Glossary Entry">subqueries</a> can be evaluated
+on the modified DDIC database table. If no <span class="qtext">WHERE</span> condition is specified,
+all the rows in the target of the statement are modified by default. In a client-dependent target, these are the rows of the current client.
+<a href="javascript:call_link('abenopen_sql_client_handling.htm')" class="blue">Implicit client handling</a> can be defined using the addition <a href="javascript:call_link('abapiumd_client.htm')" class="blue"><span class="qtext">USING</span></a>. The
+<a href="javascript:call_link('abenclient_column_glosry.htm')" class="grey" title="Glossary Entry">client column</a> of a client-dependent target cannot be specified in the <span class="qtext">WHERE</span> condition.
+</p>
+<p><span class="h4">
+Hints
+</span></p>
+<ul class="disc">
+<li>If the data source is accessed using generic <a href="javascript:call_link('abentable_buffering_glosry.htm')" class="grey" title="Glossary Entry">
+table buffering</a>, the buffered area must be specified in full in the <span class="qtext">WHERE</span> condition. If not, buffering is bypassed.</li>
+</ul>
+<ul class="disc">
+<li>If the data sources are accessed using single record buffering, the conditions joined using <span class="qtext">
+AND</span> in the <span class="qtext">WHERE</span> condition must be specified for all key fields of the primary key. If not, buffering is bypassed.</li>
+</ul>
+<ul class="disc">
+<li>If <a href="javascript:call_link('abenopen_sql_client_handling.htm')" class="blue">implicit client handling</a> is disabled
+using the addition <a href="javascript:call_link('abapud_client_obsolete.htm')" class="blue"><span class="qtext">CLIENT SPECIFIED</span></a>
+(obsolete here), it is still possible to use a client column as an operand in the <span class="qtext">WHERE</span> condition.</li>
+</ul>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+Sets multiple columns in a row determined using a <span class="qtext">WHERE</span> condition.
+</p>
+<p class="qtextml1">
+<span class="qtext">
+DELETE FROM demo_update. <br>INSERT demo_update FROM @( VALUE #( id = 'X' ) ). <br> <br>UPDATE demo_update SET col1 = 100 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; col2 = 200 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; col3 = 300 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; col4 = 400 WHERE id = 'X'. <br><br>
+</span>
+</p>
+<p><span class="h3">
+<A NAME="!ABAP_ADDITION_2@2@"></A> <span class="bold">Addition 2</span>
+</span></p>
+<P>
+ <span class="qtext">... db_hints</span>   <br><!-- /A -->
+</P>
+<p><span class="h4">
+Effect
+</span></p>
+<p>
+In this variant, <a href="javascript:call_link('abendatabase_hint_glosry.htm')" class="grey" title="Glossary Entry">database
+hints</a> can be specified using <a href="javascript:call_link('abenosql_db_hints.htm')" class="blue"><span class="qtext">db_hints</span></a>. <br><br>
+</p>
+<A NAME="@@FROM@@UPDATE dbtab@@"></A>
+<p><span class="h2">
+<A NAME="!ABAP_ALTERNATIVE_2@2@"></A> <span class="bold">Alternative 2</span>
+</span></p>
+<P>
+<span class="qtext">... FROM @wa<i class=bn>|</i>@( expr ) <i class=bn>[</i>INDICATORS <i class=bn>[</i>NOT<i class=bn>]</i> SET STRUCTURE set_ind<i class=bn>]</i></span> <br><br><br><!-- /A -->
+</P>
+<p><span class="h4">
+Effect
+</span></p>
+<p>
+If a non-table-like work area is specified as a host variable <a href="javascript:call_link('abenopen_sql_host_variables.htm')" class="blue">
+<span class="qtext">@wa</span></a> or host expression <a href="javascript:call_link('abenopen_sql_host_expressions.htm')" class="blue"><span class="qtext">@( expr
+)</span></a>, a row is found in the DDIC database table whose primary key content is the same as that of the corresponding initial part of the work area. The work area must meet the
+<a href="javascript:call_link('abenopen_sql_wa.htm')" class="blue">prerequisites</a> for use in ABAP SQL statements.
+</p>
+<ul class="disc">
+<li>If a work area which does not contain any reference variables for
+<a href="javascript:call_link('abenlob_handle_glosry.htm')" class="grey" title="Glossary Entry">LOB handles</a> is specified,
+the content of the work area is used unconverted and according to the structure of the DDIC database
+table or the view . The content of the work area is assigned to the rows found. The assignment takes place without conversion, from left to right following the structure of the DDIC database table  or the view .</li>
+</ul>
+<ul class="disc">
+<li>When a <a href="javascript:call_link('abenlob_handle_structure_glosry.htm')" class="grey" title="Glossary Entry">LOB handle structure</a> is specified, it must be structured exactly like the structure of the DDIC database table in accordance with the
+<a href="javascript:call_link('abenopen_sql_wa.htm')" class="blue">prerequisites</a>. Work area components that are not
+<a href="javascript:call_link('abenlob_handle_structure_glosry.htm')" class="grey" title="Glossary Entry">LOB handle components</a>
+are assigned directly to the corresponding column of the row found. In the case of a LOB handle component
+of a reader stream type, the reader is created. In this case of a type for a locator, the locator must exist and is used as a source. For details, see <a href="javascript:call_link('abenium_lob.htm')" class="blue">LOB handles</a>.</li>
+</ul>
+<ul class="disc">
+<li>When set indicators  are specified with the addition <a href="javascript:call_link('abapupdate_set_indicator.htm')" class="blue"><span class="qtext">INDICATORS</span></a> and the work area does not contain any reference variables for
+<a href="javascript:call_link('abenlob_handle_glosry.htm')" class="grey" title="Glossary Entry">LOB handles</a>, it must be compatible to the structure of the DDIC database table. In the case of a
+<a href="javascript:call_link('abenlob_handle_structure_glosry.htm')" class="grey" title="Glossary Entry">LOB handle structure</a>,
+the LOB handle components can be mapped to the data types <span class="qtext400">STRING</span> or <span class="qtext400">RAWSTRING</span> and are handled as described above.</li>
+</ul>
+<p>
+If there is no row with the same content for the primary key in the database or if the change would
+produce a duplicate entry in a unique secondary index, the row is not changed and <span class="qtext">sy-subrc</span> is set to 4.
+</p>
+<p>
+<a href="javascript:call_link('abenopen_sql_client_handling.htm')" class="blue">Implicit ABAP SQL client handling</a> applies, in which a
+<a href="javascript:call_link('abenclient_identifier_glosry.htm')" class="grey" title="Glossary Entry">client ID</a> specified
+in <span class="qtext">wa</span> is ignored. The current client is used by default. The addition <a href="javascript:call_link('abapiumd_client.htm')" class="blue">
+<span class="qtext">USING CLIENT</span></a> can be used to switch to an explicitly specified client.
+The addition <a href="javascript:call_link('abapiumd_client.htm')" class="blue"><span class="qtext">CLIENT SPECIFIED</span></a> can be used to switch to the client specified in <span class="qtext">wa</span>.
+</p>
+<p>
+<a href="javascript:call_link('abenview_glosry.htm')" class="grey" title="Glossary Entry">Views</a> whose fields are all key fields should not be written to using <span class="qtext">UPDATE FROM</span>. For
+<a href="javascript:call_link('abendatabase_view_glosry.htm')" class="grey" title="Glossary Entry">DDIC database views</a>, this produces a syntax check warning and for
+<a href="javascript:call_link('abenddic_proj_view_glosry.htm')" class="grey" title="Glossary Entry">DDIC projection views</a> a syntax error or runtime error.
+</p>
+<p><span class="h4">
+Hints
+</span></p>
+<ul class="disc">
+<li>The work area <span class="qtext">wa</span> should always be declared in relation to the DDIC database table or the DDIC view in ABAP Dictionary. For the derivation of
+<a href="javascript:call_link('abenlob_handle_structure_glosry.htm')" class="grey" title="Glossary Entry">LOB handle structures</a>, there are special
+<a href="javascript:call_link('abaptypes_lob_handle.htm')" class="blue">additions</a> of the statements <span class="qtext">TYPES</span> and <span class="qtext"><i class=bn>[</i>CLASS-<i class=bn>]</i>DATA</span>.</li>
+</ul>
+<ul class="disc">
+<li>Exceptions due to invalid values can be raised in compatible work areas too. For example, components
+of the types <span class="qtext">d</span> and <span class="qtext">t</span> can contain invalid dates
+and times that are not accepted by columns of the types <span class="qtext400">DATN</span> and <span class="qtext400">TIMN</span>.</li>
+</ul>
+<ul class="disc">
+<li>If a <a href="javascript:call_link('abenconstructor_expression_glosry.htm')" class="grey" title="Glossary Entry">constructor expression</a> is specified as a
+<a href="javascript:call_link('abenopen_sql_host_expressions.htm')" class="blue">host expression</a> for the work area <span class="qtext">
+wa</span>, for which the data type is inferred using the <span class="qtext">#</span> character, a structure consisting of all the database table columns is created as the type.</li>
+</ul>
+<ul class="disc">
+<li>If the DDIC database table or DDIC view is specified statically, a
+<a href="javascript:call_link('abapupdate_obsolete.htm')" class="blue">short form</a> can be specified outside of classes. This means that the work area specified using <span class="qtext">FROM wa</span> can be omitted. The prerequisite is that a
+<a href="javascript:call_link('abentable_work_area_glosry.htm')" class="grey" title="Glossary Entry">table work area</a> <span class="qtext">
+dbtab</span> for the respective DDIC database table or the DDIC view is declared using the statement
+<span class="qtext">TABLES</span>. The system expands the <span class="qtext">UPDATE</span> statement implicitly to include the addition <span class="qtext">FROM dbtab</span>.</li>
+</ul>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+Change the discount rate of customer with customer number '00017777' (in the current client) to 3 per cent.
+</p>
+<p class="qtextml1">
+<span class="qtext">
+DATA wa TYPE scustom. <br> <br>SELECT SINGLE * <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FROM scustom <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; WHERE id = '00017777' <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; INTO @wa. <br> <br>wa-discount = '003'. <br>UPDATE scustom FROM @wa.
+</span>
+</p>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+The same example as before but with an inline declaration and a host expression.
+</p>
+<p class="qtextml1">
+<span class="qtext">
+SELECT SINGLE * <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FROM scustom <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; WHERE id = '00017777' <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; INTO @DATA(wa). <br> <br>UPDATE scustom FROM @( VALUE #( BASE wa discount = '003' ) ). <br><br>
+</span>
+</p>
+<A NAME="@@FROM TABLE@@UPDATE dbtab@@"></A>
+<p><span class="h2">
+<A NAME="!ABAP_ALTERNATIVE_3@3@"></A> <span class="bold">Alternative 3</span>
+</span></p>
+<P>
+<span class="qtext">... FROM TABLE @itab<i class=bn>|</i>@( expr ) <i class=bn>[</i>INDICATORS <i class=bn>[</i>NOT<i class=bn>]</i> SET STRUCTURE set_ind<i class=bn>]</i></span> <br><br><br><!-- /A -->
+</P>
+<p><span class="h4">
+Effect
+</span></p>
+<p>
+If an internal table is specified as a host variable <a href="javascript:call_link('abenopen_sql_host_variables.htm')" class="blue"><span class="qtext">
+@itab</span></a> or host expression <a href="javascript:call_link('abenopen_sql_host_expressions.htm')" class="blue"><span class="qtext">@( expr
+)</span></a>, the system processes all the rows of the internal table in accordance with the rules for the work area <span class="qtext">wa</span>, with the exception that when specifying an internal table,
+<a href="javascript:call_link('abenlocator_glosry.htm')" class="grey" title="Glossary Entry">locators</a> are used as a source but
+<a href="javascript:call_link('abenwriter_stream_glosry.htm')" class="grey" title="Glossary Entry">reader streams</a> cannot be created.
+</p>
+<p>
+The line type of the internal table must meet the <a href="javascript:call_link('abenopen_sql_wa.htm')" class="blue">prerequisites</a> for use in ABAP SQL statements.
+</p>
+<p>
+If there is no row with the same content of the <a href="javascript:call_link('abenprimary_key_glosry.htm')" class="grey" title="Glossary Entry">
+primary key</a> in the database (for a row of the internal table) or if the change would produce a duplicate
+entry in a unique secondary index, the row is not changed and <span class="qtext">sy-subrc</span> is set to 4. Then processing continues with the next row.
+</p>
+<p>
+If the internal table is empty, no rows are changed. However <span class="qtext">sy-subrc</span> is still set to 0. The system field <span class="qtext">sy-dbcnt</span> is set to the number of rows that are inserted.
+</p>
+<p><span class="h4">
+Hints
+</span></p>
+<ul class="disc">
+<li>When an internal table is used, package by package processing performs a read (running in parallel
+to an <span class="qtext">UPDATE</span> on the same rows) that partially shows the new status and partially shows the old status.</li>
+</ul>
+<ul class="disc">
+<li>Statement <span class="qtext">UPDATE FROM TABLE</span> changes all rows for which this is possible.
+If <span class="qtext">sy-subrc</span> contains the value 4 after the statement has been executed, this
+does not mean that no rows were changed. It simply means that not all of the rows in the internal table could be respected.</li>
+</ul>
+<ul class="disc">
+<li>If a <a href="javascript:call_link('abenconstructor_expression_glosry.htm')" class="grey" title="Glossary Entry">constructor expression</a> as a
+<a href="javascript:call_link('abenopen_sql_host_expressions.htm')" class="blue">host expression</a> is specified as an internal
+table <span class="qtext">itab</span>, for which the data type is inferred using the <span class="qtext">#</span>
+character, a structured standard table whose line type consists of all the database table columns with an empty table key is created as the type.</li>
+</ul>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+Reduces the flight price for all of today's flights of an airline carrier in the DDIC database table
+<span class="lnkgrey"><span class="qtext400">SFLIGHT</span></span> by the percentage <span class="qtext">percent</span>.
+The new price is calculated in an internal table <span class="qtext">sflight_tab</span> that is declared inline and the DDIC database table is changed by using the internal table as a source.
+</p>
+<p class="qtextml1">
+<span class="qtext">
+DATA: carrid&nbsp;&nbsp;TYPE sflight-carrid, <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;percent TYPE p LENGTH 1 DECIMALS 0. <br>
+ <br>cl_demo_input=>new( <br>&nbsp;&nbsp;)->add_field( CHANGING field = carrid <br>&nbsp;&nbsp;)->add_field( CHANGING field = percent )->request( ). <br>
+ <br>SELECT * <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FROM sflight <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; WHERE carrid = @carrid AND <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; fldate = @sy-datum <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; INTO TABLE @DATA(sflight_tab). <br>
+ <br>IF sy-subrc = 0. <br>&nbsp;&nbsp;LOOP AT sflight_tab ASSIGNING FIELD-SYMBOL(&lt;sflight>). <br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;sflight>-price *= 1 - percent / 100. <br>
+&nbsp;&nbsp;ENDLOOP. <br>ENDIF. <br> <br>UPDATE sflight FROM TABLE @sflight_tab.
+</span>
+</p>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+The same example as above, but the new price is calculated in a host expression for the internal table.
+</p>
+<p class="qtextml1">
+<span class="qtext">
+DATA: carrid&nbsp;&nbsp;TYPE sflight-carrid, <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;percent TYPE p LENGTH 1 DECIMALS 0. <br>
+ <br>cl_demo_input=>new( <br>&nbsp;&nbsp;)->add_field( CHANGING field = carrid <br>&nbsp;&nbsp;)->add_field( CHANGING field = percent )->request( ). <br>
+ <br>SELECT * <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FROM sflight <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; WHERE carrid = @carrid AND <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; fldate = @sy-datum <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; INTO TABLE @DATA(sflight_tab). <br>
+ <br>IF sy-subrc = 0. <br>&nbsp;&nbsp;UPDATE sflight FROM TABLE @( VALUE #( <br>&nbsp;&nbsp;&nbsp;&nbsp;FOR &lt;sflight> IN sflight_tab <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;( VALUE #( <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BASE &lt;sflight> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;price = &lt;sflight>-price * ( 1 - percent / 100 ) ) ) ) <br>). <br>ENDIF. <br><br>
+</span>
+</p>
+<br>
+<br>
+<!-- POSTFIX --><span class="h4">Continue</span><br>
+<a href="javascript:call_link('abapupdate_set_indicator.htm')" class="blue">UPDATE dbtab, set indicators</a><br>
+<a href="javascript:call_link('abapupdate_set_expression.htm')" class="blue">UPDATE dbtab, set_expression</a><br>
+<br>
+<br>
+</DIV>
+<fieldset style="opacity:0">
+<input id="url" type="text" />
+</fieldset>
+</BODY>
+</html>

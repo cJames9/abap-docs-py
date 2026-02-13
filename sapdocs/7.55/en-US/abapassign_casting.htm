@@ -1,0 +1,521 @@
+<!doctype HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="EN">
+<!-- ABAPASSIGN_CASTING -->
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="author" content="SAP">
+<meta name="description" content="ASSIGN, casting_spec">
+<title>
+ASSIGN, casting_spec - ABAP Keyword Documentation
+</title>
+<link rel="icon" href="ABAPIcon.ico" type="image/ico">
+<link rel="shortcut icon" href="ABAPIcon.ico">
+<LINK rel="stylesheet" href="abap_docu.css" type="text/css">
+<script language="javascript" type="text/javascript" src="functions.js"></script>
+<script type="text/JavaScript">
+function urlToClipboard(id){
+ try{ var loc = top.location.href;}
+ catch(e){ alert( "URL cannnot be determined" ); return; }
+ var field = document.getElementById(id);
+ field.focus();
+ if ( loc.search( ".htm" ) == -1 && loc.search( ".HTM" ) == -1  ){ loc = loc + "index.htm"; }
+ if (   loc.search( "index.htm" ) != -1
+     || loc.search( "INDEX.HTM" ) != -1 ){
+   var off = loc.search( "file=" );
+   if ( off == -1  ){
+     field.value = loc + "?file=abapassign_casting.htm"; }
+   else {
+     field.value = loc.substring( 0, off ) + "file=abapassign_casting.htm";
+   }
+ }
+ else {
+    field.value = loc; }
+ field.setSelectionRange(0, field.value.length);
+ var r = confirm( "Copy URL to clipboard?\n\n" + field.value + "\n\nCopy to clipboard does not work in all browsers." );
+ if (r == true) {
+   try{
+     document.execCommand("copy");
+   }
+     catch(e){ alert( "URL could not be copied to clipboard" ); }
+ }
+ window.scrollTo(0,0);
+}
+</script>
+
+<script>
+window.adobeDataLayer = window.adobeDataLayer || [];
+window.adobeDataLayer.push({
+'event': 'globalDL',
+'site': { 
+'name': 'help',
+'country': 'glo'
+},
+'user': {
+'loginStatus': 'no'
+}
+});
+window.adobeDataLayer.push({ 
+'event': 'pageView', 
+'page': { 
+'name':  "", 
+'section': location.pathname.slice(1, location.pathname.indexOf("/", 1)), 
+'language': "en", 
+'country': "US", 
+'referrer': "https://help.sap.com/doc/abapdocu_755_index_htm/7.55/en-US/abap_docu_tree.htm", 
+'url': location.href, 
+'details': { 
+'productID':  "ABAP", 
+'deliverableID': "abapdocu_755_index_htm", 
+'topicID': "n/a", 
+'version': "7.55", 
+'machineTranslated': "no", 
+}, 
+}, 
+'user': { 
+'loginStatus': "no", 
+},
+}); 
+window.adobeDataLayer.push({
+'event': "stBeaconReady"
+}); 
+</script>
+</head>
+<body>
+<div class="all">
+<div style="float:right;">
+<input type="button" value="URL"
+style="font-size:10px; width:30px; height:18px; padding:0; "
+onclick="urlToClipboard('url')" title="Copy URL to Clipboard" ></div>
+<p>
+<input name="query" id="query" value="" type="text" title="Suchbegriff" size="30" maxlength="30" onkeyup="getInput()">&nbsp;
+<input type="button" value="Search"
+style="font-size:12px; width:50px; height:18px; padding:0"
+onclick="call_search('search.htm')" title="Search in ABAP Keyword Documentation" >
+<hr style="width:100%;height:1px"></p>
+<p class="copyright">AS ABAP Release 755, &copy;Copyright 2020 SAP SE. All rights reserved.</p>
+<span class="path">
+<a href="javascript:call_link('abenabap.htm')" class="blue">ABAP - Keyword Documentation</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_reference.htm')" class="blue">ABAP - Programming Language</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_data_working.htm')" class="blue">Processing Internal Data</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenvalue_assignments.htm')" class="blue">Assignments</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenreference_assignments.htm')" class="blue">Assigning References</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenset_field_symbols.htm')" class="blue">Setting Field Symbols</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abapassign.htm')" class="blue">ASSIGN</a>&nbsp;&rarr;&nbsp;
+</span>
+<p><span class="h1">
+ASSIGN, casting_spec <br><br>
+</span></p>
+<!-- @@DISCLAIMER@@ -->
+<p>
+<a href="javascript:call_link('abapassign_shortref.htm')" class="blue">Short Reference</a> <br><br>
+</p>
+<p><span class="h2">
+Syntax
+</span></p>
+<p>
+<span class="qtext">... { }</span> <br><span class="qtext">&nbsp;&nbsp;<i class=bn>|</i> <i class=bn>{</i> CASTING <i class=bn>{</i> <i class=bn>{</i> <i class=bn>}</i></span> <br>
+<span class="qtext">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class=bn>|</i> <i class=bn>{</i>TYPE type<i class=bn>|</i>(name)<i class=bn>}</i></span> <br>
+<span class="qtext">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class=bn>|</i> <i class=bn>{</i>LIKE dobj<i class=bn>}</i></span> <br>
+<span class="qtext">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i
+class=bn>|</i> <i class=bn>{</i><i class=bn>[</i>TYPE p<i class=bn>]</i> DECIMALS dec<i class=bn>}</i></span> <br>
+<span class="qtext">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i
+class=bn>|</i> <i class=bn>{</i>TYPE HANDLE handle<i class=bn>}</i></span> <span class="qtext"> <i class=bn>}</i> <i class=bn>}</i></span> <br>
+<span class="qtext">&nbsp;&nbsp;<i class=bn>|</i> <i class=bn>{</i> <a href="javascript:call_link('abapassign_casting_obsolete.htm')" class="blue">obsolete_casting</a> <i class=bn>}</i> ...</span> <br><br>
+</p>
+<p><span class="h2">
+Alternatives:
+</span></p>
+<P>
+   <A HREF="#!ABAP_ALTERNATIVE_1@1@" class="blue"> 1. <span class="qtext">... <i class=bn>{</i> <i class=bn>}</i></span> </A> <br>
+<br><A HREF="#!ABAP_ALTERNATIVE_2@2@" class="blue"> 2. <span class="qtext">... CASTING ...</span> </A> <br><br>
+</P>
+<p><span class="h4">
+Effect
+</span></p>
+<p>
+The specification <span class="qtext">casting_spec</span> defines the data type used to handle the memory
+area <a href="javascript:call_link('abapassign_mem_area.htm')" class="blue"><span class="qtext">mem_area</span></a> assigned
+to the field symbol when a statement contains the field symbol in an operand position. Either the addition
+<span class="qtext">CASTING</span> can be specified or nothing at all. Outside of classes, the obsolete
+variants <a href="javascript:call_link('abapassign_casting_obsolete.htm')" class="blue"><span class="qtext">obsolete_casting</span></a> are also possible.
+</p>
+<p>
+The following restrictions apply:
+</p>
+<ul class="disc">
+<li>In assignments of <a href="javascript:call_link('abapassign_mem_area_writable_exp.htm')" class="blue">table expressions</a>, only the first alternative can be used without further additions.</li>
+</ul>
+<ul class="disc">
+<li>The <span class="qtext">CASTING</span> addition cannot be used for
+<a href="javascript:call_link('abenenumerated_type_glosry.htm')" class="grey" title="Glossary Entry">enumerated types</a>. This means that the assigned memory area must not be an
+<a href="javascript:call_link('abenenumerated_object_glosry.htm')" class="grey" title="Glossary Entry">enumerated object</a> and the specified data type must not be an enumerated type. <br><br></li>
+</ul>
+<p><span class="h2">
+<A NAME="!ABAP_ALTERNATIVE_1@1@"></A> <span class="bold">Alternative 1</span>
+</span></p>
+<P>
+<span class="qtext">... <i class=bn>{</i> <i class=bn>}</i></span> <br><br><br><!-- /A -->
+</P>
+<p><span class="h4">
+Effect
+</span></p>
+<p>
+If nothing is specified for <span class="qtext">casting_spec</span>, the field symbol inherits the data
+type of the data object used in <a href="javascript:call_link('abapassign_mem_area.htm')" class="blue"><span class="qtext">mem_area</span></a> and the assigned memory area is handled accordingly. This data type must
+<a href="javascript:call_link('abentyping_check_general.htm')" class="blue">match</a> the <a href="javascript:call_link('abentyping_glosry.htm')" class="grey" title="Glossary Entry">typing</a> of the field symbol. <br><br>
+</p>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+After the first assignment the field symbol has type <span class="qtext">c</span> of length 3 and after
+the second assignment the field symbol has type <span class="qtext">string</span>. The statement <a href="javascript:call_link('abapdescribe_field.htm')" class="blue">
+<span class="qtext">DESCRIBE FIELD</span></a> returns the corresponding values <span class="qtext400">C 3</span> and <span class="qtext400">g</span>.
+</p>
+<p class="qtextml1">
+<span class="qtext">
+FIELD-SYMBOLS &lt;fs> TYPE csequence. <br> <br>ASSIGN 'xxx' TO &lt;fs> . <br>DESCRIBE FIELD &lt;fs> TYPE DATA(type) <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LENGTH DATA(length) IN CHARACTER MODE. <br>
+cl_demo_output=>write( type ). <br> <br>ASSIGN `xxx` TO &lt;fs> . <br>DESCRIBE FIELD &lt;fs> TYPE type. <br>cl_demo_output=>display( type ). <br><br>
+</span>
+</p>
+<A NAME="@@CASTING@@ASSIGN@@"></A>
+<p><span class="h2">
+<A NAME="!ABAP_ALTERNATIVE_2@2@"></A> <span class="bold">Alternative 2</span>
+</span></p>
+<P>
+<span class="qtext">... CASTING ...</span> <br><br><br><!-- /A -->
+</P>
+<p><span class="h3">
+Additions:
+</span></p>
+<P>
+   <A HREF="#!ABAP_ADDITION_1@1@" class="blue"> 1. <span class="qtext">... <i class=bn>{</i> <i class=bn>}</i></span> </A> <br>
+<br><A HREF="#!ABAP_ADDITION_2@2@" class="blue"> 2. <span class="qtext">... TYPE type<i class=bn>|</i>(name)</span> </A> <br>
+<br><A HREF="#!ABAP_ADDITION_3@3@" class="blue"> 3. <span class="qtext">... LIKE dobj</span> </A> <br><br>
+<A HREF="#!ABAP_ADDITION_4@4@" class="blue"> 4. <span class="qtext">... <i class=bn>[</i>TYPE p<i class=bn>]</i> DECIMALS dec</span> </A> <br>
+<br><A HREF="#!ABAP_ADDITION_5@5@" class="blue"> 5. <span class="qtext">... TYPE HANDLE handle</span> </A> <br><br>
+</P>
+<p><span class="h4">
+Effect
+</span></p>
+<p>
+If the addition <span class="qtext">CASTING</span> is used in <span class="qtext">casting_spec</span>,
+the memory area is handled as if it had the type specified by <span class="qtext">CASTING</span>. If
+<span class="qtext">CASTING</span> is specified, the field symbol cannot be typed using the obsolete
+addition <span class="qtext">STRUCTURE</span> of the statement <a href="javascript:call_link('abapfield-symbols.htm')" class="blue"><span class="qtext">FIELD-SYMBOLS</span></a>.
+</p>
+<p>
+Casting can either take place implicitly using the typing of the field symbol or explicitly using one
+of the additions <span class="qtext">TYPE</span>, <span class="qtext">LIKE</span>, or <span class="qtext">DECIMALS</span>. In explicit castings, the field symbol can only be typed  generically, not completely. <br><br>
+</p>
+<p><span class="h4">
+Hints
+</span></p>
+<ul class="disc">
+<li>If the data type determined by <span class="qtext">CASTING</span> is
+<a href="javascript:call_link('abendeep_glosry.htm')" class="grey" title="Glossary Entry">deep</a> or if deep data objects are
+stored in the assigned memory area, the deep components must appear with exactly the same type and position in the assigned memory area. In particular, this means that individual
+<a href="javascript:call_link('abenreference_variable_glosry.htm')" class="grey" title="Glossary Entry">reference variables</a> can be assigned to only one field symbol that is typed as a reference variable by the same
+<a href="javascript:call_link('abenstatic_type_glosry.htm')" class="grey" title="Glossary Entry">static type</a>. <br></li>
+</ul>
+<ul class="disc">
+<li>The static check of the statement <span class="qtext">ASSIGN</span> using the addition <span class="qtext">CASTING</span>
+is performed so that all errors are identified, regardless of the system or platform on which the check
+is run. A runtime check only checks the current system or the current platform. These checks also always
+take place if the field symbol <span class="qtext">&lt;fs></span> is typed with the obsolete addition <span class="qtext">STRUCTURE</span> of the statement <span class="qtext">FIELD-SYMBOLS</span>. <br></li>
+</ul>
+<ul class="disc">
+<li>If the addition <span class="qtext">CASTING</span> is used, the result of the statement <span class="qtext">ASSIGN</span> may be platform-dependent. The internal
+<a href="javascript:call_link('abenbyteorder.htm')" class="blue">byte order</a> of characters can, for example, be platform-dependent, which becomes apparent in a cast to a byte-like data type. <br></li>
+</ul>
+<ul class="disc">
+<li>The memory area <a href="javascript:call_link('abapassign_mem_area.htm')" class="blue"><span class="qtext">mem_area</span></a> must meet the
+<a href="javascript:call_link('abenalignment.htm')" class="blue">alignment requirements</a> of the data type specified by the
+casting. When flat elementary data types are specified, for example, the memory address <span class="qtext">mem_area</span> must be divisible as follows:</li>
+</ul>
+<ul class="circlem2">
+<li>By 2 for the character-like data types <span class="qtext">c</span> and <span class="qtext">n</span> and the date/time types <span class="qtext">d</span> and <span class="qtext">t</span>.</li>
+</ul>
+<ul class="circlem2">
+<li>By 4 for the numeric data type <span class="qtext">i</span>.</li>
+</ul>
+<ul class="circlem2">
+<li>By 8 for the numeric data types <span class="qtext">int8</span>, <span class="qtext">f</span>, and <span class="qtext">decfloat16</span>.</li>
+</ul>
+<ul class="circlem2">
+<li>By 8 for the time stamp type <span class="qtext">utclong</span>.</li>
+</ul>
+<ul class="circlem2">
+<li>By 16 for the numeric data type <span class="qtext">decfloat34</span>. <br><br></li>
+</ul>
+<p><span class="h3">
+<A NAME="!ABAP_ADDITION_1@1@"></A> <span class="bold">Addition 1</span>
+</span></p>
+<P>
+<span class="qtext">... <i class=bn>{</i> <i class=bn>}</i></span>   <br><!-- /A -->
+</P>
+<p><span class="h4">
+Effect
+</span></p>
+<p>
+If the addition <span class="qtext">CASTING</span> is specified without further additions, the assigned
+memory area is cast to the type of the field symbol. The field symbol must be either completely typed
+or with one of the generic built-in ABAP types <span class="qtext">c</span>, <span class="qtext">n</span>, <span class="qtext">p</span>, or <span class="qtext">x</span>. <br><br>
+</p>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+Casting of the integer 333 as a byte field. Depending on the
+<a href="javascript:call_link('abenbyte_order_glosry.htm')" class="grey" title="Glossary Entry">byte order</a>, the output is either <span class="qtext400">4D01</span> or <span class="qtext400">014D</span>.
+</p>
+<p class="qtextml1">
+<span class="qtext">
+TYPES hex4 TYPE x LENGTH 2. <br>FIELD-SYMBOLS &lt;fs> TYPE hex4. <br> <br>ASSIGN 333 TO &lt;fs> CASTING. <br>cl_demo_output=>display( &lt;fs> ). <br><br>
+</span>
+</p>
+<A NAME="@@TYPE@@ASSIGN CASTING@@"></A>
+<p><span class="h3">
+<A NAME="!ABAP_ADDITION_2@2@"></A> <span class="bold">Addition 2</span>
+</span></p>
+<P>
+<span class="qtext">... TYPE type<i class=bn>|</i>(name)</span>   <br><!-- /A -->
+</P>
+<p><span class="h4">
+Effect
+</span></p>
+<p>
+Explicit specification of a data type after <span class="qtext">TYPE</span>. The name of the type can be specified as follows:
+</p>
+<ul class="disc">
+<li><span class="qtext">type</span></li>
+</ul>
+<dl><dd>
+Direct static specification as <span class="qtext">type</span>.
+</dd></dl>
+<ul class="disc">
+<li><span class="qtext">(name)</span></li>
+</ul>
+<dl><dd>
+Specification as the content of a character-like data object <span class="qtext">name</span> that contains
+the name of a data type in uppercase letters when the statement is executed. The following can be specified for <span class="qtext">name</span>:
+</dd></dl>
+<ul class="circlem2">
+<li>Literal or constants <br> <br>If the data object <span class="qtext">name</span> is specified as
+a character literal or as a constant, it can be evaluated statically, and the specified type is identified as the used object.</li>
+</ul>
+<ul class="circlem2">
+<li>Variable <br> <br>If the data object <span class="qtext">name</span> is specified as a variable, it is specified only dynamically, and the content is not evaluated statically.</li>
+</ul>
+<dl><dd>
+When the statement is executed, <span class="qtext">name</span> is not evaluated until runtime in both cases.
+</dd></dl>
+<p>
+The assigned memory area is cast to the specified type. The data type specified after <span class="qtext">TYPE</span>
+cannot be generic, apart from the built-in ABAP types <span class="qtext">c</span>, <span class="qtext">n</span>, <span class="qtext">p</span>, and <span class="qtext">x</span>. Furthermore,
+<a href="javascript:call_link('abaptypes_tabkind.htm')" class="blue">table categories</a> and <span class="qtext">REF TO</span> cannot be specified.
+</p>
+<p>
+The field symbol <span class="qtext">&lt;fs&gt;</span> can only be typed generically and not completely. The specified data type must
+<a href="javascript:call_link('abentyping_check.htm')" class="blue">match</a> the generic
+<a href="javascript:call_link('abentyping_glosry.htm')" class="grey" title="Glossary Entry">typing</a> of the field symbol, meaning that
+<a href="javascript:call_link('abencast_casting_glosry.htm')" class="grey" title="Glossary Entry">castings</a> are allowed to specialize the generic typing but not to make it more general.
+</p>
+<p>
+If a generic character-like type <span class="qtext">c</span> or <span class="qtext">n</span> is specified
+after <span class="qtext">TYPE</span>, the length of the assigned memory area must be a multiple of the length of a character in the memory when the statement is executed.
+</p>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+Casting of a time field to a structured type with three components.
+</p>
+<p class="qtextml1">
+<span class="qtext">
+TYPES: <br>&nbsp;&nbsp;BEGIN OF time, <br>&nbsp;&nbsp;&nbsp;&nbsp;hours&nbsp;&nbsp; TYPE c LENGTH 2, <br>
+&nbsp;&nbsp;&nbsp;&nbsp;minute&nbsp;&nbsp;TYPE c LENGTH 2, <br>&nbsp;&nbsp;&nbsp;&nbsp;seconds TYPE c LENGTH 2, <br>
+&nbsp;&nbsp;END OF time. <br> <br>FIELD-SYMBOLS &lt;fs> TYPE any. <br>ASSIGN sy-timlo TO &lt;fs> CASTING TYPE time. <br>cl_demo_output=>display( &lt;fs> ).
+</span>
+</p>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+In the following example, one of the two <span class="qtext">ASSIGN</span> statements produces a runtime
+error because the alignment requirement for the type <span class="qtext">c</span> is not met. Which of the statements produces the runtime error is not generally defined and depends on the preceding declarations.
+</p>
+<p class="qtextml1">
+<span class="qtext">
+DATA hex TYPE x LENGTH 10. <br> <br>FIELD-SYMBOLS &lt;fs> TYPE any. <br> <br>ASSIGN hex+0(4) TO &lt;fs> CASTING type c. <br>ASSIGN hex+1(4) TO &lt;fs> CASTING type c. <br><br>
+</span>
+</p>
+<A NAME="@@LIKE@@ASSIGN CASTING@@"></A>
+<p><span class="h3">
+<A NAME="!ABAP_ADDITION_3@3@"></A> <span class="bold">Addition 3</span>
+</span></p>
+<P>
+<span class="qtext">... LIKE dobj</span>   <br><!-- /A -->
+</P>
+<p><span class="h4">
+Effect
+</span></p>
+<p>
+The following can be specified after <span class="qtext">LIKE</span>:
+</p>
+<ul class="disc">
+<li>A data object <span class="qtext">dobj</span> according to the rules for <a href="javascript:call_link('abaptypes_referring.htm')" class="blue"><span class="qtext">TYPES ...
+&nbsp;LIKE</span></a>. The assigned memory area is cast to the data type of the data object.</li>
+</ul>
+<ul class="disc">
+<li>A generically typed field symbol.</li>
+</ul>
+<ul class="circlem2">
+<li>If a memory area is assigned to the field symbol, the data type used to handle the memory area is the object of the cast.</li>
+</ul>
+<ul class="circlem2">
+<li>If no memory area is assigned to the field symbol, a standard type resulting from the following rules is used: <br>
+ <br><span class="qtext">any</span>, <span class="qtext">c</span>, <span class="qtext">clike</span>,
+<span class="qtext">csequence</span>, <span class="qtext">data</span>, and <span class="qtext">simple</span> produce <span class="qtext">c</span> with length 1. <br>
+ <br><span class="qtext">decfloat</span> produces <span class="qtext">decfloat34</span>. <br> <br><span class="qtext">n</span> produces <span class="qtext">n</span> with length 1. <br>
+ <br><span class="qtext">numeric</span> and <span class="qtext">p</span> produce <span class="qtext">p</span> with length 8 and no decimal places. <br>
+ <br><span class="qtext">x</span> and <span class="qtext">xsequence</span> produce <span class="qtext">x</span> of the length 1. <br>
+ <br>Generic table types raise an exception of the class <br><span class="qtext400">CX_SY_ASSIGN_CAST_ILLEGAL_CAST</span>.</li>
+</ul>
+<ul class="disc">
+<li>A generically typed formal parameter.</li>
+</ul>
+<ul class="circlem2">
+<li>If an actual parameter is assigned to the formal parameter, the data type of this parameter is the object of the cast.</li>
+</ul>
+<ul class="circlem2">
+<li>If no actual parameter is assigned to an optional formal parameter, its
+<a href="javascript:call_link('abentyping_generic.htm')" class="blue">associated</a> <a href="javascript:call_link('abenstandard_type_glosry.htm')" class="grey" title="Glossary Entry">standard type</a> is used.</li>
+</ul>
+<p>
+The field symbol <span class="qtext">&lt;fs&gt;</span> can only be typed generically and not completely. The specified data type must
+<a href="javascript:call_link('abentyping_check.htm')" class="blue">match</a> the generic
+<a href="javascript:call_link('abentyping_glosry.htm')" class="grey" title="Glossary Entry">typing</a> of the field symbol, meaning that
+<a href="javascript:call_link('abencast_casting_glosry.htm')" class="grey" title="Glossary Entry">castings</a> are allowed to specialize the generic typing but not to make it more general. <br><br>
+</p>
+<p><span class="h4">
+Hints
+</span></p>
+<ul class="disc">
+<li><span class="qtext">LIKE</span> can be used to refer to the data objects in its own program, and also to the public attributes of global classes.</li>
+</ul>
+<ul class="disc">
+<li>The standard type for generically typed field symbols specified after <span class="qtext">CASTING LIKE</span> differs slightly from the
+<a href="javascript:call_link('abentyping_generic.htm')" class="blue">standard type</a> for generic field symbols and formal
+parameters (length 1 not 4 if <span class="qtext">any</span> and <span class="qtext">data</span> are used and no standard type for generic table types).</li>
+</ul>
+<ul class="disc">
+<li>If a generically typed field symbol is specified after <span class="qtext">CASTING LIKE</span>, a memory area should be assigned to it when the statement is executed. <br><br></li>
+</ul>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+Casting of a structure with three components to a time field.
+</p>
+<p class="qtextml1">
+<span class="qtext">
+DATA: <br>&nbsp;&nbsp;BEGIN OF time, <br>&nbsp;&nbsp;&nbsp;&nbsp;hours&nbsp;&nbsp; TYPE c LENGTH 2 VALUE '11', <br>
+&nbsp;&nbsp;&nbsp;&nbsp;minute&nbsp;&nbsp;TYPE c LENGTH 2 VALUE '55', <br>&nbsp;&nbsp;&nbsp;&nbsp;seconds TYPE c LENGTH 2 VALUE '00', <br>
+&nbsp;&nbsp;END OF time. <br> <br>FIELD-SYMBOLS &lt;fs> TYPE any. <br>ASSIGN time TO &lt;fs> CASTING LIKE sy-timlo. <br>cl_demo_output=>display( &lt;fs> ). <br><br>
+</span>
+</p>
+<A NAME="@@DECIMALS@@ASSIGN CASTING@@"></A>
+<p><span class="h3">
+<A NAME="!ABAP_ADDITION_4@4@"></A> <span class="bold">Addition 4</span>
+</span></p>
+<P>
+<span class="qtext">... <i class=bn>[</i>TYPE p<i class=bn>]</i> DECIMALS dec</span>   <br><!-- /A -->
+</P>
+<p><span class="h4">
+Effect
+</span></p>
+<p>
+A numeric data object <span class="qtext">dec</span> must be specified after <span class="qtext">DECIMALS</span>. The assigned memory area is cast to the data type <span class="qtext">p</span>, where the number of
+<a href="javascript:call_link('abendecimal_place_glosry.htm')" class="grey" title="Glossary Entry">decimal places</a> is determined by the content of <span class="qtext">dec</span>. The number of decimal places must not exceed the total number of
+<a href="javascript:call_link('abenplace_glosry.htm')" class="grey" title="Glossary Entry">places</a>. <span class="qtext">TYPE</span>
+does not need to be specified for <span class="qtext">DECIMALS</span>. If <span class="qtext">TYPE</span> is used, only the data type <span class="qtext">p</span>, which is used anyway, can be specified.
+</p>
+<p>
+The field symbol <span class="qtext">&lt;fs&gt;</span> can only be typed generically and not completely. The specified data type must
+<a href="javascript:call_link('abentyping_check.htm')" class="blue">match</a> the generic
+<a href="javascript:call_link('abentyping_glosry.htm')" class="grey" title="Glossary Entry">typing</a> of the field symbol, meaning that
+<a href="javascript:call_link('abencast_casting_glosry.htm')" class="grey" title="Glossary Entry">castings</a> are allowed to specialize the generic typing but not to make it more general. <br><br>
+</p>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+The calculation of the quotient from the packed number <span class="qtext">pack</span> and the field
+symbol <span class="qtext">&lt;pack></span> demonstrates the effect of casting with the addition <span class="qtext">
+DECIMALS</span>. Factors between 10 and 100,000,000 are determined. When using <span class="qtext">&lt;pack></span> in operand positions, a different value is used than when using <span class="qtext">pack</span>.
+</p>
+<p class="qtextml1">
+<span class="qtext">
+DATA output TYPE TABLE OF string WITH EMPTY KEY. <br>DATA pack&nbsp;&nbsp; TYPE p LENGTH 8 DECIMALS 0 VALUE '12345678'. <br>
+FIELD-SYMBOLS &lt;pack> TYPE p. <br> <br>DO 8 TIMES. <br>&nbsp;&nbsp;ASSIGN pack TO &lt;pack> CASTING DECIMALS sy-index. <br>
+&nbsp;&nbsp;APPEND CONV string( pack / &lt;pack> ) TO output. <br>ENDDO. <br>cl_demo_output=>display( output ). <br><br>
+</span>
+</p>
+<A NAME="@@HANDLE@@ASSIGN CASTING@@"></A>
+<p><span class="h3">
+<A NAME="!ABAP_ADDITION_5@5@"></A> <span class="bold">Addition 5</span>
+</span></p>
+<P>
+<span class="qtext">... TYPE HANDLE handle</span>   <br><!-- /A -->
+</P>
+<p><span class="h4">
+Effect
+</span></p>
+<p>
+After <span class="qtext">TYPE HANDLE</span>, a reference variable <span class="qtext">handle</span>
+of the static type of the class <span class="lnkgrey"><span class="qtext400">CL_ABAP_DATADESCR</span></span> or its subclasses is specified that points to a
+<a href="javascript:call_link('abentype_object_glosry.htm')" class="grey" title="Glossary Entry">type description object</a> of the
+<a href="javascript:call_link('abenrun_time_type_services_glosry.htm')" class="grey" title="Glossary Entry">RTTS</a>.  The assigned memory area is cast to the type of the field symbol.
+</p>
+<p>
+The field symbol <span class="qtext">&lt;fs&gt;</span> can only be typed generically and not completely. The specified data type must
+<a href="javascript:call_link('abentyping_check.htm')" class="blue">match</a> the generic
+<a href="javascript:call_link('abentyping_glosry.htm')" class="grey" title="Glossary Entry">typing</a> of the field symbol, meaning that
+<a href="javascript:call_link('abencast_casting_glosry.htm')" class="grey" title="Glossary Entry">castings</a> are allowed to specialize the generic typing but not to make it more general.
+</p>
+<p>
+The addition <span class="qtext">CASTING TYPE HANDLE</span> cannot be used with the addition <a href="javascript:call_link('abapassign_range.htm')" class="blue"><span class="qtext">RANGE</span></a>. <br><br>
+</p>
+<p><span class="h4">
+Hint
+</span></p>
+<p>
+The type description object may have been created using the RTTS methods on existing data objects, or using the definition of a new data type. <br><br>
+</p>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+Generation of a type description object for a structure and using it to cast a date field.
+</p>
+<p class="qtextml1">
+<span class="qtext">
+DATA(struct) = cl_abap_structdescr=>create( <br>&nbsp;&nbsp;VALUE abap_component_tab( <br>&nbsp;&nbsp;&nbsp;&nbsp;( name = 'YEAR'&nbsp;&nbsp;type = cl_abap_elemdescr=>get_c( p_length = 4 ) ) <br>
+&nbsp;&nbsp;&nbsp;&nbsp;( name = 'MONTH' type = cl_abap_elemdescr=>get_c( p_length = 2 ) ) <br>&nbsp;&nbsp;&nbsp;&nbsp;( name = 'DAY'&nbsp;&nbsp; type = cl_abap_elemdescr=>get_c( p_length = 2 ) ) <br>
+&nbsp;&nbsp;) ). <br> <br>FIELD-SYMBOLS&nbsp;&nbsp;&lt;fs> TYPE any. <br>ASSIGN sy-datlo TO&nbsp;&nbsp;&lt;fs> CASTING TYPE HANDLE struct. <br>cl_demo_output=>display( &lt;fs> ). <br><br>
+</span>
+</p>
+<br>
+<br>
+<!-- POSTFIX --><span class="h4">Continue</span><br>
+<a href="javascript:call_link('abencasting_obsolete_abexas.htm')" class="blue">Casting Examples</a><br>
+<br>
+<br>
+</DIV>
+<fieldset style="opacity:0">
+<input id="url" type="text" />
+</fieldset>
+</BODY>
+</html>

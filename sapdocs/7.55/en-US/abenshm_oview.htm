@@ -1,0 +1,184 @@
+<!doctype HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="EN">
+<!-- ABENSHM_OVIEW -->
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="author" content="SAP">
+<meta name="description" content="Shared Objects - Overview">
+<title>
+Shared Objects - Overview - ABAP Keyword Documentation
+</title>
+<link rel="icon" href="ABAPIcon.ico" type="image/ico">
+<link rel="shortcut icon" href="ABAPIcon.ico">
+<LINK rel="stylesheet" href="abap_docu.css" type="text/css">
+<script language="javascript" type="text/javascript" src="functions.js"></script>
+<script type="text/JavaScript">
+function urlToClipboard(id){
+ try{ var loc = top.location.href;}
+ catch(e){ alert( "URL cannnot be determined" ); return; }
+ var field = document.getElementById(id);
+ field.focus();
+ if ( loc.search( ".htm" ) == -1 && loc.search( ".HTM" ) == -1  ){ loc = loc + "index.htm"; }
+ if (   loc.search( "index.htm" ) != -1
+     || loc.search( "INDEX.HTM" ) != -1 ){
+   var off = loc.search( "file=" );
+   if ( off == -1  ){
+     field.value = loc + "?file=abenshm_oview.htm"; }
+   else {
+     field.value = loc.substring( 0, off ) + "file=abenshm_oview.htm";
+   }
+ }
+ else {
+    field.value = loc; }
+ field.setSelectionRange(0, field.value.length);
+ var r = confirm( "Copy URL to clipboard?\n\n" + field.value + "\n\nCopy to clipboard does not work in all browsers." );
+ if (r == true) {
+   try{
+     document.execCommand("copy");
+   }
+     catch(e){ alert( "URL could not be copied to clipboard" ); }
+ }
+ window.scrollTo(0,0);
+}
+</script>
+
+<script>
+window.adobeDataLayer = window.adobeDataLayer || [];
+window.adobeDataLayer.push({
+'event': 'globalDL',
+'site': { 
+'name': 'help',
+'country': 'glo'
+},
+'user': {
+'loginStatus': 'no'
+}
+});
+window.adobeDataLayer.push({ 
+'event': 'pageView', 
+'page': { 
+'name':  "", 
+'section': location.pathname.slice(1, location.pathname.indexOf("/", 1)), 
+'language': "en", 
+'country': "US", 
+'referrer': "https://help.sap.com/doc/abapdocu_755_index_htm/7.55/en-US/abap_docu_tree.htm", 
+'url': location.href, 
+'details': { 
+'productID':  "ABAP", 
+'deliverableID': "abapdocu_755_index_htm", 
+'topicID': "n/a", 
+'version': "7.55", 
+'machineTranslated': "no", 
+}, 
+}, 
+'user': { 
+'loginStatus': "no", 
+},
+}); 
+window.adobeDataLayer.push({
+'event': "stBeaconReady"
+}); 
+</script>
+</head>
+<body>
+<div class="all">
+<div style="float:right;">
+<input type="button" value="URL"
+style="font-size:10px; width:30px; height:18px; padding:0; "
+onclick="urlToClipboard('url')" title="Copy URL to Clipboard" ></div>
+<p>
+<input name="query" id="query" value="" type="text" title="Suchbegriff" size="30" maxlength="30" onkeyup="getInput()">&nbsp;
+<input type="button" value="Search"
+style="font-size:12px; width:50px; height:18px; padding:0"
+onclick="call_search('search.htm')" title="Search in ABAP Keyword Documentation" >
+<hr style="width:100%;height:1px"></p>
+<p class="copyright">AS ABAP Release 755, &copy;Copyright 2020 SAP SE. All rights reserved.</p>
+<span class="path">
+<a href="javascript:call_link('abenabap.htm')" class="blue">ABAP - Keyword Documentation</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_reference.htm')" class="blue">ABAP - Programming Language</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abencreate_objects.htm')" class="blue">Creating Objects and Values</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_shared_objects.htm')" class="blue">Shared Objects</a>&nbsp;&rarr;&nbsp;
+</span>
+<p><span class="h1">
+Shared Objects - Overview
+</span></p>
+<!-- @@DISCLAIMER@@ -->
+<p>
+Shared objects are instances of classes or anonymous data objects in
+<a href="javascript:call_link('abenshared_memory_glosry.htm')" class="grey" title="Glossary Entry">shared memory</a>. Named
+data objects can be stored as attributes of classes. The memory area of the shared memory for shared
+objects is known as the shared object memory whose size is determined by the profile parameter <span class="lnkgrey"><span class="qtext400">abap/shared_objects_size_MB</span></span>.
+</p>
+<p>
+Shared objects are managed using <a href="javascript:call_link('abenarea_glosry.htm')" class="grey" title="Glossary Entry">areas</a>.
+Areas and their properties are created and maintained using transaction <span class="lnkgrey"><span class="qtext400">SHMA</span></span>.
+</p>
+<A name="@@ITOC@@ABENSHM_OVIEW_1"></A>
+<p><span class="h2">
+Shared-Memory-Enabled Classes
+</span></p>
+<p>
+The prerequisite for the storage of an instance of a class to be saved in the shared memory is that
+the class of the object is defined using the addition <a href="javascript:call_link('abapclass_options.htm')" class="blue"><span class="qtext">
+SHARED MEMORY ENABLED</span></a> of the statement <span class="qtext">CLASS</span> or the property <span class="italic">Shared-memory-enabled</span> is selected in the Class Builder. Each area is linked to a global
+<a href="javascript:call_link('abenroot_data_class_glosry.htm')" class="grey" title="Glossary Entry">area root class</a>, whose
+attributes can contain their own data and references to other instances of shared-memory-enabled classes or to anonymous data objects.
+</p>
+<A name="@@ITOC@@ABENSHM_OVIEW_2"></A>
+<p><span class="h2">
+Areas and Area Instances
+</span></p>
+<p>
+An area is the template for area instances in the shared memory. Multiple area instances with different names can be created from one area. In addition, there can also be multiple versions of an area instance (called
+<a href="javascript:call_link('abenarea_instance_version_glosry.htm')" class="grey" title="Glossary Entry">area instance versions</a>),
+which are distinguished by a version ID. All area instance versions of the same area instance name form
+an area instance. In the simplest case (without versioning), an area instance consists of a single area instance version.
+</p>
+<A name="@@ITOC@@ABENSHM_OVIEW_3"></A>
+<p><span class="h2">
+Area Classes and Area Handles
+</span></p>
+<p>
+When an area is defined using transaction <span class="lnkgrey"><span class="qtext400">SHMA</span></span>, a global and final
+<a href="javascript:call_link('abenshm_area_class.htm')" class="blue">area class</a> (with the same name) is generated as a
+subclass of <a href="javascript:call_link('abenshm_cl_shm_area.htm')" class="blue"><span class="qtext400">CL_SHM_AREA</span></a>.
+The class <span class="qtext400">CL_SHM_AREA</span> is itself a direct subclass of <a href="javascript:call_link('abenshm_cl_abap_memory_area.htm')" class="blue">
+<span class="qtext400">CL_ABAP_MEMORY_AREA</span></a>. In an ABAP program, an area is accessed exclusively using the methods of the generated area class. Static methods (known as attach methods) can be used to bind an ABAP program (or its
+<a href="javascript:call_link('abeninternal_session_glosry.htm')" class="grey" title="Glossary Entry">internal session</a>) to area instances in the shared memory . Bindings create an instance of the area class as an
+<a href="javascript:call_link('abenarea_handle_glosry.htm')" class="grey" title="Glossary Entry">area handle</a> and simultaneously set an
+<a href="javascript:call_link('abenarea_lock_glosry.htm')" class="grey" title="Glossary Entry">area lock</a>. The ABAP program
+can access the bound area instance version using the area handle and thus access the shared objects
+that are stored there. The area handle also contains the methods (detach methods) used to unbind the connection or the lock .
+</p>
+<A name="@@ITOC@@ABENSHM_OVIEW_4"></A>
+<p><span class="h2">
+Access to Objects
+</span></p>
+<p>
+The shared objects in an area instance version are addressed using
+<a href="javascript:call_link('abenshm_objects_references.htm')" class="blue">references</a>, which are obtained using the area
+handle. The shared objects within an area instance version can refer to each other without restrictions.
+An ABAP program can contain references to shared objects as long as it is bound to an area instance
+version. Area instance versions themselves are self-contained, which means that they cannot contain references to other area instance versions or an
+<a href="javascript:call_link('abeninternal_session_glosry.htm')" class="grey" title="Glossary Entry">internal session</a>.
+Exceptions to this rule are possible only when an area instance is bound to an internal session to perform
+writes or updates. During this time, there can be references in the area instance to objects in the internal session or to other area instances that are also bound.
+</p>
+<p><span class="h4">
+Hint
+</span></p>
+<p>
+Area instances or area instance versions must not be confused with
+<a href="javascript:call_link('abeninstance_glosry.htm')" class="grey" title="Glossary Entry">instances</a> of classes. In particular,
+an area instance is not an instance of an area class. Area instances are managed areas (the actual areas) in the shared memory in which shared objects can be stored, and which can be addressed by area handles.
+</p>
+<br>
+<br>
+<br>
+<br>
+</DIV>
+<fieldset style="opacity:0">
+<input id="url" type="text" />
+</fieldset>
+</BODY>
+</html>

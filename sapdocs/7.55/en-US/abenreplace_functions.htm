@@ -1,0 +1,248 @@
+<!doctype HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="EN">
+<!-- ABENREPLACE_FUNCTIONS -->
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="author" content="SAP">
+<meta name="description" content="string_func - replace">
+<meta name="keywords" content="ABAP, replace function">
+<title>
+string_func - replace - ABAP Keyword Documentation
+</title>
+<link rel="icon" href="ABAPIcon.ico" type="image/ico">
+<link rel="shortcut icon" href="ABAPIcon.ico">
+<LINK rel="stylesheet" href="abap_docu.css" type="text/css">
+<script language="javascript" type="text/javascript" src="functions.js"></script>
+<script type="text/JavaScript">
+function urlToClipboard(id){
+ try{ var loc = top.location.href;}
+ catch(e){ alert( "URL cannnot be determined" ); return; }
+ var field = document.getElementById(id);
+ field.focus();
+ if ( loc.search( ".htm" ) == -1 && loc.search( ".HTM" ) == -1  ){ loc = loc + "index.htm"; }
+ if (   loc.search( "index.htm" ) != -1
+     || loc.search( "INDEX.HTM" ) != -1 ){
+   var off = loc.search( "file=" );
+   if ( off == -1  ){
+     field.value = loc + "?file=abenreplace_functions.htm"; }
+   else {
+     field.value = loc.substring( 0, off ) + "file=abenreplace_functions.htm";
+   }
+ }
+ else {
+    field.value = loc; }
+ field.setSelectionRange(0, field.value.length);
+ var r = confirm( "Copy URL to clipboard?\n\n" + field.value + "\n\nCopy to clipboard does not work in all browsers." );
+ if (r == true) {
+   try{
+     document.execCommand("copy");
+   }
+     catch(e){ alert( "URL could not be copied to clipboard" ); }
+ }
+ window.scrollTo(0,0);
+}
+</script>
+
+<script>
+window.adobeDataLayer = window.adobeDataLayer || [];
+window.adobeDataLayer.push({
+'event': 'globalDL',
+'site': { 
+'name': 'help',
+'country': 'glo'
+},
+'user': {
+'loginStatus': 'no'
+}
+});
+window.adobeDataLayer.push({ 
+'event': 'pageView', 
+'page': { 
+'name':  "", 
+'section': location.pathname.slice(1, location.pathname.indexOf("/", 1)), 
+'language': "en", 
+'country': "US", 
+'referrer': "https://help.sap.com/doc/abapdocu_755_index_htm/7.55/en-US/abap_docu_tree.htm", 
+'url': location.href, 
+'details': { 
+'productID':  "ABAP", 
+'deliverableID': "abapdocu_755_index_htm", 
+'topicID': "n/a", 
+'version': "7.55", 
+'machineTranslated': "no", 
+}, 
+}, 
+'user': { 
+'loginStatus': "no", 
+},
+}); 
+window.adobeDataLayer.push({
+'event': "stBeaconReady"
+}); 
+</script>
+</head>
+<body>
+<div class="all">
+<div style="float:right;">
+<input type="button" value="URL"
+style="font-size:10px; width:30px; height:18px; padding:0; "
+onclick="urlToClipboard('url')" title="Copy URL to Clipboard" ></div>
+<p>
+<input name="query" id="query" value="" type="text" title="Suchbegriff" size="30" maxlength="30" onkeyup="getInput()">&nbsp;
+<input type="button" value="Search"
+style="font-size:12px; width:50px; height:18px; padding:0"
+onclick="call_search('search.htm')" title="Search in ABAP Keyword Documentation" >
+<hr style="width:100%;height:1px"></p>
+<p class="copyright">AS ABAP Release 755, &copy;Copyright 2020 SAP SE. All rights reserved.</p>
+<span class="path">
+<a href="javascript:call_link('abenabap.htm')" class="blue">ABAP - Keyword Documentation</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_reference.htm')" class="blue">ABAP - Programming Language</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_data_working.htm')" class="blue">Processing Internal Data</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_data_string.htm')" class="blue">Character String and Byte String Processing</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenstring_processing_expr_func.htm')" class="blue">Expressions and Functions for String Processing</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenstring_functions.htm')" class="blue">String Functions (string_func)</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenprocess_functions.htm')" class="blue">string_func - Processing Functions</a>&nbsp;&rarr;&nbsp;
+</span>
+<A NAME="@@replace@@!ABAP_FUNCTION!@@"></A>
+<p><span class="h1">
+string_func - replace
+</span></p>
+<!-- @@DISCLAIMER@@ -->
+<A name="@@ITOC@@ABENREPLACE_FUNCTIONS_1"></A>
+<p><span class="h2">
+<span class="bold">Syntax Forms</span>
+</span></p>
+<p>
+1. <span class="qtext">... replace( <a href="javascript:call_link('abenstring_functions_val.htm')" class="blue">val = text</a> <i class=bn>[</i>
+<a href="javascript:call_link('abenstring_functions_off_len.htm')" class="blue">off = off</a><i class=bn>]</i> <i class=bn>[</i><a href="javascript:call_link('abenstring_functions_off_len.htm')" class="blue">len = len</a><i class=bn>]</i> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; with = new ) ...</span>
+</p>
+<p>
+2. <span class="qtext">... replace( <a href="javascript:call_link('abenstring_functions_val.htm')" class="blue">val = text</a> <i class=bn>{</i>
+<a href="javascript:call_link('abenstring_functions_sub.htm')" class="blue">sub = substring</a><i class=bn>}</i><i class=bn>|</i><i
+class=bn>{</i><a href="javascript:call_link('abenstring_functions_regex.htm')" class="blue">pcre<i class=bn>|</i>regex = regex</a><i class=bn>}</i> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; with = new <i class=bn>[</i>
+<a href="javascript:call_link('abenstring_functions_case.htm')" class="blue">case = case</a><i class=bn>]</i> <i class=bn>[</i><a href="javascript:call_link('abenstring_functions_occ.htm')" class="blue">occ = occ</a><i class=bn>]</i> ) ...</span> <br><br>
+</p>
+<p><span class="h4">
+Effect
+</span></p>
+<p>
+This function replaces a subfield of <a href="javascript:call_link('abenstring_functions_val.htm')" class="blue"><span class="qtext">text</span></a>
+with the character string specified in <span class="qtext">new</span> and returns the changed text.
+</p>
+<p>
+The substring is determined as follows:
+</p>
+<ul class="disc">
+<li>The variant with the arguments <a href="javascript:call_link('abenstring_functions_off_len.htm')" class="blue"><span class="qtext">off</span></a>
+and <a href="javascript:call_link('abenstring_functions_off_len.htm')" class="blue"><span class="qtext">len</span></a> replaces
+the subfield determined by the offset <span class="qtext">off</span> and the length <span class="qtext">len</span>. At least one of these additions must be defined.</li>
+</ul>
+<ul class="disc">
+<li>The variant with the arguments <span class="qtext">sub</span> or <a href="javascript:call_link('abenstring_functions_regex.htm')" class="blue"><span class="qtext">pcre<i
+class=bn>|</i>regex</span></a> searches the <span class="qtext">text</span> for the occurrence specified
+in <a href="javascript:call_link('abenstring_functions_occ.htm')" class="blue"><span class="qtext">occ</span></a>
+for a match with the substring specified in <a href="javascript:call_link('abenstring_functions_sub.htm')" class="blue"><span class="qtext">substring</span></a> or with a
+<a href="javascript:call_link('abenregex_syntax.htm')" class="blue">regular expression</a> specified in <a href="javascript:call_link('abenstring_functions_regex.htm')" class="blue"><span class="qtext">regex</span></a> and replaces the occurrence.</li>
+</ul>
+<ul class="circlem2">
+<li>If the argument <span class="qtext">pcre</span> is used, <span class="qtext">regex</span> must contain a <a href="javascript:call_link('abenregex_pcre_syntax.htm')" class="blue">PCRE regular expression</a>.</li>
+</ul>
+<ul class="circlem2">
+<li>If the argument <span class="qtext">regex</span> is used, <span class="qtext">regex</span> must contain a <a href="javascript:call_link('abenregex_posix_syntax.htm')" class="blue">POSIX regular expression</a>.</li>
+</ul>
+<dl><dd>
+If <span class="qtext">occ</span> contains the value 0, all occurrences are replaced. If <span class="qtext">substring</span>
+is empty, an exception of the class <span class="qtext400">CX_SY_STRG_PAR_VAL</span> is raised. The
+search is case-sensitive by default, but this can be overridden using the parameter <span class="qtext">case</span>.  If no substring is found, the unchanged content of <span class="qtext">text</span> is returned.
+</dd></dl>
+<p>
+<span class="qtext">new</span> is a <a href="javascript:call_link('abencharlike_expr_position_glosry.htm')" class="grey" title="Glossary Entry">character-like expression position</a>. If this has a fixed length, trailing blanks are ignored.
+</p>
+<p>
+The return value has the type <span class="qtext">string</span>.
+</p>
+<p><span class="h4">
+Hints
+</span></p>
+<ul class="disc">
+<li>Borderline cases for the variants with the arguments <span class="qtext">off</span> and <span class="qtext">len</span>:</li>
+</ul>
+<ul class="circlem2">
+<li>If only <span class="qtext">off</span> is specified or if the value 0 is specified for <span class="qtext">len</span>,
+<span class="qtext">replace</span> works like the <a href="javascript:call_link('abeninsert_functions.htm')" class="blue"><span class="qtext">insert</span></a> function.</li>
+</ul>
+<ul class="circlem2">
+<li>If only <span class="qtext">len</span> is specified or if <span class="qtext">off</span> has the value 0, the first segment of the length <span class="qtext">len</span> is replaced.</li>
+</ul>
+<ul class="circlem2">
+<li>If the value of <span class="qtext">off</span> is equal to the length of <span class="qtext">text</span>,
+the value of <span class="qtext">len</span> must be equal to 0 or <span class="qtext">len</span> is
+not specified. The character string <span class="qtext">new</span> is then appended to the end of <span class="qtext">text</span>.</li>
+</ul>
+<ul class="disc">
+<li>If a regular expression is used with <a href="javascript:call_link('abenstring_functions_regex.htm')" class="blue"><span class="qtext">regex</span></a>, special
+<a href="javascript:call_link('abenregex_posix_replace.htm')" class="blue">replacement patterns</a> that allow references to
+the respective occurrences can be specified in <span class="qtext">new</span>. It should be noted that
+in regular replacement texts, the associated special characters <span class="qtext">$</span>, <span class="qtext">
+&amp;</span>, <span class="qtext">`</span>, and <span class="qtext">&#x00B4;</span> as well as the escape
+character <span class="qtext">\</span> must be transformed to literal characters using the prefix <span class="qtext">\</span>.</li>
+</ul>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+The result of the following replacement is
+</p>
+<dl><dd>
+<span class="qtext400">&lt;title>Th&lt;b&gt;i&lt;/b>s &lt;b&gt;i&lt;/b>s the &lt;i&gt;T&lt;b&gt;i&lt;/b>tle&lt;/i>&lt;/title></span>.
+</dd></dl>
+<p>
+In an HTML line, a particular letter is surrounded by format tags if it is not within a tag itself.
+</p>
+<p class="qtextml1">
+<span class="qtext">
+DATA(html) = `&lt;title>This is the &lt;i>Title&lt;/i>&lt;/title>`. <br>DATA(repl)&nbsp;&nbsp; = `i`. <br>
+ <br>html = replace( val&nbsp;&nbsp;= html <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pcre = repl &amp;&amp; `(?![^&lt;>]*>)` <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;with = `&lt;b>$0&lt;/b>` <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;occ&nbsp;&nbsp;=&nbsp;&nbsp; 0 ).
+</span>
+</p>
+<p><span class="h4">
+<a href="javascript:call_link('abenabap_language_exceptions.htm')" class="blue">Exceptions</a>
+</span></p>
+<p>
+<span class="bold">Catchable Exceptions</span>
+</p>
+<p>
+<span class="lnkgrey"><span class="qtext400">CX_SY_RANGE_OUT_OF_BOUNDS</span></span>
+</p>
+<ul class="disc">
+<li><span class="italic">Cause:</span> Illegal offset or length specified in <span class="qtext">off</span> and <span class="qtext">len</span>. <br>
+<span class="italic">Runtime error:</span> <span class="qtext400">STRING_OFFSET_TOO_LARGE</span></li>
+</ul>
+<p>
+<span class="lnkgrey"><span class="qtext400">CX_SY_REGEX_TOO_COMPLEX</span></span>
+</p>
+<ul class="disc">
+<li><span class="italic">Cause:</span> More information: <a href="javascript:call_link('abenregex_exceptions.htm')" class="blue">Exceptions in Regular Expressions</a>. <br>
+<span class="italic">Runtime error:</span> <span class="qtext400">REGEX_TOO_COMPLEX</span></li>
+</ul>
+<p>
+<span class="lnkgrey"><span class="qtext400">CX_SY_STRG_PAR_VAL</span></span>
+</p>
+<ul class="disc">
+<li><span class="italic">Cause:</span> Substring in <span class="qtext">sub</span> or regular expression in <span class="qtext">regex</span> is empty. <br>
+<span class="italic">Runtime error:</span> <span class="qtext400">STRG_ILLEGAL_PAR</span></li>
+</ul>
+<br>
+<br>
+<br>
+<br>
+</DIV>
+<fieldset style="opacity:0">
+<input id="url" type="text" />
+</fieldset>
+</BODY>
+</html>

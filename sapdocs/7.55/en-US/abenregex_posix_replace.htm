@@ -1,0 +1,232 @@
+<!doctype HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="EN">
+<!-- ABENREGEX_POSIX_REPLACE -->
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="author" content="SAP">
+<meta name="description" content="POSIX regex - Replace Patterns">
+<meta name="keywords" content="ABAP, replacement pattern">
+<title>
+POSIX regex - Replace Patterns - ABAP Keyword Documentation
+</title>
+<link rel="icon" href="ABAPIcon.ico" type="image/ico">
+<link rel="shortcut icon" href="ABAPIcon.ico">
+<LINK rel="stylesheet" href="abap_docu.css" type="text/css">
+<script language="javascript" type="text/javascript" src="functions.js"></script>
+<script type="text/JavaScript">
+function urlToClipboard(id){
+ try{ var loc = top.location.href;}
+ catch(e){ alert( "URL cannnot be determined" ); return; }
+ var field = document.getElementById(id);
+ field.focus();
+ if ( loc.search( ".htm" ) == -1 && loc.search( ".HTM" ) == -1  ){ loc = loc + "index.htm"; }
+ if (   loc.search( "index.htm" ) != -1
+     || loc.search( "INDEX.HTM" ) != -1 ){
+   var off = loc.search( "file=" );
+   if ( off == -1  ){
+     field.value = loc + "?file=abenregex_posix_replace.htm"; }
+   else {
+     field.value = loc.substring( 0, off ) + "file=abenregex_posix_replace.htm";
+   }
+ }
+ else {
+    field.value = loc; }
+ field.setSelectionRange(0, field.value.length);
+ var r = confirm( "Copy URL to clipboard?\n\n" + field.value + "\n\nCopy to clipboard does not work in all browsers." );
+ if (r == true) {
+   try{
+     document.execCommand("copy");
+   }
+     catch(e){ alert( "URL could not be copied to clipboard" ); }
+ }
+ window.scrollTo(0,0);
+}
+</script>
+
+<script>
+window.adobeDataLayer = window.adobeDataLayer || [];
+window.adobeDataLayer.push({
+'event': 'globalDL',
+'site': { 
+'name': 'help',
+'country': 'glo'
+},
+'user': {
+'loginStatus': 'no'
+}
+});
+window.adobeDataLayer.push({ 
+'event': 'pageView', 
+'page': { 
+'name':  "", 
+'section': location.pathname.slice(1, location.pathname.indexOf("/", 1)), 
+'language': "en", 
+'country': "US", 
+'referrer': "https://help.sap.com/doc/abapdocu_755_index_htm/7.55/en-US/abap_docu_tree.htm", 
+'url': location.href, 
+'details': { 
+'productID':  "ABAP", 
+'deliverableID': "abapdocu_755_index_htm", 
+'topicID': "n/a", 
+'version': "7.55", 
+'machineTranslated': "no", 
+}, 
+}, 
+'user': { 
+'loginStatus': "no", 
+},
+}); 
+window.adobeDataLayer.push({
+'event': "stBeaconReady"
+}); 
+</script>
+</head>
+<body>
+<div class="all">
+<div style="float:right;">
+<input type="button" value="URL"
+style="font-size:10px; width:30px; height:18px; padding:0; "
+onclick="urlToClipboard('url')" title="Copy URL to Clipboard" ></div>
+<p>
+<input name="query" id="query" value="" type="text" title="Suchbegriff" size="30" maxlength="30" onkeyup="getInput()">&nbsp;
+<input type="button" value="Search"
+style="font-size:12px; width:50px; height:18px; padding:0"
+onclick="call_search('search.htm')" title="Search in ABAP Keyword Documentation" >
+<hr style="width:100%;height:1px"></p>
+<p class="copyright">AS ABAP Release 755, &copy;Copyright 2020 SAP SE. All rights reserved.</p>
+<span class="path">
+<a href="javascript:call_link('abenabap.htm')" class="blue">ABAP - Keyword Documentation</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_reference.htm')" class="blue">ABAP - Programming Language</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_data_working.htm')" class="blue">Processing Internal Data</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_data_string.htm')" class="blue">Character String and Byte String Processing</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenstring_processing_expr_func.htm')" class="blue">Expressions and Functions for String Processing</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenregular_expressions.htm')" class="blue">Regular Expressions (regex)</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenregex_syntax.htm')" class="blue">regex - Syntax</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenregex_posix_syntax.htm')" class="blue">regex - POSIX Syntax</a>&nbsp;&rarr;&nbsp;
+</span>
+<p><span class="h1">
+POSIX regex - Replace Patterns
+</span></p>
+<!-- @@DISCLAIMER@@ -->
+<p>
+In addition to <a href="javascript:call_link('abenregex_posix_search.htm')" class="blue">searching</a>, the replacement of substrings
+in character strings is the most important application of regular expressions. When replacing, the occurrences
+of a search, that is, the substrings that match a regular expression, are replaced by one or more different
+character strings. In ABAP, the replacement is implemented using regular expressions with the addition
+<a href="javascript:call_link('abapfind_pattern.htm')" class="blue"><span class="qtext">REGEX</span></a> of the statement <a href="javascript:call_link('abapreplace.htm')" class="blue"><span class="qtext">REPLACE</span></a>.
+</p>
+<p>
+In contrast to normal text replacements, when regular expressions are used, operators can be used in the replacement text that refer to the relevant occurrence.
+</p>
+<ul class="disc">
+<li><A HREF="#@@ITOC@@ABENREGEX_POSIX_REPLACE_1" class="blue">Operators for Replacement Texts</A></li>
+</ul>
+<ul class="circlem2">
+<li><A HREF="#@@ITOC@@ABENREGEX_POSIX_REPLACE_2" class="blue">Addressing the Full Occurrence</A></li>
+</ul>
+<ul class="circlem2">
+<li><A HREF="#@@ITOC@@ABENREGEX_POSIX_REPLACE_3" class="blue">Addressing the Registers of Subgroups</A></li>
+</ul>
+<ul class="circlem2">
+<li><A HREF="#@@ITOC@@ABENREGEX_POSIX_REPLACE_4" class="blue">Addressing the Text Before the Occurrence</A></li>
+</ul>
+<ul class="circlem2">
+<li><A HREF="#@@ITOC@@ABENREGEX_POSIX_REPLACE_5" class="blue">Addressing the Text After the Occurrence</A></li>
+</ul>
+<A name="@@ITOC@@ABENREGEX_POSIX_REPLACE_1"></A>
+<p><span class="h2">
+Operators for Replacement Texts
+</span></p>
+<p>
+The following operators can be specified in the replacement text. These operators are made up of the
+special characters <span class="qtext">$</span>, <span class="qtext">&amp;</span>, <span class="qtext">`</span>,
+and <span class="qtext">&#x00B4;</span>. The special characters can be made into literal characters
+by prefixing the escape character <span class="qtext">\</span> or by using the addition <a href="javascript:call_link('abapreplace_options.htm')" class="blue">
+<span class="qtext">VERBATIM</span></a> of the <a href="javascript:call_link('abapreplace.htm')" class="blue"><span class="qtext">REPLACE</span></a> statement, where the latter improves the performance.
+</p>
+<A name="@@ITOC@@ABENREGEX_POSIX_REPLACE_2"></A>
+<p><span class="h3">
+Addressing the Full Occurrence
+</span></p>
+<p>
+The operators <span class="qtext">$0</span> and <span class="qtext">$&amp;</span> can be specified in the replacement text as placeholders for the entire current occurrence.
+</p>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+After replacement, <span class="qtext">text</span> contains the content <span class="qtext400">"Yeah Yeah Yeah!"</span>.
+</p>
+<p class="qtextml1">
+<span class="qtext">
+DATA text TYPE string. <br> <br>text = `Yeah!`. <br> <br>REPLACE REGEX `\w+` IN text WITH `$0 $0 $&amp;`.
+</span>
+</p>
+<A name="@@ITOC@@ABENREGEX_POSIX_REPLACE_3"></A>
+<p><span class="h3">
+Addressing the Registers of Subgroups
+</span></p>
+<p>
+The operators <span class="qtext">$1</span>, <span class="qtext">$2</span>, <span class="qtext">$3</span>, ... can be used in the replacement text as placeholders for the character strings stored in the registers of
+<a href="javascript:call_link('abenregex_posix_syntax_operators.htm')" class="blue">subgroups</a> for the current occurrence.
+If the n-th subgroup is not available, or it was not supplied with a value in the match, the corresponding operator <span class="qtext">$n</span> is replaced by the empty character string.
+</p>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+After replacement, <span class="qtext">text</span> has the content <span class="qtext400">"Roll'n'Rock"</span>.
+</p>
+<p class="qtextml1">
+<span class="qtext">
+DATA text TYPE string. <br> <br>text = `Rock'n'Roll`. <br> <br>REPLACE REGEX `(\w+)(\W\w\W)(\w+)` IN text WITH `$3$2$1`.
+</span>
+</p>
+<A name="@@ITOC@@ABENREGEX_POSIX_REPLACE_4"></A>
+<p><span class="h3">
+Addressing the Text Before the Occurrence
+</span></p>
+<p>
+The operator <span class="qtext">$`</span> can be used in the replacement text as a placeholder in front
+of the current occurrence. If multiple occurrences are replaced using <span class="qtext">REPLACE ALL
+OCCURRENCES</span>, <span class="qtext">$`</span> contains the unchanged text from the beginning of the text to the start of the occurrence, for every occurrence.
+</p>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+After replacement, <span class="qtext">text</span> contains the content "again and again".
+</p>
+<p class="qtextml1">
+<span class="qtext">
+DATA text TYPE string. <br> <br>text = `again and`. <br> <br>REPLACE REGEX 'and' IN text WITH '$0 $`'.
+</span>
+</p>
+<A name="@@ITOC@@ABENREGEX_POSIX_REPLACE_5"></A>
+<p><span class="h3">
+Addressing the Text After the Occurrence
+</span></p>
+<p>
+The operator <span class="qtext">$'</span> can be used in the replacement text as a placeholder for the entire text after the current occurrence.
+</p>
+<p><span class="h4">
+Example
+</span></p>
+<p>
+After replacement, <span class="qtext">text</span> contains the content "and again and".
+</p>
+<p class="qtextml1">
+<span class="qtext">
+DATA: text TYPE string. <br> <br>text = `again and`. <br> <br>REPLACE REGEX `again ` IN text WITH `$' $0`.
+</span>
+</p>
+<br>
+<br>
+<br>
+<br>
+</DIV>
+<fieldset style="opacity:0">
+<input id="url" type="text" />
+</fieldset>
+</BODY>
+</html>

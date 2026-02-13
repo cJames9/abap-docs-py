@@ -1,0 +1,212 @@
+<!doctype HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="EN">
+<!-- ABENSAP_PUFFERING -->
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="author" content="SAP">
+<meta name="description" content="ABAP SQL - Table Buffering">
+<meta name="keywords" content="ABAP, table buffering">
+<title>
+ABAP SQL - Table Buffering - ABAP Keyword Documentation
+</title>
+<link rel="icon" href="ABAPIcon.ico" type="image/ico">
+<link rel="shortcut icon" href="ABAPIcon.ico">
+<LINK rel="stylesheet" href="abap_docu.css" type="text/css">
+<script language="javascript" type="text/javascript" src="functions.js"></script>
+<script type="text/JavaScript">
+function urlToClipboard(id){
+ try{ var loc = top.location.href;}
+ catch(e){ alert( "URL cannnot be determined" ); return; }
+ var field = document.getElementById(id);
+ field.focus();
+ if ( loc.search( ".htm" ) == -1 && loc.search( ".HTM" ) == -1  ){ loc = loc + "index.htm"; }
+ if (   loc.search( "index.htm" ) != -1
+     || loc.search( "INDEX.HTM" ) != -1 ){
+   var off = loc.search( "file=" );
+   if ( off == -1  ){
+     field.value = loc + "?file=abensap_puffering.htm"; }
+   else {
+     field.value = loc.substring( 0, off ) + "file=abensap_puffering.htm";
+   }
+ }
+ else {
+    field.value = loc; }
+ field.setSelectionRange(0, field.value.length);
+ var r = confirm( "Copy URL to clipboard?\n\n" + field.value + "\n\nCopy to clipboard does not work in all browsers." );
+ if (r == true) {
+   try{
+     document.execCommand("copy");
+   }
+     catch(e){ alert( "URL could not be copied to clipboard" ); }
+ }
+ window.scrollTo(0,0);
+}
+</script>
+
+<script>
+window.adobeDataLayer = window.adobeDataLayer || [];
+window.adobeDataLayer.push({
+'event': 'globalDL',
+'site': { 
+'name': 'help',
+'country': 'glo'
+},
+'user': {
+'loginStatus': 'no'
+}
+});
+window.adobeDataLayer.push({ 
+'event': 'pageView', 
+'page': { 
+'name':  "", 
+'section': location.pathname.slice(1, location.pathname.indexOf("/", 1)), 
+'language': "en", 
+'country': "US", 
+'referrer': "https://help.sap.com/doc/abapdocu_755_index_htm/7.55/en-US/abap_docu_tree.htm", 
+'url': location.href, 
+'details': { 
+'productID':  "ABAP", 
+'deliverableID': "abapdocu_755_index_htm", 
+'topicID': "n/a", 
+'version': "7.55", 
+'machineTranslated': "no", 
+}, 
+}, 
+'user': { 
+'loginStatus': "no", 
+},
+}); 
+window.adobeDataLayer.push({
+'event': "stBeaconReady"
+}); 
+</script>
+</head>
+<body>
+<div class="all">
+<div style="float:right;">
+<input type="button" value="URL"
+style="font-size:10px; width:30px; height:18px; padding:0; "
+onclick="urlToClipboard('url')" title="Copy URL to Clipboard" ></div>
+<p>
+<input name="query" id="query" value="" type="text" title="Suchbegriff" size="30" maxlength="30" onkeyup="getInput()">&nbsp;
+<input type="button" value="Search"
+style="font-size:12px; width:50px; height:18px; padding:0"
+onclick="call_search('search.htm')" title="Search in ABAP Keyword Documentation" >
+<hr style="width:100%;height:1px"></p>
+<p class="copyright">AS ABAP Release 755, &copy;Copyright 2020 SAP SE. All rights reserved.</p>
+<span class="path">
+<a href="javascript:call_link('abenabap.htm')" class="blue">ABAP - Keyword Documentation</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_reference.htm')" class="blue">ABAP - Programming Language</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_language_external_data.htm')" class="blue">Processing External Data</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenabap_sql.htm')" class="blue">ABAP Database Access</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenopensql.htm')" class="blue">ABAP SQL</a>&nbsp;&rarr;&nbsp;
+<a href="javascript:call_link('abenopen_sql_oview.htm')" class="blue">ABAP SQL - Overview</a>&nbsp;&rarr;&nbsp;
+</span>
+<p><span class="h1">
+ABAP SQL - Table Buffering
+</span></p>
+<!-- @@DISCLAIMER@@ -->
+<p>
+<a href="javascript:call_link('abentable_buffering_glosry.htm')" class="grey" title="Glossary Entry">Table buffering</a> buffers data from
+<a href="javascript:call_link('abenddic_db_table_glosry.htm')" class="grey" title="Glossary Entry">DDIC database tables</a> or
+<a href="javascript:call_link('abendatabase_view_glosry.htm')" class="grey" title="Glossary Entry">DDIC database views</a> defined in the ABAP Dictionary in a
+<a href="javascript:call_link('abentable_buffer_glosry.htm')" class="grey" title="Glossary Entry">table buffer</a> in the
+<a href="javascript:call_link('abenshared_memory_glosry.htm')" class="grey" title="Glossary Entry">shared memory</a> of the current AS instance. The
+<a href="javascript:call_link('abenddic_database_tables_buffer.htm')" class="blue">definition</a> determines whether and how
+a DDIC database table or DDIC database view is buffered. Using buffering generally improves performance
+(by factors of between 50 and 500), since the data does not need to be transported between the AS ABAP and the database server each time and because process changes can be prevented.
+</p>
+<ul class="disc">
+<li>When a <a href="javascript:call_link('abenddic_db_table_glosry.htm')" class="grey" title="Glossary Entry">DDIC database table</a> or a
+<a href="javascript:call_link('abendatabase_view_glosry.htm')" class="grey" title="Glossary Entry">DDIC database view</a> is accessed using ABAP SQL,
+<a href="javascript:call_link('abentable_buffering_glosry.htm')" class="grey" title="Glossary Entry">table buffering</a> is active by default if it is
+<a href="javascript:call_link('abenddic_database_tables_buffer.htm')" class="blue">defined</a> in the ABAP Dictionary for the DDIC database table or DDIC view.</li>
+</ul>
+<ul class="disc">
+<li>Table buffering can also be <a href="javascript:call_link('abencds_v1_buffering.htm')" class="blue">enabled</a> for a
+<a href="javascript:call_link('abencds_v1_view_glosry.htm')" class="grey" title="Glossary Entry">CDS DDIC-based views</a>, associated with a
+<a href="javascript:call_link('abencds_mngdddic_view_glosry.htm')" class="grey" title="Glossary Entry">CDS-managed DDIC view</a> and applied to this
+<a href="javascript:call_link('abencds_mngdddic_view_glosry.htm')" class="grey" title="Glossary Entry">CDS-managed DDIC view</a>.</li>
+</ul>
+<p>
+Table buffering is performed by the <a href="javascript:call_link('abendatabase_interface_glosry.htm')" class="grey" title="Glossary Entry">
+database interface</a> when buffered tables or views are accessed using ABAP SQL statements. If a program uses ABAP SQL to
+<a href="javascript:call_link('abenopen_sql_reading.htm')" class="blue">read</a> data in a buffered table or view, the table or view is accessed using the table buffer, with some
+<a href="javascript:call_link('abenbuffer_restrictions.htm')" class="blue">exceptions</a>. To do this, the database interface
+determines whether this data is in the table buffer of the current AS instance. If this is the case,
+the data is read directly from the buffer. If the data is not contained in the buffer of the AS instance, the data is read from the database and loaded into the buffer. This means the data can accessed from the buffer next time.
+<a href="javascript:call_link('abenopen_sql_writing.htm')" class="blue">Writes</a> cause <a href="javascript:call_link('abenbuffer_synchro.htm')" class="blue">asynchronous buffer synchronization</a>.
+</p>
+<p>
+The <a href="javascript:call_link('abenbuffer_kind.htm')" class="blue">buffering type</a> defines which records are loaded into
+the buffer when it is accessed. There are also, however, variants of ABAP SQL statements that cannot be executed using the table buffer and which therefore
+<a href="javascript:call_link('abenbuffer_restrictions.htm')" class="blue">bypass</a> table buffering.
+<a href="javascript:call_link('abennative_sql_glosry.htm')" class="grey" title="Glossary Entry">Native SQL</a> access or
+<a href="javascript:call_link('abenamdp_method_glosry.htm')" class="grey" title="Glossary Entry">AMDP methods</a> are applied to the database directly and therefore always bypass table buffering.
+</p>
+<ul class="disc">
+<li><a href="javascript:call_link('abenbuffer_kind.htm')" class="blue">Buffering type</a></li>
+</ul>
+<ul class="disc">
+<li><a href="javascript:call_link('abenbuffer_synchro.htm')" class="blue">Buffer synchronization</a></li>
+</ul>
+<ul class="disc">
+<li><a href="javascript:call_link('abenbuffer_memory.htm')" class="blue">Buffer management</a></li>
+</ul>
+<ul class="disc">
+<li><a href="javascript:call_link('abenbuffer_restrictions.htm')" class="blue">Restrictions</a></li>
+</ul>
+<ul class="disc">
+<li><a href="javascript:call_link('abenbuffer_expressions.htm')" class="blue">SQL expressions</a></li>
+</ul>
+<p><span class="h4">
+Hints
+</span></p>
+<ul class="disc">
+<li>Typical candidates for buffering are customizing tables and system tables. In certain cases, customizing-like
+tables with master data can also be buffered. If it is vital that current data is accessed from a buffered
+table, the addition <a href="javascript:call_link('abapselect_additions.htm')" class="blue"><span class="qtext">BYPASSING BUFFER</span></a>
+of the statement <span class="qtext">SELECT</span> can be used. If this addition is used a lot, the table should be checked for its suitability for buffering or whether the current data is really always required.</li>
+</ul>
+<ul class="disc">
+<li>Buffering is not recommended for tables in the following cases:</li>
+</ul>
+<ul class="circlem2">
+<li>The application must always have access to the current data and the delay caused by <a href="javascript:call_link('abenbuffer_synchro.htm')" class="blue">asynchronous synchronization</a> is not acceptable.</li>
+</ul>
+<ul class="circlem2">
+<li>Many writes are performed on the tables. If more than one percent of the accesses are writes, buffering
+should be avoided, so that the extra work caused by synchronization does not outweigh the benefits of buffering.</li>
+</ul>
+<ul class="disc">
+<li><a href="javascript:call_link('abennull_value_glosry.htm')" class="grey" title="Glossary Entry">Null values</a> are handled as null values in the table buffer. They are not transformed to type-dependent initial values.</li>
+</ul>
+<ul class="disc">
+<li>Tables or views that can also be accessed using
+<a href="javascript:call_link('abennative_sql_glosry.htm')" class="grey" title="Glossary Entry">Native SQL</a> or
+<a href="javascript:call_link('abenamdp_glosry.htm')" class="grey" title="Glossary Entry">AMDP</a> should not be buffered. If
+Native SQL statements or AMDP methods modify data in buffered tables or views, this is ignored by the
+database interface and the buffers are not synchronized accordingly. This can cause inconsistencies between the data in the buffers and on the database.</li>
+</ul>
+<ul class="disc">
+<li>A self-defined buffering of formatted data in the shared memory is possible using <a href="javascript:call_link('abenshared_objects_glosry.htm')" class="grey" title="Glossary Entry">shared objects</a>.</li>
+</ul>
+<ul class="disc">
+<li>Except in the case of ABAP SQL database access, table buffering also applies to database access from classic <a href="javascript:call_link('abendynpro_glosry.htm')" class="grey" title="Glossary Entry">dynpros</a>.</li>
+</ul>
+<br>
+<br>
+<!-- POSTFIX --><span class="h4">Continue</span><br>
+<a href="javascript:call_link('abenbuffer_kind.htm')" class="blue">Table Buffering - Buffering Types</a><br>
+<a href="javascript:call_link('abenbuffer_synchro.htm')" class="blue">Table Buffering - Buffer Synchronization</a><br>
+<a href="javascript:call_link('abenbuffer_memory.htm')" class="blue">Table Buffering - Buffer Management</a><br>
+<a href="javascript:call_link('abenbuffer_restrictions.htm')" class="blue">Table Buffering - Restrictions</a><br>
+<a href="javascript:call_link('abenbuffer_expressions.htm')" class="blue">Table Buffering - SQL expressions</a><br>
+<br>
+<br>
+</DIV>
+<fieldset style="opacity:0">
+<input id="url" type="text" />
+</fieldset>
+</BODY>
+</html>
